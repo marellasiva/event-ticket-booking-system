@@ -1,12 +1,15 @@
 from __future__ import annotations
 
 from pathlib import Path
+from unittest.mock import Mock
 
+import pytest
+from pydantic import ValidationError
 from sqlalchemy import inspect, text
 from sqlalchemy.orm import Session
 
 from app.core.config import Settings, settings
-from app.database import Base, build_session_factory, initialize_database
+from app.database import Base, build_session_factory, get_db, initialize_database
 
 
 def test_application_database_defaults_to_persistent_sqlite() -> None:
@@ -68,3 +71,37 @@ def test_short_jwt_secret_is_rejected() -> None:
         return
 
     raise AssertionError("Settings accepted an insecurely short JWT secret")
+
+
+@pytest.mark.parametrize("database_url", ["sqlite:///:memory:", "sqlite://", "postgresql://localhost/events"])
+def test_application_rejects_nonpersistent_or_non_sqlite_urls(database_url: str) -> None:
+    with pytest.raises(ValidationError):
+        Settings(
+            _env_file=None,
+            app_env="test",
+            database_url=database_url,
+            jwt_secret_key="test-only-secret-key-with-at-least-32-characters",
+        )
+
+
+def test_production_rejects_example_secret() -> None:
+    with pytest.raises(ValidationError):
+        Settings(
+            _env_file=None,
+            app_env="production",
+            database_url="sqlite:///./isolated.db",
+            jwt_secret_key="replace-with-a-long-random-secret-before-running",
+        )
+
+
+def test_request_database_dependency_closes_its_session(monkeypatch) -> None:
+    session = Mock(spec=Session)
+    session_factory = Mock(return_value=session)
+    monkeypatch.setattr("app.database.SessionLocal", session_factory)
+    dependency = get_db()
+
+    assert next(dependency) is session
+    with pytest.raises(StopIteration):
+        next(dependency)
+
+    session.close.assert_called_once_with()
