@@ -25,4 +25,13 @@ describe('SearchFilters', () => {
     expect(onClear).toHaveBeenCalledOnce();
     expect(screen.getByLabelText(/venue/i)).toHaveValue('');
   });
+
+  it('offers all real event seed categories', () => {
+    render(<SearchFilters onApply={vi.fn()} onClear={vi.fn()} resultCount={12} />);
+
+    const category = screen.getByLabelText(/category/i);
+    for (const value of ['Cricket', 'Technology', 'Cultural', 'Workshop']) {
+      expect(category.querySelector(`option[value="${value}"]`)).not.toBeNull();
+    }
+  });
 });
