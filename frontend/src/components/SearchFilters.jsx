@@ -44,7 +44,7 @@ export default function SearchFilters({ onApply, onClear, resultCount }) {
           Category
           <select className="input-control" value={values.category} onChange={update('category')}>
             <option value="">All categories</option>
-            {['Concert', 'Music', 'Arts', 'Theatre', 'Sports', 'Food', 'Comedy', 'Festival', 'Other'].map((category) => <option key={category} value={category}>{category}</option>)}
+            {['Concert', 'Music', 'Technology', 'Cricket', 'Cultural', 'Theatre', 'Workshop', 'Arts', 'Sports', 'Food', 'Comedy', 'Festival', 'Other'].map((category) => <option key={category} value={category}>{category}</option>)}
           </select>
         </label>
         <label className="field-label">
