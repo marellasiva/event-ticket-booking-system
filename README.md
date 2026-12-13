@@ -1,159 +1,416 @@
-﻿# EventHub â€“ Event Ticket Booking System
+# EventHub â€“ Event Ticket Booking System
 
-EventHub is a full-stack event discovery and ticket booking application being built for the Incubyte Software Craftsperson Apprenticeship assessment. It will provide a FastAPI API and a React single-page application backed by persistent SQLite storage.
+**Author:** Marella Siva
 
-> **Development status:** Phase 9 complete (authentication, event management/search, ticket booking, booking history, and cancellation). The Phase 8 React/Tailwind interface is implemented; complete API mutation integration is being finalized in Phase 9.
+EventHub is a full-stack event discovery and ticket booking application built for the Incubyte Software Craftsperson Apprenticeship assessment. It combines a FastAPI and SQLAlchemy backend with a responsive React, Vite, Tailwind CSS, and Axios frontend.
 
-## Planned features
+## Project overview
 
-- User registration and JWT login with USER/ADMIN authorization.
-- Admin-managed events, inventory, and event search/filtering.
-- Transaction-safe ticket reservations, booking history, and cancellation.
-- Responsive React interface connected to the API.
-- Persistent SQLite configuration and relational User, Event, and Booking models.
-- Argon2id password hashing, bearer JWT authentication, and USER/ADMIN authorization dependencies.
-- Admin event CRUD, authenticated upcoming-event listing, and transactional seat inventory adjustments.
-- Authenticated database-backed event search with optional composable filters.
-- Authenticated ticket booking with price snapshots, transactional seat deduction, and oversell protection.
-- Owner-scoped booking history and one-time transactional cancellation with seat restoration.
-- Isolated backend test database and genuine Red-Green-Refactor development.
+Users can register, sign in, discover upcoming events, search and filter events, reserve tickets, review booking history, and cancel eligible reservations. Administrators can create, edit, soft-delete, and replenish event inventory.
+
+The backend remains the final authority for authentication, role authorization, event start time, ticket price, and available-seat inventory.
+
+## Problem statement
+
+Event booking should provide a simple customer experience and reliable inventory control. EventHub centralizes event discovery and reservation while preserving booking totals, preventing overselling, isolating booking history by user, and restoring seats after valid cancellation.
+
+## Key features
+
+- JWT authentication and Argon2id password hashing.
+- USER and ADMIN role authorization.
+- Persistent SQLite database with SQLAlchemy relationships.
+- Event CRUD, soft deletion and seat replenishment.
+- Upcoming-event listing and combined search/filter operations.
+- Transactional ticket booking and oversell prevention.
+- Owner-isolated booking history and cancellation.
+- Responsive React interface with loading, error, empty, confirmation and toast states.
+- Actual test reports and genuine TDD Git history.
+
+## User functionality
+
+- Register and sign in.
+- View upcoming events, including sold-out events.
+- Search by event name, venue, category, date range and price range.
+- Select an event and choose a positive whole-number ticket quantity.
+- View the dynamic total and confirm a booking.
+- View confirmed and cancelled booking history.
+- Cancel eligible bookings before the event starts.
+
+## Administrator functionality
+
+- Log in through an administrator account.
+- View actual event, seat, sold-out and category statistics.
+- Create, edit and soft-delete events.
+- Add positive whole-number seats to an event.
+- Search and manage event records.
 
 ## Technology stack
 
-- **Backend:** Python 3.12, FastAPI, SQLAlchemy 2, SQLite, PyJWT, pwdlib/Argon2.
-- **Frontend:** React, Vite, Tailwind CSS, Axios, React Router.
-- **Tests:** pytest, HTTPX, pytest-cov.
-- **Tooling:** Git; npm on Windows via `npm.cmd`.
+| Area | Technologies |
+| --- | --- |
+| Backend | Python 3.12.10, FastAPI, SQLAlchemy 2, SQLite, PyJWT, pwdlib/Argon2 |
+| Frontend | React 19, Vite 6, Tailwind CSS 4, React Router DOM, Axios, Lucide React |
+| Testing | pytest, pytest-cov, HTTPX, Vitest, React Testing Library, jsdom |
+| Tooling | Git, npm, Windows PowerShell |
 
-## Project structure
+## System architecture
+
+```mermaid
+flowchart LR
+    R[React Frontend] -->|HTTP and JSON| A[Axios API Client]
+    A -->|Vite proxy or VITE_API_BASE_URL| F[FastAPI Backend]
+    F -->|JWT validation| J[Authentication and Role Authorization]
+    J --> F
+    F -->|SQLAlchemy ORM| D[SQLite Database]
+```
+
+React routes improve navigation and presentation, but FastAPI dependencies remain the security authority for protected and administrator operations.
+
+## Database design
+
+```mermaid
+erDiagram
+    USER ||--o{ BOOKING : creates
+    EVENT ||--o{ BOOKING : receives
+
+    USER {
+        integer id PK
+        string full_name
+        string email UK
+        string password_hash
+        string role
+    }
+
+    EVENT {
+        integer id PK
+        string event_code UK
+        string name
+        string venue
+        string category
+        datetime starts_at
+        decimal ticket_price
+        integer available_seats
+        boolean is_deleted
+    }
+
+    BOOKING {
+        integer id PK
+        integer user_id FK
+        integer event_id FK
+        integer ticket_quantity
+        decimal total_price
+        datetime created_at
+        string status
+    }
+```
+
+- `User.email` is unique.
+- `Event.event_code` is unique.
+- Booking rows reference exactly one user and one event.
+- Event deletion is soft deletion, preserving booking history.
+- Ticket prices use Decimal/NUMERIC values and booking totals are stored snapshots.
+- Timestamps are timezone-aware UTC values.
+
+## Project folder structure
 
 ```text
 backend/
-  app/                 API package and feature modules
-    core/ models/ routers/ schemas/ services/
-  tests/               unit/ and integration/ test suites
+  app/
+    core/         configuration, security and role dependencies
+    models/       SQLAlchemy User, Event and Booking models
+    routers/      authentication, event and booking routes
+    schemas/      Pydantic request/response schemas
+    services/     business logic and repeatable seed
+    main.py       FastAPI application and CORS setup
+    seed.py       development seed entrypoint
+  tests/          unit and integration tests
   requirements.txt
   .env.example
 frontend/
-  src/                 components/, pages/, services/, context/
-prompts/               Place complete, unmodified AI conversation exports here
-screenshots/           Add genuine application screenshots here
+  src/
+    components/   reusable UI components
+    context/      authentication and notifications
+    layouts/      user and administrator layouts
+    pages/        login, registration, dashboard and admin pages
+    services/     Axios API modules
+    test/         frontend test setup
+    utils/        frontend utilities
+  package.json
+  vite.config.js
+  .env.example
+prompts/          conversation archive status and exports
+reports/          actual test and coverage reports
+screenshots/      actual application screenshots
 README.md
 .gitignore
 ```
 
-## Setup
+## Prerequisites
 
-### Prerequisites
+- Python 3.12.10.
+- Node.js v26.15.0 and npm 11.21.3 or compatible versions.
+- Git.
+- Windows PowerShell.
+- Use `npm.cmd` and `npx.cmd`; do not change PowerShell execution policy.
+- Add `C:\Program Files\nodejs` to a terminal `PATH` only if Node.js is not detected.
 
-Python 3.12, Node.js, npm, and Git. On Windows PowerShell, use `npm.cmd` (and `npx.cmd` when needed); do not change the execution policy. If Node is missing from a new terminal, append `C:\Program Files\nodejs` to that terminal's PATH.
+## Installation
 
-### Backend
+```powershell
+py.exe -3.12 -m venv backend/.venv
+backend\.venv\Scripts\python.exe -m pip install -r backend\requirements.txt
+Set-Location frontend
+npm.cmd install
+```
 
-1. From the repository root, create a virtual environment: `py.exe -3.12 -m venv backend/.venv`.
-2. Install dependencies: `backend\.venv\Scripts\python.exe -m pip install -r backend\requirements.txt`.
-3. Copy `backend/.env.example` to `backend/.env` and replace `JWT_SECRET_KEY` with a randomly generated secret of at least 32 characters. Never commit `.env`.
-4. Start the API from `backend/` with `.venv\Scripts\python.exe -m uvicorn app.main:app --reload`.
-5. Open `http://127.0.0.1:8000/docs` for the interactive Swagger UI.
+## Backend setup
 
-SQLite uses a persistent file database (`eventhub.db` by default); in-memory SQLite is rejected for the application database, and local database files are ignored by Git. SQLAlchemy sessions are request-scoped and always closed. Foreign-key checks are enabled for every SQLite connection. `initialize_database()` creates missing tables and can safely be run more than once.
+```powershell
+Set-Location C:\Users\gobbi\Desktop\Projects\event-ticket-booking-system\backend
+Copy-Item .env.example .env
+# Replace JWT_SECRET_KEY with a private secret of at least 32 characters.
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
+```
 
-The relational model has three entities: each User can have many Bookings; each Event can have many Bookings; each Booking refers to exactly one User and one Event. Email and event code are unique, and foreign keys/check constraints protect references, positive whole ticket quantities, nonnegative totals/seats, and monetary values. Prices use `Decimal`/`NUMERIC`, and event/booking timestamps are stored and returned as timezone-aware UTC instants.
+API: `http://127.0.0.1:8000`
+Swagger: `http://127.0.0.1:8000/docs`
 
-Create `backend/.env` from the example before importing the application settings. Set `JWT_SECRET_KEY` to a randomly generated secret with at least 32 characters; production rejects the example placeholder. `JWT_ALGORITHM` and `ACCESS_TOKEN_EXPIRE_MINUTES` are configurable in the environment. Do not commit the resulting `.env` file.
+## Frontend setup
 
-### Frontend
+```powershell
+Set-Location C:\Users\gobbi\Desktop\Projects\event-ticket-booking-system\frontend
+Copy-Item .env.example .env
+npm.cmd run dev -- --host 127.0.0.1
+```
 
-From `frontend/`, install packages with `npm.cmd install` and start the development server with `npm.cmd run dev`. The Vite client will be configured to use the local API as backend integration is implemented.
+Frontend: `http://127.0.0.1:5173`
 
-### Admin account
+## Environment variables
 
-Public registration always assigns the `USER` role and rejects extra fields such as `role`. To bootstrap the first administrator, start from `backend/` and run `.venv\Scripts\python.exe -m app.admin_cli`. The command prompts for a name, email, password, and confirmation; password input is hidden. It validates the same registration fields, stores an Argon2id hash, and refuses to run if an administrator already exists. The bootstrap process uses the configured local database; do not use sample/default credentials or place an administrator password in source control.
+Backend `backend/.env.example` contains:
 
-## API
+- `APP_ENV`
+- `DATABASE_URL`
+- `JWT_SECRET_KEY`
+- `JWT_ALGORITHM`
+- `ACCESS_TOKEN_EXPIRE_MINUTES`
+- `CORS_ORIGINS`
+- `SEED_ADMIN_EMAIL`
+- `SEED_ADMIN_PASSWORD`
 
-The planned API contract includes:
+Frontend `frontend/.env.example` contains `VITE_API_BASE_URL=/api`. Vite proxies `/api` to `http://127.0.0.1:8000` during development.
 
-| Method | Path | Access |
-| --- | --- | --- |
-| POST | `/api/auth/register` | Public; creates USER |
-| POST | `/api/auth/login` | Public; returns bearer token |
-| POST | `/api/events` | Implemented; Admin |
-| GET | `/api/events` | Implemented; Authenticated |
-| GET | `/api/events/search` | Implemented; Authenticated |
-| PUT | `/api/events/{id}` | Implemented; Admin |
-| DELETE | `/api/events/{id}` | Implemented; Admin |
-| POST | `/api/events/{id}/book` | Implemented; Authenticated |
-| POST | `/api/events/{id}/add-seats` | Implemented; Admin |
-| GET | `/api/bookings/me` | Implemented; Authenticated, own bookings only |
-| POST | `/api/bookings/{id}/cancel` | Implemented; Authenticated, owner only |
+Never commit real secrets or `.env` files.
 
-All 11 required backend API endpoints are implemented. In Swagger, register and log in, then click **Authorize** and enter `Bearer <access_token>`. Normal users and admins can call the authenticated event/search and booking endpoints; event creation, updates, deletion, and seat changes require an admin token. Booking history is limited to the JWT user's own account, and cancellation additionally verifies booking ownership. Admin-only operations use a shared dependency that validates the JWT and checks the user's persisted role. Event codes are normalized and checked before writes, with the database unique constraint as the final protection against concurrent duplicates. Event deletion is **soft deletion**: it marks the event unavailable, hides it from upcoming results, and retains the event row so existing booking foreign keys and purchase history remain intact. Seat additions use one atomic SQL update, so concurrent increments do not overwrite each other; request validation happens before the transaction and invalid quantities leave inventory unchanged.
+## Database initialization
 
-### Event search
+FastAPI startup calls `initialize_database()` and creates missing SQLAlchemy tables. The default application database is `backend/eventhub.db`. Tests use isolated temporary SQLite files and do not use the application database.
 
-`GET /api/events/search` accepts any combination of these optional query parameters:
+## Administrator account creation
 
-| Parameter | Meaning |
+Public registration always creates a USER. Create an initial administrator with:
+
+```powershell
+Set-Location C:\Users\gobbi\Desktop\Projects\event-ticket-booking-system\backend
+.\.venv\Scripts\python.exe -m app.admin_cli
+```
+
+The command prompts for private administrator details and refuses to create a second administrator.
+
+## Optional sample event creation
+
+Set local-only environment variables, then run:
+
+```powershell
+Set-Location C:\Users\gobbi\Desktop\Projects\event-ticket-booking-system\backend
+$env:SEED_ADMIN_EMAIL = 'choose-a-private-development-email@example.com'
+$env:SEED_ADMIN_PASSWORD = 'choose-a-private-development-password'
+.\.venv\Scripts\python.exe -m app.seed
+```
+
+The seed uses the actual SQLite database and creates future sample events in repeatable categories.
+
+## API documentation
+
+- Swagger: `http://127.0.0.1:8000/docs`
+- OpenAPI JSON: `http://127.0.0.1:8000/openapi.json`
+
+| Method | Endpoint | Authorization | Purpose |
+| --- | --- | --- | --- |
+| POST | `/api/auth/register` | Public | Create a USER account |
+| POST | `/api/auth/login` | Public | Return a JWT access token |
+| POST | `/api/events` | Admin JWT | Create an event |
+| GET | `/api/events` | Authenticated JWT | List upcoming events |
+| GET | `/api/events/search` | Authenticated JWT | Search upcoming events |
+| PUT | `/api/events/{event_id}` | Admin JWT | Update an event |
+| DELETE | `/api/events/{event_id}` | Admin JWT | Soft-delete an event |
+| POST | `/api/events/{event_id}/book` | Authenticated JWT | Book tickets |
+| POST | `/api/events/{event_id}/add-seats` | Admin JWT | Add available seats |
+| GET | `/api/bookings/me` | Authenticated JWT | View own booking history |
+| POST | `/api/bookings/{booking_id}/cancel` | Authenticated owner | Cancel and restore seats |
+
+### Example requests
+
+Register:
+
+```json
+{"full_name":"Marella Siva","email":"marella@example.com","password":"PrivatePassphrase93"}
+```
+
+Log in:
+
+```json
+{"email":"marella@example.com","password":"PrivatePassphrase93"}
+```
+
+Create event:
+
+```json
+{"event_code":"EVT-2035-001","name":"Live Jazz Night","venue":"Glasshouse Hall","category":"Music","starts_at":"2035-07-18T19:30:00Z","ticket_price":"1250.00","available_seats":80}
+```
+
+Book: `{"tickets":2}`
+Add seats: `{"seats":50}`
+
+### Search filters
+
+`GET /api/events/search` accepts:
+
+- `name`: partial case-insensitive event-name match.
+- `venue`: partial case-insensitive venue match.
+- `category`: exact case-insensitive category match.
+- `start_date`: inclusive UTC start date in `YYYY-MM-DD` format.
+- `end_date`: inclusive UTC end date in `YYYY-MM-DD` format.
+- `min_price`: inclusive minimum ticket price.
+- `max_price`: inclusive maximum ticket price.
+
+Example:
+
+```text
+/api/events/search?category=Concert&min_price=100&max_price=1000
+```
+
+## Mandatory business rules
+
+- Public registration always assigns USER.
+- Event codes must be unique.
+- Ticket quantities must be positive whole numbers.
+- Invalid bookings do not modify seats or create records.
+- Past, started, deleted, sold-out and insufficient-seat events cannot be booked.
+- Successful bookings store a Decimal ticket-price snapshot total.
+- Seat deduction and booking creation commit together.
+- Booking history is isolated to the authenticated user.
+- Only the owner can cancel before event start.
+- Repeated cancellation is rejected and duplicate seat restoration is prevented.
+
+## Test-Driven Development approach
+
+The project preserves test-first commits and implementation commits:
+
+1. Write a failing test.
+2. Run and observe the failure.
+3. Commit the failing test.
+4. Implement the smallest fix or feature.
+5. Run focused and complete tests.
+6. Commit the implementation.
+7. Refactor only while tests remain green.
+
+## Testing instructions
+
+Backend:
+
+```powershell
+Set-Location C:\Users\gobbi\Desktop\Projects\event-ticket-booking-system\backend
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe -m pytest --cov=app --cov-report=term-missing
+```
+
+Frontend:
+
+```powershell
+Set-Location C:\Users\gobbi\Desktop\Projects\event-ticket-booking-system\frontend
+npm.cmd test
+npm.cmd run build
+```
+
+## Actual test results
+
+- Backend: 161 tests passed, 0 failed, 0 skipped.
+- Backend coverage: 90% statement coverage.
+- Frontend: 28 tests passed, 0 failed.
+- Frontend production build: passed.
+- Runtime npm audit: 0 vulnerabilities.
+- One non-failing Starlette TestClient/HTTPX deprecation warning remains.
+
+Actual reports:
+
+- [Backend JUnit XML](reports/backend-test-report.xml)
+- [Backend coverage XML](reports/backend-coverage.xml)
+- [Backend HTML coverage](reports/backend-coverage-html/index.html)
+- [Frontend JSON report](reports/frontend-test-report.json)
+- [Full test report](reports/TEST_REPORT.md)
+- [Assessment checklist](reports/ASSESSMENT_CHECKLIST.md)
+
+## Application screenshots
+
+Genuine screenshots captured from the running application:
+
+| Page | Screenshot |
 | --- | --- |
-| `name` | Case-insensitive partial event-name match |
-| `venue` | Case-insensitive partial venue match |
-| `category` | Case-insensitive exact category match |
-| `start_date` | Inclusive start calendar date in `YYYY-MM-DD` (UTC) |
-| `end_date` | Inclusive end calendar date in `YYYY-MM-DD` (UTC) |
-| `min_price` | Inclusive minimum price; nonnegative, at most 2 decimal places |
-| `max_price` | Inclusive maximum price; nonnegative, at most 2 decimal places |
-
-Filters combine with AND. Blank parameter values are ignored; with no effective filters, the endpoint returns all upcoming, non-deleted events. Sold-out events remain searchable. Results include full event details and are sorted by start time. A non-date, reversed date range, negative price, or minimum above maximum returns HTTP 422; a valid search with no matches returns an empty list.
-
-Example request:
-
-```text
-GET /api/events/search?category=Concert&min_price=100&max_price=1000
-```
-
-Search uses parameterized SQLAlchemy predicates, not in-memory or hardcoded event data. Text input is treated as literal search text (including SQL `LIKE` wildcard characters), while date bounds are converted to UTC day boundaries.
-
-### Ticket booking
-
-`POST /api/events/{event_id}/book` requires a bearer token and a JSON body containing a positive whole-number `tickets` value. Booleans, fractions, zero, negative values, strings, and missing quantities are rejected. The API returns a booking ID, authenticated user ID, event ID and summary, ticket quantity, confirmation timestamp/status, and the total charged.
-
-```text
-POST /api/events/42/book
-Authorization: Bearer <access_token>
-Content-Type: application/json
-
-{"tickets": 2}
-```
-
-The server calculates `total_price` from the event's `Decimal` ticket price at booking time and stores that total on the booking. It conditionally decrements seats with one SQL `UPDATE` that succeeds only if enough seats remain and the event is still active and upcoming. The booking insert and seat update commit together in one SQLite transaction; if insertion or commit fails, both changes roll back. SQLite serializes competing writes, and the conditional seat check is re-evaluated by each writer, so requests cannot sell the same remaining seats twice. Sold-out, past, deleted, missing, or insufficient-inventory requests leave both the seat count and booking table unchanged.
-
-### Booking history and cancellation
-
-`GET /api/bookings/me` uses the JWT subject to filter bookings by the current user, returns confirmed and cancelled records newest first, and includes the event's current descriptive fields, the original stored total, and a `can_cancel` flag. Soft-deleted events remain joined to their history rows. A user's role does not grant access to another person's bookings.
-
-`POST /api/bookings/{booking_id}/cancel` allows only the booking owner and only before the event starts. In one transaction, a conditional status update changes `confirmed` to `cancelled`; only if that transition succeeds are the exact booked seats restored. Repeating or racing a cancellation cannot restore seats twice because subsequent requests no longer match the `confirmed` status condition. If seat restoration or commit fails, both the status transition and inventory update roll back. Successful cancellation returns the restored quantity and resulting available-seat count.
-
-`n`n## Optional development seed`n`nSet SEED_ADMIN_EMAIL and SEED_ADMIN_PASSWORD environment variables in a local shell, then run `.\.venv\Scripts\python.exe -m app.seed` from backend/. The seed is repeatable, creates no real credentials, and inserts future sample events in persistent SQLite. Existing administrator accounts and event codes are preserved.`n`n## Testing and TDD
-
-Backend tests use a unique SQLite file under pytest's temporary directory, not the application database. For each feature, tests are written and run first to demonstrate failing behavior (red), committed, then implementation is added and verified (green), followed by refactoring and a rerun. Run the suite from `backend/` with `.venv\Scripts\python.exe -m pytest --cov=app --cov-report=term-missing`.
-
-**Phase 7 test result:** 155 tests passed across database/models, authentication, event administration/search, booking, history, and cancellation suites. The executed coverage report measured 93% statement coverage for `app/`. Frontend behavior is not covered yet.
-
-## Screenshots
-
-No application screenshots exist yet. Add genuine captures under `screenshots/` as UI features are implemented; do not use mockups as evidence of a running app.
+| Login | ![Login](screenshots/01-login.png) |
+| Registration | ![Registration](screenshots/02-register.png) |
+| User dashboard | ![User dashboard](screenshots/03-user-dashboard.png) |
+| Search and filtering | ![Search](screenshots/04-search-filters.png) |
+| Ticket booking | ![Ticket booking](screenshots/05-ticket-booking.png) |
+| Booking confirmation | ![Booking confirmation](screenshots/06-booking-confirmation.png) |
+| My bookings | ![My bookings](screenshots/07-my-bookings.png) |
+| Cancelled booking | ![Cancelled booking](screenshots/08-cancelled-booking.png) |
+| Admin dashboard | ![Admin dashboard](screenshots/09-admin-dashboard.png) |
+| Add event | ![Add event](screenshots/10-add-event.png) |
+| Edit event | ![Edit event](screenshots/11-edit-event.png) |
+| Add seats | ![Add seats](screenshots/12-add-seats.png) |
+| Mobile view | ![Mobile view](screenshots/13-mobile-view.png) |
+| Swagger | ![Swagger API](screenshots/14-swagger-api.png) |
 
 ## My AI Usage
 
-AI tools were used to help plan the project foundation, prepare initial scaffolding, and explain implementation choices. Update this section with your own accurate account of which tools you used, how you used their suggestions, what you changed or verified yourself, and their impact on your learning. **Please provide your genuine personal reflection before submission; do not present this starter text as your personal reflection.**
+GitHub Copilot Agent was used for project setup, phase planning, architecture assistance, backend and frontend implementation, test planning, debugging, API integration, documentation, report generation, screenshot workflows and Git commit assistance.
 
-## Conversation archive
+ChatGPT was used in the planning context to provide the original assessment requirements and organize the development phases.
 
-The `prompts/README.md` explains how to preserve complete ChatGPT and GitHub Copilot exports without editing them. Conversation exports are not generated automatically by this repository setup. Save complete copies from the chat tools into `prompts/` and redact only what the assessment permits before making the repository public.
+AI-generated code was not treated as verified until it was inspected, tests were run, browser behavior was checked and repository changes were reviewed.
 
-## Known limitations (Phase 7)
+Please provide a genuine personal reflection covering what you learned, how AI helped, what difficulties you encountered, how you reviewed AI-generated code, how you verified functionality and what you would improve in the future.
 
-- Frontend is still an initial shell; its booking and admin workflows are not implemented.
-- The schema initializer uses `create_all`; a migration workflow has not been added. There is no password reset or account lockout flow yet.
-- Screenshots and final assessment reflection remain future work.
+## Conversation archive status
+
+The `prompts/` directory currently contains only a README reminder. No complete ChatGPT or GitHub Copilot Agent conversation export is verified in the repository.
+
+Before public submission, add complete original exports or valid public share links for:
+
+- The original master prompt.
+- Phase 1 through Phase 11 conversations.
+- Additional debugging conversations.
+- ChatGPT and GitHub Copilot conversations.
+- Phase 12 and later submission work.
+
+Do not summarize or convert native exports. Redact credentials, personal information and permitted local paths only.
+
+## Git history and co-authorship
+
+The repository is initialized on `main` and contains descriptive test-first and implementation commits. GitHub Copilot co-author trailers are present. Later commits include both GitHub Copilot and ChatGPT co-author trailers. The existing history has not been rewritten or backdated.
+
+## Known limitations
+
+- Exact physical device-size screenshots should receive final manual confirmation.
+- HttpOnly cookie authentication would be stronger than browser-session token storage.
+- The schema uses SQLAlchemy `create_all`; no Alembic migration workflow is configured.
+- Password reset and account lockout are outside the current scope.
+- No real payment processing is implemented.
+- No deployment is configured.
+
+## Repository cleanliness
+
+The `.gitignore` excludes virtual environments, Node dependencies, Python caches, environment files, SQLite databases, frontend build output and temporary test output. Required screenshots and reports are not ignored.
+
+Do not commit `.env` files, real credentials, JWT secrets, API keys, personal data, virtual environments, `node_modules`, local database files or preview credentials.
