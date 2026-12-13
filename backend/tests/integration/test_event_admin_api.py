@@ -311,3 +311,70 @@ def test_delete_nonexistent_event_returns_404(event_client: TestClient, db_sessi
     response = event_client.delete("/api/events/999999", headers=auth(token))
 
     assert response.status_code == 404
+
+
+def test_admin_can_add_available_seats_and_get_correct_total(
+    event_client: TestClient, db_session: Session
+) -> None:
+    admin_token = create_user_token(db_session, UserRole.ADMIN)
+    created = create_event(event_client, admin_token, available_seats=12).json()
+
+    response = event_client.post(
+        f"/api/events/{created['id']}/add-seats",
+        json={"seats": 50},
+        headers=auth(admin_token),
+    )
+
+    assert response.status_code == 200
+    assert response.json()["available_seats"] == 62
+    assert db_session.get(Event, created["id"]).available_seats == 62
+
+
+def test_regular_user_cannot_add_seats(event_client: TestClient, db_session: Session) -> None:
+    admin_token = create_user_token(db_session, UserRole.ADMIN)
+    user_token = create_user_token(db_session)
+    created = create_event(event_client, admin_token, available_seats=12).json()
+
+    response = event_client.post(
+        f"/api/events/{created['id']}/add-seats", json={"seats": 5}, headers=auth(user_token)
+    )
+
+    assert response.status_code == 403
+    assert db_session.get(Event, created["id"]).available_seats == 12
+
+
+def test_unauthenticated_user_cannot_add_seats(event_client: TestClient, db_session: Session) -> None:
+    admin_token = create_user_token(db_session, UserRole.ADMIN)
+    created = create_event(event_client, admin_token).json()
+
+    response = event_client.post(f"/api/events/{created['id']}/add-seats", json={"seats": 5})
+
+    assert response.status_code == 401
+
+
+@pytest.mark.parametrize("seats", [0, -5, 1.5, "not-an-integer"])
+def test_invalid_seat_addition_is_rejected_without_changing_inventory(
+    event_client: TestClient, db_session: Session, seats: object
+) -> None:
+    admin_token = create_user_token(db_session, UserRole.ADMIN)
+    created = create_event(event_client, admin_token, available_seats=12).json()
+
+    response = event_client.post(
+        f"/api/events/{created['id']}/add-seats",
+        json={"seats": seats},
+        headers=auth(admin_token),
+    )
+    db_session.expire_all()
+
+    assert response.status_code == 422
+    assert db_session.get(Event, created["id"]).available_seats == 12
+
+
+def test_add_seats_rejects_nonexistent_event(event_client: TestClient, db_session: Session) -> None:
+    token = create_user_token(db_session, UserRole.ADMIN)
+
+    response = event_client.post(
+        "/api/events/999999/add-seats", json={"seats": 5}, headers=auth(token)
+    )
+
+    assert response.status_code == 404
