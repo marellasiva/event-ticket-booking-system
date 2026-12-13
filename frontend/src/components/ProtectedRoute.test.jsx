@@ -4,10 +4,10 @@ import { describe, expect, it } from 'vitest';
 import { AuthProvider } from '../context/AuthContext.jsx';
 import ProtectedRoute from './ProtectedRoute.jsx';
 
-function renderProtected(role) {
+function renderProtected(role, initialEntry = '/private') {
   const user = role ? { id: 1, full_name: 'Test User', role } : null;
   return render(
-    <MemoryRouter initialEntries={['/private']}>
+    <MemoryRouter initialEntries={[initialEntry]}>
       <AuthProvider initialUser={user}>
         <Routes>
           <Route path="/login" element={<p>Login page</p>} />
@@ -36,14 +36,12 @@ describe('ProtectedRoute', () => {
   });
 
   it('redirects a normal user away from admin routes', () => {
-    window.history.replaceState({}, '', '/admin-only');
-    renderProtected('USER');
+    renderProtected('USER', '/admin-only');
     expect(screen.getByText('Dashboard page')).toBeInTheDocument();
   });
 
   it('allows an administrator to reach admin routes', () => {
-    window.history.replaceState({}, '', '/admin-only');
-    renderProtected('ADMIN');
+    renderProtected('ADMIN', '/admin-only');
     expect(screen.getByText('Admin page')).toBeInTheDocument();
   });
 });

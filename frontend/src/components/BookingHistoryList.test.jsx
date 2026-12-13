@@ -24,7 +24,7 @@ describe('BookingHistoryList', () => {
     render(<BookingHistoryList bookings={[booking]} onCancel={vi.fn()} />);
 
     expect(screen.getByText('Film Music Live')).toBeInTheDocument();
-    expect(screen.getByText('EVT-2040-04')).toBeInTheDocument();
+    expect(screen.getByText(/EVT-2040-04/)).toBeInTheDocument();
     expect(screen.getByText(/2 tickets/i)).toBeInTheDocument();
     expect(screen.getByText(/₹80/)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /cancel booking/i })).toBeEnabled();

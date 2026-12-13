@@ -2,7 +2,7 @@
 
 EventHub is a full-stack event discovery and ticket booking application being built for the Incubyte Software Craftsperson Apprenticeship assessment. It will provide a FastAPI API and a React single-page application backed by persistent SQLite storage.
 
-> **Development status:** Phase 7 complete (authentication, event management/search, ticket booking, booking history, and cancellation). The React frontend is planned for Phase 8.
+> **Development status:** Phase 8 complete (authentication, event management/search, ticket booking, booking history, and cancellation). The Phase 8 React/Tailwind interface is implemented; complete API mutation integration is being finalized in Phase 9.
 
 ## Planned features
 
