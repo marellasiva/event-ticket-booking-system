@@ -20,6 +20,31 @@ export function AuthProvider({ children, initialUser }) {
     return () => window.removeEventListener('eventhub:session-expired', handleExpired);
   }, []);
 
+  useEffect(() => {
+    if (initialUser !== undefined) return;
+    const token = sessionStorage.getItem(TOKEN_KEY);
+    if (!token) {
+      setUser(null);
+      return;
+    }
+
+    let active = true;
+    getCurrentUser()
+      .then((profile) => {
+        if (!active) return;
+        sessionStorage.setItem(USER_KEY, JSON.stringify(profile));
+        setUser(profile);
+      })
+      .catch(() => {
+        if (!active) return;
+        sessionStorage.removeItem(TOKEN_KEY);
+        sessionStorage.removeItem(USER_KEY);
+        setUser(null);
+      });
+
+    return () => { active = false; };
+  }, [initialUser]);
+
   const login = async (credentials) => {
     setLoading(true);
     sessionStorage.removeItem(TOKEN_KEY);
