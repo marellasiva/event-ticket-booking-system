@@ -108,12 +108,14 @@ def test_user_can_get_own_booking_history_with_complete_details(
     assert item["event"]["name"] == "HISTORY-DETAILS Show"
     assert item["event"]["venue"] == "History Theater"
     assert item["event"]["category"] == "Music"
-    assert item["event"]["starts_at"].endswith("+00:00")
+    event_time = datetime.fromisoformat(item["event"]["starts_at"].replace("Z", "+00:00"))
+    assert event_time.utcoffset() == timedelta(0)
     assert item["ticket_quantity"] == 2
     assert item["total_price"] == "40.00"
     assert item["status"] == "confirmed"
     assert item["can_cancel"] is True
-    assert item["created_at"].endswith("+00:00")
+    booking_time = datetime.fromisoformat(item["created_at"].replace("Z", "+00:00"))
+    assert booking_time.utcoffset() == timedelta(0)
 
 
 def test_history_is_isolated_to_authenticated_user(
