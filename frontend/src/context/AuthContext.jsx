@@ -1,4 +1,4 @@
-import { createContext, useContext, useMemo, useState } from 'react';
+﻿import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { getCurrentUser, login as loginRequest, register as registerRequest } from '../services/authService.js';
 
 const AuthContext = createContext(null);
@@ -13,6 +13,12 @@ function readStoredUser() {
 export function AuthProvider({ children, initialUser }) {
   const [user, setUser] = useState(() => initialUser !== undefined ? initialUser : readStoredUser());
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    const handleExpired = () => setUser(null);
+    window.addEventListener('eventhub:session-expired', handleExpired);
+    return () => window.removeEventListener('eventhub:session-expired', handleExpired);
+  }, []);
 
   const login = async (credentials) => {
     setLoading(true);

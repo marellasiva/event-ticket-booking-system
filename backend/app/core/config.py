@@ -25,6 +25,7 @@ class Settings(BaseSettings):
     jwt_secret_key: SecretStr
     jwt_algorithm: Literal["HS256"] = "HS256"
     access_token_expire_minutes: int = Field(default=30, gt=0, le=1440)
+    cors_origins: str = "http://127.0.0.1:5173,http://localhost:5173"
 
     @field_validator("database_url")
     @classmethod

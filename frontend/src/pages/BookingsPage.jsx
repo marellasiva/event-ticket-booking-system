@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+﻿import { useCallback, useEffect, useState } from 'react';
 import { TicketCheck } from 'lucide-react';
 import BookingHistoryList from '../components/BookingHistoryList.jsx';
 import ConfirmationDialog from '../components/ConfirmationDialog.jsx';
@@ -28,13 +28,14 @@ export default function BookingsPage() {
     setCancelling(true);
     try {
       const result = await cancelBooking(selected.id);
-      notify(`${result.message} · ${result.seats_restored} seats returned to the event.`, 'success');
+      notify(`${result.message} Â· ${result.seats_restored} seats returned to the event.`, 'success');
       setSelected(null);
+      window.dispatchEvent(new CustomEvent('eventhub:inventory-changed'));
       await load();
     } catch (requestError) { notify(getErrorMessage(requestError, 'Cancellation could not be completed.'), 'error'); }
     finally { setCancelling(false); }
   };
   return <AppLayout><div className="page-wrap page-wrap--narrow"><div className="page-heading"><div className="page-heading__icon"><TicketCheck className="size-5" /></div><div><p className="eyebrow">YOUR EVENT PASSPORT</p><h1>My bookings</h1><p>All your plans, together in one place.</p></div></div>
-    <div className="mt-7">{loading ? <LoadingSpinner label="Loading your bookings…" /> : error ? <ErrorMessage message={error} onRetry={load} /> : <BookingHistoryList bookings={bookings} onCancel={setSelected} />}</div>
+    <div className="mt-7">{loading ? <LoadingSpinner label="Loading your bookingsâ€¦" /> : error ? <ErrorMessage message={error} onRetry={load} /> : <BookingHistoryList bookings={bookings} onCancel={setSelected} />}</div>
   </div>{selected && <ConfirmationDialog title="Cancel this booking?" message={`You are cancelling ${selected.ticket_quantity} ${selected.ticket_quantity === 1 ? 'ticket' : 'tickets'} for ${selected.event.name}. The seats will be returned to availability. Your original booking record and total will remain in your history.`} confirmLabel="Yes, cancel booking" loading={cancelling} onCancel={() => setSelected(null)} onConfirm={confirmCancellation} />}</AppLayout>;
 }

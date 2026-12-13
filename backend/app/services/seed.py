@@ -1,0 +1,76 @@
+"""Repeatable, database-backed development seed service."""
+
+from __future__ import annotations
+
+from datetime import datetime, timedelta, timezone
+from decimal import Decimal
+
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from app.models import Event
+from app.services.users import (
+    AdminAlreadyExistsError,
+    DuplicateEmailError,
+    create_initial_admin,
+)
+
+
+SAMPLE_EVENTS = (
+    ("EVT-MUSIC-2035", "Midnight Jazz Sessions", "The Glasshouse", "Music", 38, Decimal("1250.00")),
+    ("EVT-TECH-2035", "Future Technology Conference", "Innovation Arena", "Technology", 180, Decimal("2499.00")),
+    ("EVT-SPORT-2035", "City Marathon Cup", "Riverside Stadium", "Sports", 300, Decimal("799.00")),
+    ("EVT-THEATRE-2035", "Modern Theatre Evening", "Civic Arts Center", "Theatre", 90, Decimal("899.00")),
+    ("EVT-WORKSHOP-2035", "Design Systems Workshop", "Studio 4", "Workshop", 45, Decimal("1499.00")),
+    ("EVT-CULTURE-2035", "Crafts and Culture Fair", "Central Gardens", "Cultural", 220, Decimal("499.00")),
+)
+
+
+def seed_development_data(
+    db: Session,
+    *,
+    admin_email: str | None = None,
+    admin_password: str | None = None,
+) -> dict[str, int]:
+    """Create a development admin only when both credentials are provided, then upsert sample events."""
+    if admin_email and admin_password:
+        if len(admin_password) < 8:
+            raise ValueError("Development administrator password must contain at least 8 characters")
+        try:
+            create_initial_admin(
+                db,
+                full_name="EventHub Development Administrator",
+                email=admin_email,
+                password=admin_password,
+            )
+        except (AdminAlreadyExistsError, DuplicateEmailError):
+            pass
+
+    created = 0
+    updated = 0
+    now = datetime.now(timezone.utc)
+    for index, (code, name, venue, category, seats, price) in enumerate(SAMPLE_EVENTS):
+        event = db.scalar(select(Event).where(Event.event_code == code))
+        starts_at = now + timedelta(days=14 + index * 7)
+        if event is None:
+            db.add(Event(
+                event_code=code,
+                name=name,
+                venue=venue,
+                category=category,
+                starts_at=starts_at,
+                ticket_price=price,
+                available_seats=seats,
+            ))
+            created += 1
+        else:
+            event.name = name
+            event.venue = venue
+            event.category = category
+            event.ticket_price = price
+            event.available_seats = seats
+            event.is_deleted = False
+            updated += 1
+
+    db.commit()
+    return {"events_created": created, "events_updated": updated}

@@ -1,8 +1,8 @@
-# EventHub – Event Ticket Booking System
+﻿# EventHub â€“ Event Ticket Booking System
 
 EventHub is a full-stack event discovery and ticket booking application being built for the Incubyte Software Craftsperson Apprenticeship assessment. It will provide a FastAPI API and a React single-page application backed by persistent SQLite storage.
 
-> **Development status:** Phase 8 complete (authentication, event management/search, ticket booking, booking history, and cancellation). The Phase 8 React/Tailwind interface is implemented; complete API mutation integration is being finalized in Phase 9.
+> **Development status:** Phase 9 complete (authentication, event management/search, ticket booking, booking history, and cancellation). The Phase 8 React/Tailwind interface is implemented; complete API mutation integration is being finalized in Phase 9.
 
 ## Planned features
 
@@ -134,7 +134,7 @@ The server calculates `total_price` from the event's `Decimal` ticket price at b
 
 `POST /api/bookings/{booking_id}/cancel` allows only the booking owner and only before the event starts. In one transaction, a conditional status update changes `confirmed` to `cancelled`; only if that transition succeeds are the exact booked seats restored. Repeating or racing a cancellation cannot restore seats twice because subsequent requests no longer match the `confirmed` status condition. If seat restoration or commit fails, both the status transition and inventory update roll back. Successful cancellation returns the restored quantity and resulting available-seat count.
 
-## Testing and TDD
+`n`n## Optional development seed`n`nSet SEED_ADMIN_EMAIL and SEED_ADMIN_PASSWORD environment variables in a local shell, then run `.\.venv\Scripts\python.exe -m app.seed` from backend/. The seed is repeatable, creates no real credentials, and inserts future sample events in persistent SQLite. Existing administrator accounts and event codes are preserved.`n`n## Testing and TDD
 
 Backend tests use a unique SQLite file under pytest's temporary directory, not the application database. For each feature, tests are written and run first to demonstrate failing behavior (red), committed, then implementation is added and verified (green), followed by refactoring and a rerun. Run the suite from `backend/` with `.venv\Scripts\python.exe -m pytest --cov=app --cov-report=term-missing`.
 
