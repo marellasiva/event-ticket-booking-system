@@ -293,6 +293,34 @@ def test_update_nonexistent_event_returns_404(event_client: TestClient, db_sessi
     assert response.status_code == 404
 
 
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"name": " "},
+        {"ticket_price": "-1.00"},
+        {"available_seats": -3},
+        {"starts_at": "2031-07-18T19:30:00"},
+        {"category": None},
+    ],
+)
+def test_invalid_event_updates_are_rejected_without_mutation(
+    event_client: TestClient, db_session: Session, changes: dict[str, object]
+) -> None:
+    token = create_user_token(db_session, UserRole.ADMIN)
+    created = create_event(event_client, token).json()
+
+    response = event_client.put(
+        f"/api/events/{created['id']}", json=changes, headers=auth(token)
+    )
+    db_session.expire_all()
+    persisted = db_session.get(Event, created["id"])
+
+    assert response.status_code == 422
+    assert persisted.name == "Evening Jazz"
+    assert persisted.ticket_price == Decimal("24.50")
+    assert persisted.available_seats == 120
+
+
 def test_delete_event_soft_deletes_without_losing_booking_history(
     event_client: TestClient, db_session: Session
 ) -> None:
