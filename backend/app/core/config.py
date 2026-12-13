@@ -7,6 +7,7 @@ from typing import Literal
 from pydantic import SecretStr, ValidationInfo, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy.engine import make_url
+from sqlalchemy.exc import ArgumentError
 
 
 class Settings(BaseSettings):
@@ -28,7 +29,7 @@ class Settings(BaseSettings):
     def require_persistent_sqlite(cls, value: str) -> str:
         try:
             database_url = make_url(value)
-        except Exception as error:
+        except ArgumentError as error:
             raise ValueError("DATABASE_URL must be a valid SQLite URL") from error
 
         if database_url.get_backend_name() != "sqlite":

@@ -89,7 +89,7 @@ Endpoints are planned and are not available yet.
 
 Backend tests use a unique SQLite file under pytest's temporary directory, not the application database. For each feature, tests are written and run first to demonstrate failing behavior (red), committed, then implementation is added and verified (green), followed by refactoring and a rerun. Run the suite from `backend/` with `.venv\Scripts\python.exe -m pytest --cov=app --cov-report=term-missing`.
 
-**Phase 2 test result:** 18 database/configuration/model tests passed; the executed coverage report measured 92% statement coverage for `app/`. No API or frontend behavior is covered yet.
+**Phase 2 test result:** 23 database/configuration/model tests passed; the executed coverage report measured 96% statement coverage for `app/`. No API or frontend behavior is covered yet.
 
 ## Screenshots
 

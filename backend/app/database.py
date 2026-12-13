@@ -68,4 +68,4 @@ def initialize_database(target_engine: Engine | None = None) -> None:
     """Create any missing tables; safe to call again during application startup."""
     from app import models  # noqa: F401  Ensure model tables are registered first.
 
-    Base.metadata.create_all(bind=target_engine or engine)
+    Base.metadata.create_all(bind=engine if target_engine is None else target_engine)
