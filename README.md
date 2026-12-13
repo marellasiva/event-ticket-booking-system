@@ -2,7 +2,7 @@
 
 EventHub is a full-stack event discovery and ticket booking application being built for the Incubyte Software Craftsperson Apprenticeship assessment. It will provide a FastAPI API and a React single-page application backed by persistent SQLite storage.
 
-> **Development status:** Phase 3 complete (registration, login, and JWT authentication). Event workflows, booking operations, and the complete frontend are planned for later phases and are not implemented yet.
+> **Development status:** Phase 4 complete (authentication, admin event management, upcoming event listing, and seat inventory administration). Event search, booking operations, and the complete frontend are planned for later phases.
 
 ## Planned features
 
@@ -12,6 +12,7 @@ EventHub is a full-stack event discovery and ticket booking application being bu
 - Responsive React interface connected to the API.
 - Persistent SQLite configuration and relational User, Event, and Booking models.
 - Argon2id password hashing, bearer JWT authentication, and USER/ADMIN authorization dependencies.
+- Admin event CRUD, authenticated upcoming-event listing, and transactional seat inventory adjustments.
 - Isolated backend test database and genuine Red-Green-Refactor development.
 
 ## Technology stack
@@ -54,7 +55,7 @@ Python 3.12, Node.js, npm, and Git. On Windows PowerShell, use `npm.cmd` (and `n
 
 SQLite uses a persistent file database (`eventhub.db` by default); in-memory SQLite is rejected for the application database, and local database files are ignored by Git. SQLAlchemy sessions are request-scoped and always closed. Foreign-key checks are enabled for every SQLite connection. `initialize_database()` creates missing tables and can safely be run more than once.
 
-The relational model has three entities: each User can have many Bookings; each Event can have many Bookings; each Booking refers to exactly one User and one Event. Email and event code are unique, and foreign keys/check constraints protect references, positive whole ticket quantities, nonnegative totals/seats, and monetary values. Prices use `Decimal`/`NUMERIC`, and event/booking timestamps are stored and returned as timezone-aware UTC instants. Booking operations will be added in a later phase.
+The relational model has three entities: each User can have many Bookings; each Event can have many Bookings; each Booking refers to exactly one User and one Event. Email and event code are unique, and foreign keys/check constraints protect references, positive whole ticket quantities, nonnegative totals/seats, and monetary values. Prices use `Decimal`/`NUMERIC`, and event/booking timestamps are stored and returned as timezone-aware UTC instants.
 
 Create `backend/.env` from the example before importing the application settings. Set `JWT_SECRET_KEY` to a randomly generated secret with at least 32 characters; production rejects the example placeholder. `JWT_ALGORITHM` and `ACCESS_TOKEN_EXPIRE_MINUTES` are configurable in the environment. Do not commit the resulting `.env` file.
 
@@ -74,23 +75,23 @@ The planned API contract includes:
 | --- | --- | --- |
 | POST | `/api/auth/register` | Public; creates USER |
 | POST | `/api/auth/login` | Public; returns bearer token |
-| POST | `/api/events` | Admin |
-| GET | `/api/events` | Authenticated |
+| POST | `/api/events` | Implemented; Admin |
+| GET | `/api/events` | Implemented; Authenticated |
 | GET | `/api/events/search` | Authenticated |
-| PUT | `/api/events/{id}` | Admin |
-| DELETE | `/api/events/{id}` | Admin |
+| PUT | `/api/events/{id}` | Implemented; Admin |
+| DELETE | `/api/events/{id}` | Implemented; Admin |
 | POST | `/api/events/{id}/book` | Authenticated |
-| POST | `/api/events/{id}/add-seats` | Admin |
+| POST | `/api/events/{id}/add-seats` | Implemented; Admin |
 | GET | `/api/bookings/me` | Authenticated |
 | POST | `/api/bookings/{id}/cancel` | Authenticated, owner only |
 
-Authentication endpoints are implemented. The event and booking endpoints remain planned. In Swagger, use `POST /api/auth/register` with `full_name`, `email`, and `password`, then `POST /api/auth/login` with the same credentials. Login returns a bearer JWT with a configurable lifetime. The token carries the user ID and standard issue/expiry/issuer claims; protected requests verify it and look up the user's current role in SQLite. Role dependencies allow only `ADMIN` for administrative operations and return 403 for a regular user. Registration and login do not accept role assignment. Swagger UI currently has no protected production endpoint to authorize; those arrive with the protected event/booking API phases.
+Authentication and event management endpoints are implemented. In Swagger, register and log in, then click **Authorize** and enter `Bearer <access_token>`. Normal users and admins can call `GET /api/events`; creation, updates, deletion, and seat changes require an admin token. Admin-only operations use a shared dependency that validates the JWT and checks the user's persisted role. Event codes are normalized and checked before writes, with the database unique constraint as the final protection against concurrent duplicates. Event deletion is **soft deletion**: it marks the event unavailable, hides it from upcoming results, and retains the event row so existing booking foreign keys and purchase history remain intact. Seat additions use one atomic SQL update, so concurrent increments do not overwrite each other; request validation happens before the transaction and invalid quantities leave inventory unchanged. Event search and booking endpoints remain planned for later phases.
 
 ## Testing and TDD
 
 Backend tests use a unique SQLite file under pytest's temporary directory, not the application database. For each feature, tests are written and run first to demonstrate failing behavior (red), committed, then implementation is added and verified (green), followed by refactoring and a rerun. Run the suite from `backend/` with `.venv\Scripts\python.exe -m pytest --cov=app --cov-report=term-missing`.
 
-**Phase 3 test result:** 47 tests passed across registration/login/authentication and the Phase 2 database/model suites. The executed coverage report measured 87% statement coverage for `app/`. No event/booking API or frontend behavior is covered yet.
+**Phase 4 test result:** 85 tests passed across the Phase 2 database/models, Phase 3 authentication, and Phase 4 event administration suites. The executed coverage report measured 90% statement coverage for `app/`. Event search, booking API, and frontend behavior are not covered yet.
 
 ## Screenshots
 
@@ -104,9 +105,9 @@ AI tools were used to help plan the project foundation, prepare initial scaffold
 
 The `prompts/README.md` explains how to preserve complete ChatGPT and GitHub Copilot exports without editing them. Conversation exports are not generated automatically by this repository setup. Save complete copies from the chat tools into `prompts/` and redact only what the assessment permits before making the repository public.
 
-## Known limitations (Phase 3)
+## Known limitations (Phase 4)
 
-- Event/booking API routes, migrations, and booking business operations are not implemented.
+- Event search and booking API routes are not implemented.
 - Frontend is an initial shell; no booking or admin workflow is available.
 - The schema initializer uses `create_all`; a migration workflow has not been added. There is no password reset or account lockout flow yet.
 - Screenshots and final assessment reflection remain future work.

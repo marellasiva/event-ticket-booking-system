@@ -9,6 +9,7 @@ from fastapi import FastAPI
 
 from app.database import initialize_database
 from app.routers.auth import router as auth_router
+from app.routers.events import router as events_router
 
 
 def create_app(*, initialize_schema: bool = True) -> FastAPI:
@@ -27,6 +28,7 @@ def create_app(*, initialize_schema: bool = True) -> FastAPI:
         lifespan=lifespan,
     )
     application.include_router(auth_router, prefix="/api/auth")
+    application.include_router(events_router, prefix="/api/events")
     return application
 
 
