@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 
 from sqlalchemy import select, update
 from sqlalchemy.exc import SQLAlchemyError
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, joinedload
 
 from app.models import Booking, BookingStatus, Event
 
@@ -87,3 +87,14 @@ def book_tickets(db: Session, *, user_id: int, event_id: int, tickets: int) -> B
     except SQLAlchemyError as error:
         db.rollback()
         raise BookingPersistenceError from error
+
+
+def get_user_bookings(db: Session, *, user_id: int) -> list[Booking]:
+    """Return only a user's booking rows, newest first, with retained events loaded."""
+    statement = (
+        select(Booking)
+        .options(joinedload(Booking.event))
+        .where(Booking.user_id == user_id)
+        .order_by(Booking.created_at.desc(), Booking.id.desc())
+    )
+    return list(db.scalars(statement).all())
