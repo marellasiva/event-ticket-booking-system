@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 from app.core.dependencies import get_current_admin_user, get_current_user
 from app.database import get_db
 from app.models import Event, User
+from app.schemas.bookings import BookingRequest, BookingResponse
 from app.schemas.events import EventCreateRequest, EventResponse, EventUpdateRequest
 from app.schemas.inventory import AddSeatsRequest
 from app.schemas.search import EventSearchParams
@@ -22,6 +23,14 @@ from app.services.events import (
     search_upcoming_events,
     soft_delete_event,
     update_event,
+)
+from app.services.bookings import (
+    BookingPersistenceError,
+    EventSoldOutError,
+    EventStartedError,
+    EventUnavailableError,
+    InsufficientSeatsError,
+    book_tickets,
 )
 
 
@@ -105,6 +114,58 @@ def search_events(
         min_price=filters.min_price,
         max_price=filters.max_price,
     )
+
+
+@router.post(
+    "/{event_id}/book",
+    response_model=BookingResponse,
+    status_code=status.HTTP_201_CREATED,
+    summary="Book tickets for an event",
+    responses={
+        404: {"description": "Event not found"},
+        409: {"description": "Event has started, is sold out, or has insufficient seats"},
+        500: {"description": "Booking transaction failed"},
+    },
+)
+def create_booking(
+    event_id: int,
+    request: BookingRequest,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> BookingResponse:
+    """Reserve tickets for the JWT user and return a persisted confirmation."""
+    try:
+        return book_tickets(
+            db,
+            user_id=current_user.id,
+            event_id=event_id,
+            tickets=request.tickets,
+        )
+    except EventUnavailableError:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Event not found",
+        ) from None
+    except EventStartedError:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Event has already started",
+        ) from None
+    except EventSoldOutError:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Event is sold out",
+        ) from None
+    except InsufficientSeatsError:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Insufficient seats available",
+        ) from None
+    except BookingPersistenceError:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Booking could not be completed; no changes were saved",
+        ) from None
 
 
 @router.put(

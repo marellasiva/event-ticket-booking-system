@@ -2,7 +2,7 @@
 
 EventHub is a full-stack event discovery and ticket booking application being built for the Incubyte Software Craftsperson Apprenticeship assessment. It will provide a FastAPI API and a React single-page application backed by persistent SQLite storage.
 
-> **Development status:** Phase 5 complete (authentication, admin event management, upcoming event listing, seat inventory administration, and event search). Booking operations and the complete frontend are planned for later phases.
+> **Development status:** Phase 6 complete (authentication, event management/search, and atomic ticket booking). Booking history/cancellation and the complete frontend are planned for later phases.
 
 ## Planned features
 
@@ -14,6 +14,7 @@ EventHub is a full-stack event discovery and ticket booking application being bu
 - Argon2id password hashing, bearer JWT authentication, and USER/ADMIN authorization dependencies.
 - Admin event CRUD, authenticated upcoming-event listing, and transactional seat inventory adjustments.
 - Authenticated database-backed event search with optional composable filters.
+- Authenticated ticket booking with price snapshots, transactional seat deduction, and oversell protection.
 - Isolated backend test database and genuine Red-Green-Refactor development.
 
 ## Technology stack
@@ -81,12 +82,12 @@ The planned API contract includes:
 | GET | `/api/events/search` | Implemented; Authenticated |
 | PUT | `/api/events/{id}` | Implemented; Admin |
 | DELETE | `/api/events/{id}` | Implemented; Admin |
-| POST | `/api/events/{id}/book` | Authenticated |
+| POST | `/api/events/{id}/book` | Implemented; Authenticated |
 | POST | `/api/events/{id}/add-seats` | Implemented; Admin |
 | GET | `/api/bookings/me` | Authenticated |
 | POST | `/api/bookings/{id}/cancel` | Authenticated, owner only |
 
-Authentication, event management, and search endpoints are implemented. In Swagger, register and log in, then click **Authorize** and enter `Bearer <access_token>`. Normal users and admins can call `GET /api/events` and `GET /api/events/search`; creation, updates, deletion, and seat changes require an admin token. Admin-only operations use a shared dependency that validates the JWT and checks the user's persisted role. Event codes are normalized and checked before writes, with the database unique constraint as the final protection against concurrent duplicates. Event deletion is **soft deletion**: it marks the event unavailable, hides it from upcoming results, and retains the event row so existing booking foreign keys and purchase history remain intact. Seat additions use one atomic SQL update, so concurrent increments do not overwrite each other; request validation happens before the transaction and invalid quantities leave inventory unchanged.
+Authentication, event management, search, and ticket booking endpoints are implemented. In Swagger, register and log in, then click **Authorize** and enter `Bearer <access_token>`. Normal users and admins can call the authenticated event and search endpoints and book tickets; event creation, updates, deletion, and seat changes require an admin token. Admin-only operations use a shared dependency that validates the JWT and checks the user's persisted role. Event codes are normalized and checked before writes, with the database unique constraint as the final protection against concurrent duplicates. Event deletion is **soft deletion**: it marks the event unavailable, hides it from upcoming results, and retains the event row so existing booking foreign keys and purchase history remain intact. Seat additions use one atomic SQL update, so concurrent increments do not overwrite each other; request validation happens before the transaction and invalid quantities leave inventory unchanged.
 
 ### Event search
 
@@ -112,11 +113,25 @@ GET /api/events/search?category=Concert&min_price=100&max_price=1000
 
 Search uses parameterized SQLAlchemy predicates, not in-memory or hardcoded event data. Text input is treated as literal search text (including SQL `LIKE` wildcard characters), while date bounds are converted to UTC day boundaries.
 
+### Ticket booking
+
+`POST /api/events/{event_id}/book` requires a bearer token and a JSON body containing a positive whole-number `tickets` value. Booleans, fractions, zero, negative values, strings, and missing quantities are rejected. The API returns a booking ID, authenticated user ID, event ID and summary, ticket quantity, confirmation timestamp/status, and the total charged.
+
+```text
+POST /api/events/42/book
+Authorization: Bearer <access_token>
+Content-Type: application/json
+
+{"tickets": 2}
+```
+
+The server calculates `total_price` from the event's `Decimal` ticket price at booking time and stores that total on the booking. It conditionally decrements seats with one SQL `UPDATE` that succeeds only if enough seats remain and the event is still active and upcoming. The booking insert and seat update commit together in one SQLite transaction; if insertion or commit fails, both changes roll back. SQLite serializes competing writes, and the conditional seat check is re-evaluated by each writer, so requests cannot sell the same remaining seats twice. Sold-out, past, deleted, missing, or insufficient-inventory requests leave both the seat count and booking table unchanged.
+
 ## Testing and TDD
 
 Backend tests use a unique SQLite file under pytest's temporary directory, not the application database. For each feature, tests are written and run first to demonstrate failing behavior (red), committed, then implementation is added and verified (green), followed by refactoring and a rerun. Run the suite from `backend/` with `.venv\Scripts\python.exe -m pytest --cov=app --cov-report=term-missing`.
 
-**Phase 5 test result:** 113 tests passed across the database/models, authentication, event administration, and search suites. The executed coverage report measured 91% statement coverage for `app/`. Booking API and frontend behavior are not covered yet.
+**Phase 6 test result:** 133 tests passed across database/models, authentication, event administration/search, and booking suites. The executed coverage report measured 92% statement coverage for `app/`. Booking history/cancellation and frontend behavior are not covered yet.
 
 ## Screenshots
 
@@ -130,9 +145,9 @@ AI tools were used to help plan the project foundation, prepare initial scaffold
 
 The `prompts/README.md` explains how to preserve complete ChatGPT and GitHub Copilot exports without editing them. Conversation exports are not generated automatically by this repository setup. Save complete copies from the chat tools into `prompts/` and redact only what the assessment permits before making the repository public.
 
-## Known limitations (Phase 5)
+## Known limitations (Phase 6)
 
-- Booking API routes and frontend workflows are not implemented.
+- Booking history and cancellation endpoints are not implemented yet.
 - Frontend is an initial shell; no booking or admin workflow is available.
 - The schema initializer uses `create_all`; a migration workflow has not been added. There is no password reset or account lockout flow yet.
 - Screenshots and final assessment reflection remain future work.
