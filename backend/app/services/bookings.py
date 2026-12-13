@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import dataclass
 from datetime import datetime, timezone
 
 from sqlalchemy import select, update
@@ -33,6 +34,33 @@ class InsufficientSeatsError(BookingError):
 
 class BookingPersistenceError(Exception):
     """Raised when a database failure prevents an atomic booking from completing."""
+
+
+class BookingNotFoundError(Exception):
+    """Raised when a cancellation targets a missing booking."""
+
+
+class BookingOwnershipError(Exception):
+    """Raised when a user attempts to cancel another user's booking."""
+
+
+class BookingAlreadyCancelledError(Exception):
+    """Raised when a cancelled booking is submitted for cancellation again."""
+
+
+class CancellationEventStartedError(Exception):
+    """Raised when cancellation is requested at or after event start."""
+
+
+class CancellationPersistenceError(Exception):
+    """Raised when a cancellation transaction cannot be safely completed."""
+
+
+@dataclass(frozen=True)
+class CancellationResult:
+    booking_id: int
+    ticket_quantity: int
+    available_seats: int
 
 
 def book_tickets(db: Session, *, user_id: int, event_id: int, tickets: int) -> Booking:
@@ -98,3 +126,75 @@ def get_user_bookings(db: Session, *, user_id: int) -> list[Booking]:
         .order_by(Booking.created_at.desc(), Booking.id.desc())
     )
     return list(db.scalars(statement).all())
+
+
+def cancel_user_booking(
+    db: Session, *, booking_id: int, user_id: int
+) -> CancellationResult:
+    """Transition one owned confirmed booking and restore its seats atomically."""
+    now = datetime.now(timezone.utc)
+    cancel_statement = (
+        update(Booking)
+        .where(
+            Booking.id == booking_id,
+            Booking.user_id == user_id,
+            Booking.status == BookingStatus.CONFIRMED,
+            Booking.event_id.in_(
+                select(Event.id).where(Event.starts_at > now)
+            ),
+        )
+        .values(status=BookingStatus.CANCELLED)
+        .returning(Booking.id, Booking.event_id, Booking.ticket_quantity)
+        .execution_options(synchronize_session=False)
+    )
+
+    try:
+        booking_row = db.execute(cancel_statement).one_or_none()
+        if booking_row is None:
+            db.rollback()
+            booking = db.scalar(
+                select(Booking)
+                .options(joinedload(Booking.event))
+                .where(Booking.id == booking_id)
+            )
+            if booking is None:
+                raise BookingNotFoundError(booking_id)
+            if booking.user_id != user_id:
+                raise BookingOwnershipError(booking_id)
+            if booking.status is BookingStatus.CANCELLED:
+                raise BookingAlreadyCancelledError(booking_id)
+            if booking.event.starts_at <= now:
+                raise CancellationEventStartedError(booking_id)
+            raise CancellationPersistenceError
+
+        event_id = booking_row.event_id
+        tickets = booking_row.ticket_quantity
+        restore_statement = (
+            update(Event)
+            .where(Event.id == event_id)
+            .values(available_seats=Event.available_seats + tickets)
+            .returning(Event.available_seats)
+            .execution_options(synchronize_session=False)
+        )
+        available_seats = db.execute(restore_statement).scalar_one_or_none()
+        if available_seats is None:
+            raise CancellationPersistenceError
+
+        db.commit()
+        return CancellationResult(
+            booking_id=booking_id,
+            ticket_quantity=tickets,
+            available_seats=available_seats,
+        )
+    except (
+        BookingNotFoundError,
+        BookingOwnershipError,
+        BookingAlreadyCancelledError,
+        CancellationEventStartedError,
+        CancellationPersistenceError,
+    ):
+        db.rollback()
+        raise
+    except SQLAlchemyError as error:
+        db.rollback()
+        raise CancellationPersistenceError from error
