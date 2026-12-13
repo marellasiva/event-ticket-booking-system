@@ -18,11 +18,17 @@ from app.services.users import (
 
 SAMPLE_EVENTS = (
     ("EVT-MUSIC-2035", "Midnight Jazz Sessions", "The Glasshouse", "Music", 38, Decimal("1250.00")),
+    ("EVT-ROCK-2035", "Indie Rock Under the Stars", "Skyline Amphitheatre", "Music", 90, Decimal("1750.00")),
     ("EVT-TECH-2035", "Future Technology Conference", "Innovation Arena", "Technology", 180, Decimal("2499.00")),
-    ("EVT-SPORT-2035", "City Marathon Cup", "Riverside Stadium", "Sports", 300, Decimal("799.00")),
-    ("EVT-THEATRE-2035", "Modern Theatre Evening", "Civic Arts Center", "Theatre", 90, Decimal("899.00")),
-    ("EVT-WORKSHOP-2035", "Design Systems Workshop", "Studio 4", "Workshop", 45, Decimal("1499.00")),
+    ("EVT-AI-2035", "Artificial Intelligence Summit", "Digital District Hub", "Technology", 120, Decimal("2999.00")),
+    ("EVT-CRICKET-2035", "City Cricket Premier Night", "Riverside Cricket Stadium", "Cricket", 300, Decimal("799.00")),
+    ("EVT-T20-2035", "Champions T20 Showdown", "Metropolitan Sports Ground", "Cricket", 420, Decimal("1299.00")),
     ("EVT-CULTURE-2035", "Crafts and Culture Fair", "Central Gardens", "Cultural", 220, Decimal("499.00")),
+    ("EVT-FESTIVAL-2035", "Festival of Colours", "Union Cultural Grounds", "Cultural", 350, Decimal("699.00")),
+    ("EVT-THEATRE-2035", "Modern Theatre Evening", "Civic Arts Center", "Theatre", 90, Decimal("899.00")),
+    ("EVT-COMEDY-2035", "City Stage Comedy Showcase", "Royal Theatre Hall", "Theatre", 110, Decimal("649.00")),
+    ("EVT-WORKSHOP-2035", "Design Systems Workshop", "Studio 4", "Workshop", 45, Decimal("1499.00")),
+    ("EVT-PHOTOGRAPHY-2035", "Street Photography Walkshop", "Old Town Learning Studio", "Workshop", 32, Decimal("999.00")),
 )
 
 
