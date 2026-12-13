@@ -7,6 +7,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core.config import settings
+from app.core.dependencies import get_current_user
 from app.core.security import DUMMY_PASSWORD_HASH, create_access_token, verify_password
 from app.database import get_db
 from app.models import User
@@ -67,3 +68,13 @@ def login(
         access_token=token,
         expires_in=settings.access_token_expire_minutes * 60,
     )
+
+
+@router.get(
+    "/me",
+    response_model=UserResponse,
+    summary="Get the authenticated user's profile",
+)
+def get_my_profile(current_user: User = Depends(get_current_user)) -> User:
+    """Return the caller's safe profile fields for role-aware frontend navigation."""
+    return current_user
