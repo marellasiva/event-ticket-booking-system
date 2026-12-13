@@ -1,0 +1,8761 @@
+User attachment
+
+Event Ticket Booking System Incubyte Assessment(1).pdf
+PDF
+Congratulations, Siva! You have reached the assessment round of the Incubyte Software Craftsperson Apprenticeship selection process.
+
+I have reviewed your email and the attached assessment PDF. Here is what you need to do.
+
+Current application status
+Assessment round
+Eligible to participate
+Company
+
+Incubyte
+
+Assessment
+
+Event Ticket Booking System
+
+Deadline
+
+13 December 2026
+
+Submission time
+
+10:00 PM IST
+
+1. Selection process
+Profile shortlisting 
+
+Pre-placement talk 
+
+Complete and submit assessment (current stage)
+
+Assessment evaluation
+Interview shortlisting
+Interview process
+You are not yet selected for the interview. Your assessment performance will determine the next stage.
+
+2. What is your assessment?
+You need to develop a full-stack Event Ticket Booking System, similar to a simple BookMyShow application.
+
+
+Example of how your final application could look.
+Your application must support:
+
+User features
+
+Admin features
+
+Register and login
+
+Add events
+
+View upcoming events
+
+Update events
+
+Search and filter events
+
+Delete events
+
+Book tickets
+
+Add available seats
+
+View booking history
+
+Manage events
+
+Cancel bookings
+
+Admin authorization
+
+You must also implement ticket availability, unique event codes, booking validation and cancellation rules. 
+Event Ticket Booking System Incubyte Assessment(1).pdf
+
+3. Which technology should you use?
+I recommend the following stack because it is relatively straightforward to implement within your deadline.
+
+Technology
+
+Purpose
+
+Python
+
+Programming language
+
+FastAPI
+
+Backend
+
+React.js
+
+Frontend
+
+Tailwind CSS
+
+UI design
+
+SQLite
+
+Database
+
+JWT
+
+Authentication
+
+Pytest
+
+Testing
+
+Git & GitHub
+
+Version control
+
+
+Important: Java and Spring Boot are not listed among the permitted backend technologies in this assessment.
+
+4. Important requirements to avoid rejection
+Incubyte is particularly interested in your development process, not just the final application.
+
+TDD: Write tests before implementing functionality. Follow Red → Green → Refactor.
+
+Git commits: Commit frequently with meaningful messages.
+
+AI usage: ChatGPT and other AI tools are explicitly encouraged.
+
+AI co-authorship: Include AI co-author information in commits where AI was used.
+
+Chat history: Save complete AI conversations in the prompts/ folder.
+
+Fresh repository: Create a new repository for this assessment.
+
+No plagiarism: Do not copy another developer's project.
+
+These are explicitly mentioned in the assessment document. 
+Event Ticket Booking System Incubyte Assessment(1).pdf
+
+5. Two-day completion plan
+Date
+
+Tasks
+
+12 Dec – Morning
+
+Project setup, database and authentication
+
+12 Dec – Afternoon
+
+Event APIs and tests
+
+12 Dec – Evening
+
+Booking and cancellation logic
+
+13 Dec – Morning
+
+React frontend
+
+13 Dec – Afternoon
+
+Admin dashboard and integration
+
+13 Dec – Evening
+
+Testing, README and submission
+
+Aim to submit by 8 PM, leaving two hours before the official deadline.
+
+6. Final submission checklist
+Assessment progress
+0/14
+
+
+Working backend API
+
+Working React frontend
+
+Database integration
+
+Registration and login
+
+Event management
+
+Ticket booking and cancellation
+
+TDD tests and test report
+
+Git commit history with AI co-authorship
+
+README with setup instructions
+
+Application screenshots
+
+My AI Usage section
+
+Complete AI chat history in prompts/
+
+Public GitHub link or Git bundle
+
+Submit through Google Form
+7. How I can help you complete this assessment
+I can guide you from scratch, including software installation, folder structure, backend development, frontend development, TDD testing, Git commands, README documentation and submission preparation.
+
+I can also explain each part of the code in simple English so that you can confidently explain your own implementation during the interview.
+
+My recommendation is to start with Python + FastAPI + React + SQLite today. You have sufficient time to attempt the project if you start now and prioritize the mandatory features. Deployment is optional.
+
+i need as pdf shows conntent
+We will follow the Incubyte assessment PDF requirements exactly, without skipping any mandatory features. Below is the complete project specification in simple English, following the PDF's structure.
+
+TDD Kata: Event Ticket Booking System
+1. Objective
+Design, develop and test a full-stack Event Ticket Booking System that demonstrates:
+
+REST API development
+
+Database management
+
+Frontend development
+
+Test-Driven Development (TDD)
+
+Git version control
+
+Responsible AI usage
+
+2. Backend API (RESTful)
+Technology selection
+The PDF permits the following backend technologies:
+
+Technology
+
+Framework
+
+Node.js / TypeScript
+
+Express / NestJS
+
+Python
+
+Django / FastAPI
+
+Ruby
+
+Rails
+
+For our project, I suggest Python with FastAPI.
+
+Database
+We can use SQLite, PostgreSQL or MongoDB. An in-memory database is not permitted.
+
+User authentication
+User registration
+
+User login
+
+JWT token-based authentication
+
+Protected API endpoints
+
+User and admin authorization
+
+Mandatory API endpoints
+Method
+
+Endpoint
+
+Purpose
+
+POST
+
+/api/auth/register
+
+Register user
+
+POST
+
+/api/auth/login
+
+Login user
+
+POST
+
+/api/events
+
+Add event (Admin)
+
+GET
+
+/api/events
+
+View upcoming events
+
+GET
+
+/api/events/search
+
+Search events
+
+PUT
+
+/api/events/:id
+
+Update event (Admin)
+
+DELETE
+
+/api/events/:id
+
+Delete event (Admin)
+
+POST
+
+/api/events/:id/book
+
+Book tickets
+
+POST
+
+/api/events/:id/add-seats
+
+Add seats (Admin)
+
+GET
+
+/api/bookings/me
+
+View personal bookings
+
+POST
+
+/api/bookings/:id/cancel
+
+Cancel booking
+
+Event database fields
+Field
+
+Example
+
+Unique ID
+
+1
+
+Event code
+
+EVT001
+
+Name
+
+Music Festival
+
+Venue
+
+Chennai
+
+Category
+
+Concert
+
+Date and time
+
+25 Dec 2026, 6 PM
+
+Ticket price
+
+₹500
+
+Available seats
+
+100
+
+Business rules
+Rule
+
+Required functionality
+
+Unique event code
+
+Duplicate event codes must be rejected during creation and updating.
+
+Ticket count
+
+Must be a whole number of at least 1.
+
+Seat availability
+
+Users cannot book more than the available seats.
+
+Invalid booking
+
+Available seats must remain unchanged.
+
+Past events
+
+Users cannot book events that have already started or passed.
+
+Booking record
+
+Store user, event, ticket count, total price, booking time and status.
+
+Total price
+
+Use the ticket price at the time of booking multiplied by ticket count.
+
+Cancellation
+
+Only the booking owner can cancel before the event starts.
+
+Seat restoration
+
+Cancelled tickets must be returned to available seats.
+
+Duplicate cancellation
+
+A booking cannot be cancelled twice.
+
+Event Ticket Booking System Incubyte Assessment(1).pdf
+3. Frontend application
+The PDF requires all four of these technologies:
+
+HTML5
+
+CSS3
+
+Tailwind CSS
+
+React.js
+
+Required pages
+Glowpass | Event booking page login page by Prateek Sahu on Dribbble
+1. Login and registration
+
+Allow users to create accounts and log in.
+
+Vachagan Muradyan | Software Engineer
+2. Event dashboard
+
+Display upcoming events with price, venue, category, date and available seats.
+
+Tixy - Premier Events
+3. Search and filter
+
+Search by name, venue, category, date range and price range.
+
+Mehr Business Event-Tickets online verkaufen? Jetzt kostenlos starten!
+4. Ticket booking
+
+Select ticket quantity. Disable booking for sold-out or started events.
+
+Myday | Devpost
+5. My Bookings
+
+Display personal bookings and provide cancellation when eligible.
+
+Manage Events | Eventmie Lite
+6. Admin dashboard
+
+Add, update and delete events, and increase available seats.
+
+Illustrative design references, not screenshots from the assessment PDF.
+The application must be responsive, visually appealing and user-friendly. 
+Event Ticket Booking System Incubyte Assessment(1).pdf
+
+4. Test-Driven Development (TDD)
+This is a mandatory requirement.
+
+
+We must write tests before implementing functionality and maintain genuine Red-Green-Refactor Git history.
+
+Suggested test cases based on the PDF:
+
+Test case
+
+Expected result
+
+Valid registration
+
+Account created
+
+Valid login
+
+JWT token returned
+
+Unauthorized access
+
+Rejected
+
+Admin creates event
+
+Event created
+
+Normal user creates event
+
+Rejected
+
+Duplicate event code
+
+Rejected
+
+Book two available tickets
+
+Successful
+
+Book zero tickets
+
+Rejected
+
+Book negative tickets
+
+Rejected
+
+Book fractional tickets
+
+Rejected
+
+Book more than available seats
+
+Rejected
+
+Book past event
+
+Rejected
+
+Cancel valid booking
+
+Seats restored
+
+Cancel another user's booking
+
+Rejected
+
+Cancel booking twice
+
+Rejected
+
+Cancel after event starts
+
+Rejected
+
+We must also follow clean coding practices, SOLID principles, meaningful naming and maintainable code. 
+Event Ticket Booking System Incubyte Assessment(1).pdf
+
+5. Git and version control
+Create a fresh Git repository and commit changes frequently with descriptive messages.
+
+Example commit sequence:
+
+test: Add failing registration tests
+feat: Implement user registration
+refactor: Improve authentication service
+test: Add failing event creation tests
+feat: Implement event creation
+test: Add ticket booking tests
+feat: Implement ticket booking
+These are example commit messages. Actual commits must reflect the work performed.
+
+6. AI usage policy
+Incubyte allows and encourages the use of ChatGPT.
+
+However, we must follow three requirements.
+
+AI co-authorship: Every commit involving AI assistance must include a co-author trailer.
+
+git commit -m "feat: Implement user registration
+
+
+Co-authored-by: ChatGPT <AI@users.noreply.github.com>"
+
+README documentation: Include a section named My AI Usage describing the tools used, how they were used and their impact on development.
+
+AI chat history: Save every assessment-related AI conversation in the prompts/ folder without summarizing or editing it. The PDF permits redacting credentials, personal information and local file paths.
+
+You must also be prepared to explain your AI usage during the interview. 
+Event Ticket Booking System Incubyte Assessment(1).pdf
+
+7. Project folder structure
+The following is my suggested folder structure to satisfy the PDF requirements.
+
+event-ticket-booking-system/
+│
+├── backend/
+│   ├── app/
+│   │   ├── main.py
+│   │   ├── database.py
+│   │   ├── models/
+│   │   ├── schemas/
+│   │   ├── routes/
+│   │   ├── services/
+│   │   └── utils/
+│   ├── tests/
+│   ├── requirements.txt
+│   └── .env.example
+│
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   ├── context/
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   └── package.json
+│
+├── prompts/
+├── screenshots/
+├── test-report.txt
+├── .gitignore
+└── README.md
+8. Mandatory deliverables
+Submission checklist
+
+0/14
+
+
+Complete working backend
+
+Complete working frontend
+
+Persistent database
+
+Fresh Git repository
+
+TDD commit history
+
+AI co-authorship
+
+README project explanation
+
+Backend and frontend setup instructions
+
+Application screenshots
+
+My AI Usage documentation
+
+Test report
+
+Complete AI chat history
+
+GitHub repository link or Git bundle
+
+Google Form submission
+Deployment is optional and provides additional credit.
+
+9. Submission methods
+Option 1: Submit a public GitHub repository link.
+
+Option 2: Submit a Git bundle if you prefer to keep your repository private.
+
+Create the bundle:
+
+git bundle create MarellaSiva.bundle --all
+
+Verify the bundle:
+
+git bundle verify MarellaSiva.bundle
+
+Event Ticket Booking System Incubyte Assessment(1).pdf
+10. Final technology stack
+Component
+
+Selected technology
+
+Backend
+
+Python + FastAPI
+
+Frontend
+
+React.js
+
+Styling
+
+HTML5, CSS3, Tailwind CSS
+
+Database
+
+SQLite
+
+ORM
+
+SQLAlchemy
+
+Authentication
+
+JWT
+
+Testing
+
+Pytest
+
+Version control
+
+Git and GitHub
+
+Development editor
+
+VS Code
+
+AI assistant
+
+ChatGPT
+
+These are my suggested technology choices within the PDF's permitted requirements.
+
+Submission deadline: 13 December 2026, 10:00 PM IST.
+
+We can develop this project from scratch, step by step, following every requirement in the PDF, including TDD, Git commits, testing, frontend, backend and documentation.
+
+now i want to bulid proper now to bulid
+Siva, we will now build the Event Ticket Booking System from scratch, following the Incubyte assessment PDF properly. I will provide the code, file names, terminal commands, testing instructions and explanations step by step.
+
+We will follow genuine TDD rather than writing the entire application first and adding tests afterward.
+
+1. Final project technology stack
+Component
+
+Technology
+
+Project name
+
+EventHub
+
+Backend
+
+Python + FastAPI
+
+Frontend
+
+React.js
+
+UI design
+
+HTML5, CSS3, Tailwind CSS
+
+Database
+
+SQLite
+
+ORM
+
+SQLAlchemy
+
+Authentication
+
+JWT
+
+Testing
+
+Pytest
+
+Code editor
+
+VS Code
+
+Version control
+
+Git & GitHub
+
+These are our selected technologies within the PDF requirements.
+
+2. Development roadmap
+Project development tracker
+
+0/12
+
+
+Phase 1 — Software installation and project setup
+
+
+Phase 2 — Database design and configuration
+
+
+Phase 3 — User registration and login with JWT
+
+
+Phase 4 — Admin event management APIs
+
+
+Phase 5 — Event search and filtering
+
+
+Phase 6 — Ticket booking and business rules
+
+
+Phase 7 — Booking history and cancellation
+
+
+Phase 8 — React and Tailwind CSS frontend
+
+
+Phase 9 — Frontend and backend integration
+
+
+Phase 10 — Final testing and test report
+
+
+Phase 11 — README, screenshots and AI chat history
+
+
+Phase 12 — GitHub and assessment submission
+
+Phase 1: Project setup
+Step 1: Install required software
+You are using Windows, so we will use the VS Code PowerShell terminal.
+
+precis0x (@precisox) on X
+Visual Studio Code
+
+Code editor
+Download VS Code
+
+GitHub - thevkrant/Login-form-using-python-tkinter
+Python 3.12
+
+Backend development
+Download Python
+
+Dasturlash Node.js kursi «Najot Ta'lim»
+Node.js LTS
+
+React frontend development
+Download Node.js
+
+Git アイコン、ロゴ、シンボル – 無料ダウンロード PNG、SVG
+Git
+
+Version control and TDD commit history
+Download Git
+
+During Python installation, select Add Python to PATH if the installer provides that option.
+
+Step 2: Verify installations
+Open VS Code and select Terminal → New Terminal.
+
+Execute these commands one by one:
+
+python --version
+
+node --version
+
+npm --version
+
+git --version
+
+All four commands should display version numbers.
+
+Step 3: Create the project folder
+Run:
+
+mkdir event-ticket-booking-system
+cd event-ticket-booking-system
+code .
+
+This will open your new project folder in VS Code.
+
+Step 4: Initialize Git
+The PDF requires a fresh repository created after receiving the assessment.
+
+git init
+git branch -M main
+
+Configure Git if you haven't configured it previously:
+
+git config user.name "Marella Siva"
+git config user.email "YOUR_GITHUB_EMAIL"
+
+Replace YOUR_GITHUB_EMAIL with your actual GitHub email or GitHub-provided private email.
+
+Step 5: Create the initial folders
+mkdir backend
+mkdir prompts
+mkdir screenshots
+
+We will create the frontend using Vite later.
+
+Your VS Code Explorer should look like this:
+
+EVENT-TICKET-BOOKING-SYSTEM
+
+backend
+prompts
+screenshots
+.gitignore
+
+README.md
+
+Step 6: Create .gitignore
+Create a new file named .gitignore in the root project folder.
+
+Paste this code:
+
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Database
+*.db
+*.sqlite3
+
+# Environment variables
+.env
+.env.local
+
+# Node.js
+node_modules/
+dist/
+
+# Editor
+.vscode/
+
+# Operating system
+.DS_Store
+Thumbs.db
+This prevents unnecessary files, local databases and secret environment variables from being uploaded to GitHub.
+
+Step 7: Create README.md
+Create another file named README.md in the root folder.
+
+
+# EventHub - Event Ticket Booking System
+
+A full-stack Event Ticket Booking System developed
+for the Incubyte Software Craftsperson Apprenticeship
+assessment.
+
+## Technology Stack
+
+- Backend: Python and FastAPI
+- Frontend: React and Tailwind CSS
+- Database: SQLite
+- ORM: SQLAlchemy
+- Authentication: JWT
+- Testing: Pytest
+
+## Development Approach
+
+This project follows Test-Driven Development (TDD)
+using the Red-Green-Refactor cycle.
+
+## My AI Usage
+
+ChatGPT was used to understand the assessment
+requirements, select the technology stack and
+plan the initial project structure.
+We will update this README as we develop the application.
+
+Step 8: Make your first Git commit
+git add .
+
+git commit -m "chore: Initialize event ticket booking project" -m "Created initial project structure with AI-assisted planning." -m "Co-authored-by: ChatGPT <AI@users.noreply.github.com>"
+
+The AI co-author is mandatory for AI-assisted commits according to the PDF.
+
+Step 9: Set up the Python backend
+cd backend
+python -m venv .venv
+
+Activate the virtual environment:
+
+.\.venv\Scripts\Activate.ps1
+
+Install the backend packages:
+
+pip install fastapi uvicorn sqlalchemy pydantic-settings pyjwt "pwdlib[argon2]" pytest httpx pytest-cov email-validator
+
+Save the dependencies:
+
+pip freeze > requirements.txt
+
+Package explanation
+Package
+
+Purpose
+
+FastAPI
+
+Create REST APIs
+
+Uvicorn
+
+Run backend server
+
+SQLAlchemy
+
+Connect and manage database
+
+PyJWT
+
+Generate and verify JWT tokens
+
+pwdlib
+
+Secure password hashing
+
+Pytest
+
+Write and execute tests
+
+HTTPX
+
+Test API endpoints
+
+pytest-cov
+
+Generate test coverage reports
+
+email-validator
+
+Validate email addresses
+
+Your first task now
+Complete the above setup in VS Code. If you already have the required software installed, skip the installation and start with Step 2.
+
+Send me a screenshot of your VS Code terminal after running the four version commands.
+
+After verifying your setup, we will build Phase 2 and begin writing actual backend tests and implementation code.
+
+Remember to preserve this conversation in your prompts/ folder before submission, as required by Incubyte.
+
+now i want to start bulinding that assignment help me how to bulid that one
+Siva, let's start building your Incubyte Event Ticket Booking System assignment now. I will guide you step by step, including which files to create, where to paste the code, which commands to execute and how to test the application.
+
+Your submission deadline is today, 13 December 2026, at 10:00 PM IST, so we should prioritize the mandatory requirements.
+
+1. Our project development plan
+Phase
+
+Task
+
+Estimated time
+
+1
+
+Project setup
+
+20 minutes
+
+2
+
+Database and authentication
+
+1 hour
+
+3
+
+Event management APIs
+
+1 hour
+
+4
+
+Booking and cancellation
+
+1 hour
+
+5
+
+React and Tailwind frontend
+
+2–3 hours
+
+6
+
+Integration and testing
+
+1–2 hours
+
+7
+
+GitHub, README and submission
+
+1 hour
+
+These are approximate estimates, not guaranteed completion times.
+
+2. Final application design
+We will name our application EventHub.
+
+EventHub — Discover & Book Events
+User dashboard
+
+Event Ticket Selling Platform | UI/UX Case Study :: Behance
+Login and registration
+Event List by Dinesh Danny on Dribbble
+Admin dashboard
+E-commerce - Prioticket
+Ticket booking
+Myday | Devpost
+My Bookings
+Design inspiration for our application, not completed project screenshots.
+3. Technologies we will use
+Part II: AI — Chapter 3.1: Familiarisation with Python | Solutions for Class 9 ICSE Exploring Robotics & Artificial Intelligence | KnowledgeBoat
+Python + FastAPI
+
+Backend development
+File:React-icon.svg - Wikimedia Commons
+React.js
+
+Frontend development
+Tailwind CSS Logo PNG Vector (SVG) Free Download
+Tailwind CSS
+
+Application styling
+Free Download SQLite Logo in Vector Formats
+SQLite
+
+Permanent database storage
+Icon Github #154266 - Free Icons Library
+Git and GitHub
+
+Version control and submission
+Phase 1 — Start building
+Step 1: Open VS Code
+Open Visual Studio Code on your laptop or desktop.
+
+Press Ctrl + ` to open the terminal.
+
+Alternatively, select Terminal → New Terminal.
+
+<AsyncImage query="Visual Studio Code Windows integrated PowerShell terminal new terminal menu screenshot" aspectRatio="16:9"/>
+
+Step 2: Check installed software
+Copy and paste the following commands into your terminal.
+
+python --version
+node --version
+npm --version
+git --version
+
+If all four display version numbers, continue.
+
+If any software is missing, install it from the official website:
+
+Software
+
+Download
+
+Python
+
+Download
+
+Node.js LTS
+
+Download
+
+Git
+
+Download
+
+Step 3: Create the project
+Run the following commands in PowerShell. If you already created the project folder earlier, open that folder instead.
+
+cd $HOME
+mkdir event-ticket-booking-system
+cd event-ticket-booking-system
+code .
+
+Step 4: Create the folder structure
+Run these commands in the new project's terminal.
+
+git init
+git branch -M main
+
+mkdir backend
+mkdir prompts
+mkdir screenshots
+
+New-Item README.md -ItemType File
+New-Item .gitignore -ItemType File
+
+Your folder structure should now look like this:
+
+<box border radius="lg" padding={3} gap={2}>
+<row>
+<icon name="folder-open" color="#dca54c"/>
+**EVENT-TICKET-BOOKING-SYSTEM**
+</row>
+{#each ["backend","prompts","screenshots"] as folder}
+<row>
+<box width="16px"/>
+<icon name="folder" color="#dca54c"/>
+{folder}
+</row>
+{/each}
+{#each [".gitignore","README.md"] as file}
+<row>
+<box width="16px"/>
+<icon name="file-text" color="secondary"/>
+{file}
+</row>
+{/each}
+</box>
+
+Step 5: Configure .gitignore
+Click the .gitignore file and paste:
+
+<CodeBlock language="text" editable>
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+*.db
+*.sqlite3
+
+.env
+.env.local
+
+node_modules/
+dist/
+
+.vscode/
+Thumbs.db
+</CodeBlock>
+
+Save using Ctrl + S.
+
+Step 6: Configure README.md
+Open README.md and paste:
+
+<CodeBlock language="markdown" editable>
+# EventHub - Event Ticket Booking System
+
+A full-stack event ticket booking application
+for the Incubyte Software Craftsperson
+Apprenticeship assessment.
+
+Technology Stack
+Python
+
+FastAPI
+
+SQLite
+
+SQLAlchemy
+
+React.js
+
+Tailwind CSS
+
+Pytest
+
+JWT Authentication
+
+Development Methodology
+Test-Driven Development (TDD) using
+the Red-Green-Refactor approach.
+
+My AI Usage
+ChatGPT was used for understanding requirements,
+project planning and development guidance.
+</CodeBlock>
+
+Step 7: Create your first Git commit
+Run:
+
+git add .
+
+git commit -m "chore: Initialize EventHub project" -m "Co-authored-by: ChatGPT <AI@users.noreply.github.com>"
+
+This is important because Incubyte requires a fresh repository and AI co-authorship.
+
+Step 8: Install backend dependencies
+Run:
+
+cd backend
+python -m venv .venv
+
+Activate the environment:
+
+.\.venv\Scripts\Activate.ps1
+
+Install the required packages:
+
+python -m pip install fastapi uvicorn sqlalchemy pydantic-settings pyjwt "pwdlib[argon2]" pytest httpx pytest-cov email-validator
+
+Save the installed dependencies:
+
+python -m pip freeze | Set-Content -Encoding utf8 requirements.txt
+
+Step 9: Create the backend folders
+mkdir app
+mkdir tests
+
+New-Item app/__init__.py -ItemType File
+New-Item app/main.py -ItemType File
+New-Item tests/test_health.py -ItemType File
+
+Step 10: Write our first test (TDD — Red)
+The assessment specifically requires tests to be written before implementation.
+
+Open backend/tests/test_health.py and paste:
+
+<CodeBlock language="python" editable>
+from fastapi.testclient import TestClient
+from app.main import app
+
+client = TestClient(app)
+
+def test_health_check():
+response = client.get("/health")
+
+assert response.status_code == 200
+assert response.json() == {
+"status": "running"
+}
+</CodeBlock>
+
+Run the test from the backend folder:
+
+python -m pytest -v
+
+Initially, the test should fail because we have not implemented the application.
+
+Record the failing test in Git:
+
+git add .
+git commit -m "test: Add failing health check test" -m "Co-authored-by: ChatGPT <AI@users.noreply.github.com>"
+
+Step 11: Implement our first API (TDD — Green)
+Open backend/app/main.py and paste:
+
+<CodeBlock language="python" editable>
+from fastapi import FastAPI
+
+app = FastAPI(
+title="EventHub API",
+description="Event Ticket Booking System",
+version="1.0.0"
+)
+
+@app.get("/health")
+def health_check():
+return {"status": "running"}
+</CodeBlock>
+
+Run the test again:
+
+python -m pytest -v
+
+Expected output:
+
+<box background="#111827" theme="dark" radius="md" padding={3}>
+<text color="#e5e7eb" preserveWhitespace={true}>================ test session starts ================
+
+collected 1 item
+
+tests/test_health.py::test_health_check <text color="#4ade80" inline={true}>PASSED</text>
+
+<text color="#4ade80">================= 1 passed =================</text></text>
+</box>
+
+If the test passes, commit the implementation:
+
+git add .
+git commit -m "feat: Implement health check API" -m "Co-authored-by: ChatGPT <AI@users.noreply.github.com>"
+
+Step 12: Run your backend application
+python -m uvicorn app.main:app --reload
+
+Open this URL in your browser:
+
+http://127.0.0.1:8000/docs
+
+<AsyncImage query="FastAPI Swagger UI localhost API documentation default interface GET endpoint" aspectRatio="16:9"/>
+
+You should see the FastAPI Swagger documentation with your health endpoint.
+
+Your current progress
+{@body const tasks=["Check software installations","Create project folder","Initialize Git","Create README and gitignore","Create first Git commit","Install backend dependencies","Create backend folders","Write failing test","Implement health API","Pass first test","Run FastAPI server"]}
+{@body const [done,setDone]=DIL.useState([])}
+<card gap={2}>
+<row>
+Phase 1 progress
+<spacer/>
+<text color="secondary">{Math.round(done.length/tasks.length*100)}%</text>
+</row>
+<box height={2} radius="full" background="surface-tertiary" clip={true}>
+<box height="100%" background="#16a34a" width={$DIL9%}/>
+
+Start with Step 1 now. Once your FastAPI Swagger page opens, send me a screenshot. We will immediately proceed to Phase 2: SQLite database, user registration, login, password hashing and JWT authentication.
+
+The code above is the initial setup, not the complete assignment, and I have not executed it on your computer. Keep this conversation for the mandatory AI chat history submission.
+
+User attachment
+Your Python installation is successful. However, Node.js and npm are either not installed or not added to your system PATH.
+
+1. Current installation status
+Software
+
+Status
+
+Python 3.12.10
+
+Installed
+
+Node.js
+
+Not detected
+
+npm
+
+Not detected
+
+Git
+
+Not verified
+
+You don't need to reinstall Python.
+
+2. Install Node.js
+Node.js is required to build our React frontend.
+
+Step 1: Open the official website:
+
+Download Node.js
+
+Step 2: Select the LTS version.
+
+How to set up Cypress and Typescript End to End Test Automation Framework from Scratch Step by Step Guide. | by Ganesh Hegde | Medium
+Step 3: Download the Windows Installer (.msi), normally x64 for a standard Intel or AMD Windows computer.
+
+Step 4: Open the downloaded installer.
+
+How to install JavaScript?
+Conectar-se ao feed do Azure Artifacts – npm - Azure Artifacts | Microsoft Learn
+How to Install Node.js and Npm on Windows 10/Windows 11 | by Valentin Despa | DevOps with Valentine | Medium
+During installation:
+
+Click Next.
+
+Accept the license agreement.
+
+Keep the default installation location.
+
+Ensure npm package manager and Add to PATH are selected.
+
+Click Install and then Finish.
+
+Note: npm is automatically installed with Node.js. No separate installation is required.
+
+3. Verify Node.js and npm
+Close your current Command Prompt and open a new one.
+
+Run:
+
+node --version
+npm --version
+Both commands should display version numbers.
+
+4. Check Git
+Run:
+
+git --version
+If Git is not recognized, download it here:
+
+Download Git for Windows
+
+Install it using the default settings, then reopen Command Prompt.
+
+5. Final verification
+Run all four commands again:
+
+python --version
+node --version
+npm --version
+git --version
+6. Installation checklist
+Software setup
+
+1/5 completed
+
+
+Python
+
+Node.js
+
+npm
+
+Git
+
+Visual Studio Code
+For now, just install Node.js and verify Git. Send me a screenshot after running all four commands. Then we will start creating the actual Event Ticket Booking System in VS Code.
+
+User attachment
+You are on the correct Node.js download page.
+
+Step 1: Download Node.js
+Your selected settings are correct, assuming your computer is x64.
+
+Option
+
+Selection
+
+Version
+
+v26.15.0 (LTS)
+
+Operating system
+
+Windows
+
+Architecture
+
+x64
+
+Package manager
+
+npm
+
+Click the green “Windows Installer (.msi)” button at the bottom left of your screen.
+
+Do not select Standalone Binary (.zip). You don't need to execute the PowerShell commands shown on the website.
+
+Step 2: Install Node.js
+After downloading:
+
+Open the downloaded .msi file.
+
+Click Next.
+
+Accept the license agreement.
+
+Keep the default installation location.
+
+Keep all default components, including npm and Add to PATH.
+
+Skip optional additional build tools.
+
+Click Install.
+
+Click Finish.
+
+Step 3: Verify installation
+Close your old Command Prompt and open a new Command Prompt.
+
+Run:
+
+node --version
+npm --version
+git --version
+Node.js and npm should now display version numbers.
+
+Complete the installation and send me a screenshot of the Command Prompt output. Then we can continue building your assignment.
+
+C:\Users\gobbi>node --version
+'node' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Users\gobbi>npm --version
+'npm' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Users\gobbi>git --version
+git version 2.41.0.windows.1
+
+C:\Users\gobbi>
+Python and Git are installed successfully. Only Node.js and npm are remaining.
+
+Software
+
+Status
+
+Python 3.12.10
+
+ Installed
+
+Git 2.41.0
+
+ Installed
+
+Node.js
+
+ Not detected
+
+npm
+
+ Not detected
+
+Step 1: Check whether Node.js is installed
+Copy and paste this command into your Command Prompt:
+
+dir "C:\Program Files\nodejs"
+If it shows files such as node.exe and npm.cmd
+Node.js is installed, but there may be a PATH issue.
+
+Run:
+
+set "PATH=%PATH%;C:\Program Files\nodejs"
+Then check:
+
+node --version
+npm --version
+This updates PATH temporarily for your current Command Prompt.
+
+If it shows "File Not Found"
+You may not have completed the Node.js installation.
+
+Open your Downloads folder.
+
+Find the downloaded Node.js .msi installer.
+
+Double-click the installer.
+
+Click Next and accept the license.
+
+Keep the default installation settings.
+
+Click Install and Finish.
+
+Close Command Prompt and reopen it.
+
+Then run:
+
+node --version
+npm --version
+What you need to do now
+First, execute this command:
+
+dir "C:\Program Files\nodejs"
+Send me the output. Based on that, I will guide you through the correct fix. There is no need to reinstall Python or Git.
+
+C:\Users\gobbi>dir "C:\Program Files\nodejs"
+ Volume in drive C is Windows
+ Volume Serial Number is 5013-4024
+
+ Directory of C:\Program Files\nodejs
+
+13-12-2026  08:30 AM    <DIR>          .
+13-12-2026  08:30 AM    <DIR>          ..
+01-12-2026  02:57 PM             3,094 install_tools.bat
+07-12-2026  06:22 PM        99,943,752 node.exe
+01-12-2026  01:21 PM               702 nodevars.bat
+13-12-2026  08:30 AM    <DIR>          node_modules
+01-12-2026  01:20 PM             2,073 npm
+01-12-2026  01:20 PM               538 npm.cmd
+01-12-2026  01:21 PM             1,700 npm.ps1
+01-12-2026  01:20 PM             2,073 npx
+01-12-2026  01:20 PM               538 npx.cmd
+01-12-2026  01:21 PM             1,700 npx.ps1
+               9 File(s)     99,956,170 bytes
+               3 Dir(s)  23,534,669,824 bytes free
+
+C:\Users\gobbi>
+Good! Node.js and npm are already installed successfully. Your Command Prompt is not detecting them because of a likely PATH issue. No need to reinstall anything.
+
+Step 1: Fix the PATH temporarily
+Copy and paste this command into your current Command Prompt:
+
+set "PATH=%PATH%;C:\Program Files\nodejs"
+Press Enter.
+
+Now execute:
+
+node --version
+npm --version
+Both should display version numbers.
+
+Step 2: Fix the PATH permanently
+To ensure Node.js works in VS Code and future terminal sessions:
+
+Press the Windows key.
+
+Search for Edit the system environment variables.
+
+Open it.
+
+Click Environment Variables.
+
+Under User variables, select Path.
+
+Click Edit.
+
+Click New.
+
+Paste the following path:
+
+C:\Program Files\nodejs
+
+9. Click OK on all open windows.
+
+How to Fix Environment Variables Not Working in Windows 11 - TechYorker
+[Solved] node: The term node is not recognized as the name of a cmdlet, function, script file, or operable program. | Blog | CodeWithHarry
+Como instalar o Node.js no Windows (2025)
+Step 3: Verify everything
+Close Command Prompt and VS Code completely. Open a new Command Prompt and execute:
+
+python --version
+node --version
+npm --version
+git --version
+Current software status
+Software
+
+Status
+
+Python 3.12.10
+
+✓ Installed
+
+Git 2.41.0
+
+✓ Installed
+
+Node.js
+
+✓ Installed
+
+npm
+
+✓ Installed
+
+PATH configuration
+
+Pending verification
+
+First complete Step 1 and send me the output. Once Node.js and npm are working, we can immediately start creating your Event Ticket Booking System project.
+
+set "PATH=%PATH%;C:\Program Files\nodejs"
+Yes, that is the correct command.
+
+Paste it into Command Prompt (CMD) and press Enter.
+
+set "PATH=%PATH%;C:\Program Files\nodejs"
+It will not display any output. That is normal.
+
+Next, run these two commands one by one:
+
+node --version
+npm --version
+If both display version numbers, the temporary PATH fix is successful.
+
+Send me the output of both commands. Then we can start building your assignment.
+
+C:\Users\gobbi>et "PATH=%PATH%;C:\Program Files\nodejs"
+'et' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Users\gobbi>
+There is a small typing mistake. You entered et instead of set. The letter s is missing.
+
+Step 1: Copy and paste this exact command
+set "PATH=%PATH%;C:\Program Files\nodejs"
+Press Enter. No output is expected.
+
+Step 2: Check Node.js
+node --version
+Step 3: Check npm
+npm --version
+Expected output
+v26.15.0
+11.21.3
+The exact version numbers may vary.
+
+Once both commands display version numbers, we can start building your Event Ticket Booking System.
+
+C:\Users\gobbi>set "PATH=%PATH%;C:\Program Files\nodejs"
+
+C:\Users\gobbi>
+Perfect! The PATH command executed successfully. No output is normal.
+
+Step 1: Verify Node.js and npm
+Now copy and paste these commands into the same Command Prompt:
+
+node --version
+npm --version
+Step 2: Verify all required software
+python --version
+node --version
+npm --version
+git --version
+Software
+
+Status
+
+Python
+
+✓ Installed
+
+Git
+
+✓ Installed
+
+Node.js
+
+Awaiting verification
+
+npm
+
+Awaiting verification
+
+Send me the output. Once verified, we will create the project folder in VS Code and start developing the actual Event Ticket Booking System.
+
+Keep this Command Prompt open because the PATH fix is currently temporary.
+
+C:\Users\gobbi>python --version
+Python 3.12.10
+
+C:\Users\gobbi>node --version
+v26.15.0
+
+C:\Users\gobbi>npm --version
+11.21.3
+
+C:\Users\gobbi>git --version
+git version 2.41.0.windows.1
+
+C:\Users\gobbi>
+Excellent, Siva! All the required software is now working. We can start building the actual Incubyte assignment.
+
+Software installation completed
+Python
+
+3.12.10
+
+Node.js
+
+26.15.0
+
+npm
+
+11.21.3
+
+Git
+
+2.41.0
+
+4/4 required tools verified
+Phase 1: Create the Event Ticket Booking System
+Keep your current Command Prompt open because the Node.js PATH fix is temporary.
+
+Step 1: Create the project folder
+Copy and execute these commands one by one in your current Command Prompt.
+
+cd %USERPROFILE%
+mkdir event-ticket-booking-system
+cd event-ticket-booking-system
+Step 2: Initialize Git
+git init
+git branch -M main
+This creates a fresh Git repository, as required by Incubyte.
+
+Step 3: Create project folders
+mkdir backend
+mkdir prompts
+mkdir screenshots
+Step 4: Create the React frontend
+Execute:
+
+npm create vite@latest frontend -- --template react
+If it asks for permission to install create-vite, enter y and press Enter.
+
+After creation, execute:
+
+cd frontend
+npm install
+npm install tailwindcss @tailwindcss/vite axios react-router-dom
+cd ..
+Step 5: Open the project in VS Code
+code .
+If code is not recognized, open VS Code manually and select File → Open Folder → event-ticket-booking-system.
+
+Step 6: Verify your project structure
+Your VS Code Explorer should look similar to this:
+
+EVENT-TICKET-BOOKING-SYSTEM
+
+backend
+
+frontend
+
+node_modules
+public
+src
+package.json
+index.html
+vite.config.js
+prompts
+screenshots
+Step 7: Set up the Python backend
+In your existing Command Prompt, execute:
+
+cd backend
+python -m venv .venv
+Activate the virtual environment:
+
+.venv\Scripts\activate.bat
+Install the required packages:
+
+python -m pip install fastapi uvicorn sqlalchemy pyjwt "pwdlib[argon2]" pytest httpx pytest-cov email-validator pydantic-settings
+Save the dependencies:
+
+python -m pip freeze > requirements.txt
+Overall project progress
+Assignment progress
+
+7%
+
+
+Software installation
+
+Project folder creation
+
+Git initialization
+
+React frontend setup
+
+Python backend setup
+
+Database implementation
+
+Registration and login
+
+Admin event management
+
+Search and filtering
+
+Ticket booking
+
+Booking cancellation
+
+Frontend design and integration
+
+TDD testing
+
+README and AI documentation
+
+GitHub submission
+Complete Steps 1–7 and send me a screenshot of your VS Code. Next, we will create the backend files, write our first failing tests and implement the database and authentication.
+
+We will follow the PDF's mandatory TDD process, AI co-authorship and documentation requirements throughout development. The project is not yet built; these commands establish its foundation.
+
+User attachment
+now i want to start in vs code help me out or give me give proper prompt to bulid new website for vs code agent as per my exact project assaigment
+Yes, you can use the GitHub Copilot Agent in VS Code to build your Event Ticket Booking System. Your Incubyte assessment explicitly encourages AI-assisted development, provided you follow its TDD, Git commit and AI transparency requirements.
+
+I have prepared a detailed master prompt based on your exact assessment PDF, including all mandatory API endpoints, business rules, frontend features, testing and submission requirements.
+
+Step 1: Open a new project in VS Code
+Your screenshot shows that you are currently inside Employee CRM Project.
+
+Do not build the assignment inside that existing project. Incubyte requires a fresh repository.
+
+Open your Command Prompt and execute:
+
+cd %USERPROFILE%
+mkdir event-ticket-booking-system
+cd event-ticket-booking-system
+git init
+git branch -M main
+code .
+If you already created the folder, use that folder instead.
+
+Alternatively, click the dropdown beside Employee CRM Project in your current agent window and select your new project folder.
+
+Step 2: Select the Copilot Agent
+In the VS Code Agent window:
+
+Project: event-ticket-booking-system
+
+Assistant: Copilot
+
+Mode: Agent
+
+Model: Auto, or a capable coding model available to you
+
+Permissions: Default permissions
+
+Keep the interactive approval mode enabled so you can review the agent's changes.
+
+Step 3: Copy this complete master prompt
+Paste the following prompt into the box that says "What feature are you dreaming up?"
+
+Act as a senior full-stack software engineer, UI/UX designer, testing engineer, and technical mentor.
+
+Help me develop a complete, professional, responsive, maintainable full-stack Event Ticket Booking System named "EventHub" for the Incubyte Software Craftsperson Apprenticeship assessment.
+
+Follow all the requirements below strictly. This is an assessment project, not just a frontend demonstration. Every mandatory feature must work with a real backend and persistent database.
+
+1. Development Environment
+I am using Windows and Visual Studio Code.
+
+Installed software:
+
+Python 3.12.10
+
+Node.js v26.15.0
+
+npm 11.21.3
+
+Git 2.41.0
+
+Inspect the current workspace before creating files. Use a fresh Git repository. Do not modify unrelated projects.
+
+2. Technology Stack
+Use the following technologies:
+
+Backend:
+
+Python
+
+FastAPI
+
+SQLAlchemy ORM
+
+SQLite persistent database
+
+Pydantic validation
+
+JWT token-based authentication
+
+Argon2 password hashing
+
+Frontend:
+
+React.js with Vite
+
+HTML5
+
+CSS3
+
+Tailwind CSS
+
+Axios
+
+React Router
+
+Lucide React icons
+
+Testing:
+
+Pytest
+
+FastAPI TestClient
+
+HTTPX
+
+pytest-cov
+
+React Testing Library and Vitest where appropriate
+
+Version control:
+
+Git and GitHub
+
+Use compatible dependency versions and document them.
+
+Do not use an in-memory database as the application database. Do not replace backend functionality with mock data or localStorage.
+
+3. Application Architecture
+Create a clean, modular architecture with separation of concerns.
+
+Suggested structure:
+
+event-ticket-booking-system/
+
+backend/
+
+app/
+
+main.py
+
+database.py
+
+config.py
+
+models/
+
+schemas/
+
+routes/
+
+services/
+
+repositories/
+
+utils/
+
+tests/
+
+requirements.txt
+
+.env.example
+
+frontend/
+
+src/
+
+components/
+
+pages/
+
+layouts/
+
+services/
+
+context/
+
+hooks/
+
+utils/
+
+App.jsx
+
+main.jsx
+
+public/
+
+package.json
+
+vite.config.js
+
+prompts/
+
+screenshots/
+
+test-report.txt
+
+README.md
+
+.gitignore
+
+Adjust this structure only when technically justified. Avoid unnecessary complexity.
+
+4. User Authentication
+Implement complete user registration and login.
+
+Requirements:
+
+Full name, email and password registration.
+
+Validate email and password.
+
+Reject duplicate email addresses.
+
+Hash passwords securely.
+
+Never return password hashes in API responses.
+
+Generate JWT access tokens during login.
+
+Validate JWT tokens for protected endpoints.
+
+Implement role-based authorization for USER and ADMIN.
+
+Public registration must create normal users only.
+
+Provide a secure, documented method to create the initial admin account.
+
+Do not hardcode production credentials or JWT secrets.
+
+Implement frontend authentication state, protected routes and logout.
+
+5. Database Design
+Create persistent database models for Users, Events and Bookings.
+
+Users:
+
+id
+
+full_name
+
+email
+
+password_hash
+
+role
+
+created_at
+
+Events:
+
+id
+
+event_code
+
+name
+
+venue
+
+category
+
+event_datetime
+
+ticket_price
+
+seats_available
+
+Bookings:
+
+id
+
+user_id
+
+event_id
+
+tickets
+
+total_price
+
+booking_datetime
+
+status
+
+Booking status must support confirmed and cancelled.
+
+Use proper primary keys, foreign keys, unique constraints and relationships.
+
+Use precise monetary calculations and consistent timezone-aware date handling.
+
+6. Mandatory REST API Endpoints
+Implement the following exact endpoints.
+
+Authentication:
+
+POST /api/auth/register
+
+POST /api/auth/login
+
+Events (protected):
+
+POST /api/events
+
+Admin only.
+
+Create an event.
+
+GET /api/events
+
+Return upcoming events.
+
+GET /api/events/search
+
+Search by event name, venue, category, date range and price range.
+
+Support combining filters.
+
+PUT /api/events/:id
+
+Admin only.
+
+Update event details.
+
+DELETE /api/events/:id
+
+Admin only.
+
+Delete an event.
+
+Preserve booking history and database integrity when handling deletion.
+
+Document the chosen deletion behavior.
+
+Bookings (protected):
+
+POST /api/events/:id/book
+
+Book tickets for the authenticated user.
+
+Example request body: {"tickets": 2}
+
+POST /api/events/:id/add-seats
+
+Admin only.
+
+Increase available seats.
+
+Example request body: {"seats": 50}
+
+GET /api/bookings/me
+
+Return only the authenticated user's bookings.
+
+POST /api/bookings/:id/cancel
+
+Allow cancellation only by the user who made the booking.
+
+Use FastAPI path parameter syntax internally while preserving the specified URL structure.
+
+Return appropriate HTTP status codes, clear error messages and validated response schemas.
+
+Provide interactive Swagger API documentation.
+
+7. Mandatory Business Rules
+Implement every business rule below.
+
+Unique event code:
+
+No two events can share an event code.
+
+Reject duplicate codes during creation and updating.
+
+Return a clear error.
+
+Ticket quantity:
+
+Must be a whole number of at least 1.
+
+Reject zero, negative, fractional and invalid quantities.
+
+Reject quantities greater than available seats.
+
+Invalid requests must not change available seats.
+
+Booking:
+
+Past events and events that have already started cannot be booked.
+
+Successful bookings must decrease available seats by the number of tickets.
+
+Every successful booking must store the user, event, ticket count, total price, booking date and time, and confirmed status.
+
+Calculate total price using the ticket price at the time of booking.
+
+Later changes to event prices must not alter existing booking totals.
+
+Prevent concurrent bookings from overselling seats.
+
+Use database transactions to maintain consistency.
+
+Cancellation:
+
+Only the booking owner can cancel.
+
+Cancellation is permitted only before the event starts.
+
+Change booking status to cancelled.
+
+Restore the correct number of available seats.
+
+Reject repeated cancellations.
+
+Prevent concurrent cancellations from restoring seats twice.
+
+Admin seat management:
+
+Accept only valid positive whole-number seat additions.
+
+Restrict access to administrators.
+
+8. Frontend Design
+Build a professional, modern and responsive event booking website.
+
+Brand name: EventHub
+
+Design direction:
+
+Premium event booking platform.
+
+Dark navy navigation bar.
+
+Clean light backgrounds.
+
+Indigo and violet accent colors.
+
+Professional typography.
+
+Attractive event cards.
+
+Rounded corners and subtle shadows.
+
+Smooth, restrained transitions.
+
+Consistent spacing and reusable components.
+
+Responsive desktop, tablet and mobile layouts.
+
+Accessible forms, buttons and navigation.
+
+Clear loading, success, error and empty states.
+
+Do not copy another website's source code or branding.
+
+Use original UI components and properly licensed or locally generated placeholder imagery.
+
+9. Required Frontend Pages
+Login Page
+Email and password fields.
+
+Password visibility toggle.
+
+Validation messages.
+
+Login button.
+
+Link to registration.
+
+Responsive professional layout.
+
+Registration Page
+Full name.
+
+Email.
+
+Password.
+
+Confirm password.
+
+Form validation.
+
+Registration button.
+
+Link to login.
+
+User Dashboard
+Navigation bar with EventHub logo.
+
+Upcoming events.
+
+My Bookings navigation.
+
+User profile information and logout.
+
+Attractive hero section.
+
+Search bar.
+
+Category filters.
+
+Venue filter.
+
+Date range filter.
+
+Price range filter.
+
+Responsive event card grid.
+
+Each event card must display:
+
+Event name.
+
+Event code.
+
+Category.
+
+Venue.
+
+Date and time.
+
+Ticket price.
+
+Available seats.
+
+Book button.
+
+Disable the Book button when the event is sold out or has already started.
+
+Ticket Booking
+Create a booking modal or dedicated booking interface.
+
+Include:
+
+Event details.
+
+Ticket quantity selector.
+
+Available seat count.
+
+Dynamic total price.
+
+Booking confirmation button.
+
+Success and error messages.
+
+Connect this interface to the actual booking API.
+
+Refresh available seats after successful bookings.
+
+My Bookings Page
+Display:
+
+Event name.
+
+Event date and venue.
+
+Number of tickets.
+
+Total booking price.
+
+Booking date.
+
+Confirmed or cancelled status.
+
+Cancel button for eligible bookings.
+
+Include a cancellation confirmation dialog.
+
+Refresh booking information and seat availability after cancellation.
+
+Admin Dashboard
+Provide an admin-only interface with:
+
+Event management table.
+
+Add Event form.
+
+Edit Event form.
+
+Delete Event confirmation.
+
+Add Seats interface.
+
+Event search.
+
+Available seat information.
+
+Useful summary cards derived from real application data.
+
+Event forms must support all mandatory event fields.
+
+Enforce admin authorization in both frontend and backend.
+
+10. Test-Driven Development (MANDATORY)
+Follow genuine Red-Green-Refactor development.
+
+Do not generate the entire implementation first and add tests afterward.
+
+For each backend feature:
+
+Write meaningful failing tests before implementation.
+
+Run the tests and show the actual failing results.
+
+Commit the failing tests.
+
+Implement the minimum functionality required.
+
+Run the tests again and show the actual passing results.
+
+Commit the implementation.
+
+Refactor when appropriate.
+
+Run the tests again.
+
+Commit genuine refactoring changes.
+
+Pause for my review at each important stage.
+
+Never fabricate test results, commit history, timestamps or coverage reports.
+
+Use an isolated test database so testing does not modify the application database.
+
+Required test scenarios:
+
+Successful user registration.
+
+Duplicate email rejection.
+
+Invalid registration.
+
+Successful login.
+
+Incorrect password rejection.
+
+Missing or invalid JWT rejection.
+
+Normal users cannot perform admin operations.
+
+Admin event creation.
+
+Duplicate event code rejection.
+
+Duplicate event code during update.
+
+Event update.
+
+Event deletion.
+
+Upcoming event listing.
+
+Search by name, venue and category.
+
+Date range and price range filtering.
+
+Successful ticket booking.
+
+Correct seat deduction.
+
+Correct total price calculation.
+
+Zero ticket rejection.
+
+Negative ticket rejection.
+
+Fractional ticket rejection.
+
+Excessive ticket quantity rejection.
+
+Invalid booking does not change seats.
+
+Sold-out event booking rejection.
+
+Past event booking rejection.
+
+Concurrent booking does not oversell.
+
+Successful booking cancellation.
+
+Seat restoration after cancellation.
+
+Another user's cancellation rejection.
+
+Repeated cancellation rejection.
+
+Cancellation after event start rejection.
+
+Concurrent cancellation consistency.
+
+User booking history isolation.
+
+Admin seat addition.
+
+Invalid seat addition rejection.
+
+Existing booking prices remain unchanged after event price updates.
+
+Add further meaningful tests where appropriate.
+
+Aim for high, meaningful test coverage.
+
+11. Git and AI Co-authorship (MANDATORY)
+Use a fresh Git repository created for this assessment.
+
+The first commit must be after receipt of the assessment.
+
+Make frequent, descriptive commits that reflect actual development.
+
+Every commit involving AI assistance must include the appropriate AI co-author trailer.
+
+For Copilot-assisted commits, include:
+
+Co-authored-by: GitHub Copilot AI@users.noreply.github.com
+
+For ChatGPT-assisted commits, include:
+
+Co-authored-by: ChatGPT AI@users.noreply.github.com
+
+Include both trailers when both tools contributed.
+
+Follow the assessment's formatting requirement of two empty lines before the co-author trailer section.
+
+Use meaningful commit descriptions.
+
+Do not create artificial Red-Green-Refactor history after implementing features.
+
+Do not backdate commits.
+
+Do not commit credentials, secret keys, virtual environments, node_modules or local application databases.
+
+12. Sample Data
+Provide an optional, repeatable development seed script that creates future events in categories such as:
+
+Concert
+
+Conference
+
+Sports
+
+Theatre
+
+Technology
+
+Workshop
+
+Include realistic event names, venues, prices and seat counts.
+
+Generate future event dates relative to the current date.
+
+Do not use hardcoded sample data as a substitute for database-backed functionality.
+
+13. Documentation
+Create a comprehensive README.md containing:
+
+Project title and overview.
+
+Application features.
+
+Technology stack.
+
+Architecture and folder structure.
+
+Database design.
+
+Prerequisites.
+
+Windows setup instructions.
+
+Backend installation instructions.
+
+Frontend installation instructions.
+
+Environment variable configuration.
+
+Admin account creation instructions.
+
+Database initialization and optional seeding.
+
+Commands to run backend and frontend.
+
+API endpoint documentation.
+
+Business rules.
+
+Testing commands.
+
+Actual test results and coverage.
+
+Application screenshots.
+
+Known limitations, if any.
+
+Include a mandatory section titled "My AI Usage".
+
+In that section, accurately document:
+
+Which AI tools were used.
+
+How each tool was used.
+
+Which parts I reviewed, modified and verified.
+
+How AI affected the development workflow.
+
+What I learned and what limitations I encountered.
+
+Do not invent personal reflections or claim that I performed work that I did not perform. Ask me to complete the personal reflection honestly.
+
+14. AI Chat History (MANDATORY)
+Create a prompts/ directory.
+
+Preserve every AI conversation used for this assessment exactly as exported or saved by the respective tool.
+
+Do not summarize, rewrite or convert chat history.
+
+If native export is unavailable, instruct me to save a complete copy of each conversation and identify the AI tool.
+
+Only redact credentials, personal information and local file paths as permitted by the assessment.
+
+Remind me to include my complete ChatGPT and GitHub Copilot conversations.
+
+Do not fabricate missing chat history.
+
+15. Final Deliverables
+The final repository must contain:
+
+Complete working backend.
+
+Complete working React frontend.
+
+Persistent SQLite database configuration.
+
+Authentication and authorization.
+
+All mandatory API endpoints.
+
+All mandatory business rules.
+
+Responsive frontend.
+
+Meaningful automated tests.
+
+Genuine TDD commit history.
+
+AI co-authorship trailers.
+
+Comprehensive README.md.
+
+Actual application screenshots.
+
+Actual test report.
+
+Complete AI chat history in prompts/.
+
+Environment configuration example.
+
+Proper .gitignore.
+
+Generate a real test report using the executed test suite.
+
+Provide instructions for submitting a public GitHub repository link or creating and verifying a Git bundle.
+
+Deployment is optional. Prioritize all mandatory functionality before attempting deployment.
+
+16. Development Execution Plan
+Implement the project incrementally in this order:
+
+Phase 1: Inspect workspace, initialize project structure and Git configuration.
+
+Phase 2: Database configuration and application foundation.
+
+Phase 3: Authentication tests and implementation.
+
+Phase 4: Event management tests and implementation.
+
+Phase 5: Search and filtering tests and implementation.
+
+Phase 6: Ticket booking tests and implementation.
+
+Phase 7: Cancellation and booking history tests and implementation.
+
+Phase 8: React and Tailwind frontend.
+
+Phase 9: Frontend and backend integration.
+
+Phase 10: Full testing, security checks and bug fixing.
+
+Phase 11: README, screenshots, test report and AI documentation.
+
+Phase 12: Final assessment requirement verification and submission preparation.
+
+17. Agent Working Instructions
+Work directly in the selected workspace.
+
+Inspect existing files before editing.
+
+Explain important technical decisions in simple English.
+
+Follow SOLID principles and clean coding practices.
+
+Use meaningful variable, function and file names.
+
+Keep the implementation understandable for a fresher-level developer.
+
+Avoid unnecessary dependencies and overengineering.
+
+Ask for approval before destructive operations.
+
+Do not modify unrelated folders.
+
+Do not disable security controls to bypass errors.
+
+Fix actual compilation, dependency and runtime errors.
+
+Do not claim that a feature works unless it has been verified.
+
+Report missing features and unresolved errors honestly.
+
+Explain each completed feature so I can understand and discuss it during my interview.
+
+Start now with Phase 1 only.
+
+First inspect the workspace, present the implementation plan and initialize the project foundation. Stop after Phase 1 and show me the files created, commands executed, actual results and next steps.
+
+Continue to the next phase only after my approval.
+
+The prompt includes all the mandatory requirements from your assessment PDF. Additional choices such as the EventHub name, color palette, SQLAlchemy, Argon2 and concurrency testing are suggested implementation improvements rather than explicit PDF requirements.
+
+Step 4: Expected website design
+These are visual references for the website we are asking Copilot to build.
+
+Logen — AI Project Builder That Builds & Deploys Full-Stack Projects
+EventHub — User dashboard
+
+Glowpass | Event booking page login page by Prateek Sahu on Dribbble
+Login and registration
+
+Event booking and management Web Dashboard by Hiruni Ramesha on Dribbble
+Admin dashboard
+
+E-commerce - Prioticket
+Ticket booking
+
+Myday | Devpost
+My Bookings
+
+Design inspiration only. Your actual website will be created by the coding agent.
+Step 5: How to continue after each phase
+After Copilot completes Phase 1, review the files and terminal output. If everything is correct, send this next prompt:
+
+Phase 1 is reviewed. Continue with Phase 2 according to the original master prompt. Follow genuine Test-Driven Development, execute the tests, show actual results, maintain descriptive Git commits with AI co-authorship, and explain the implementation in simple English. Do not skip any mandatory assessment requirements. Stop after completing this phase for my review.
+
+You can reuse this prompt by changing the phase number.
+
+Step 6: Important assessment requirements
+Requirement
+
+Priority
+
+Working full-stack application
+
+Mandatory
+
+All 11 REST API endpoints
+
+Mandatory
+
+Persistent database
+
+Mandatory
+
+React and Tailwind CSS
+
+Mandatory
+
+Red-Green-Refactor TDD
+
+Mandatory
+
+AI co-authorship
+
+Mandatory
+
+Complete AI chat history
+
+Mandatory
+
+README and screenshots
+
+Mandatory
+
+Test report
+
+Mandatory
+
+Live deployment
+
+Optional
+
+Do not ask Copilot to generate the entire project in one step. Building it phase by phase will help you maintain genuine TDD history, understand the implementation and identify errors before submission.
+
+Your deadline is tonight at 10:00 PM IST. Prioritize working functionality over decorative features.
+
+Start by opening the new project folder, copying the master prompt and submitting it to the Copilot Agent.
+
+PS C:\Users\gobbi\Desktop\Projects\Employee CRM Project> c
+You are currently in your old Employee CRM Project folder in VS Code PowerShell.
+
+We need to create a separate project for the Incubyte assignment.
+
+Step 1: Move out of the old project
+Remove the c you typed and enter:
+
+cd ..
+
+Your terminal should now show:
+
+PS C:\Users\gobbi\Desktop\Projects>
+Step 2: Create a new project folder
+mkdir event-ticket-booking-system
+
+Step 3: Enter the new folder
+cd event-ticket-booking-system
+
+Step 4: Initialize a fresh Git repository
+git init
+git branch -M main
+
+Step 5: Open the new project in VS Code
+code -n .
+
+This will open a new VS Code window.
+
+Step 6: Verify the project location
+Your new terminal should show:
+
+PS C:\Users\gobbi\Desktop\Projects\event-ticket-booking-system>
+Step 7: Start building with Copilot Agent
+Open Copilot Agent in the new project and paste the complete master prompt I provided above.
+
+Important: Do not paste the master prompt into PowerShell. Paste it into the Copilot Agent chat box.
+
+Complete Steps 1–5 and send me a screenshot. I will guide you from there.
+
+S C:\Users\gobbi\Desktop\Projects\Employee CRM Project> cd .. 
+PS C:\Users\gobbi\Desktop\Projects> mkdir event-ticket-booking-system
+
+
+    Directory: C:\Users\gobbi\Desktop\Projects
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----        13-12-2026  08:37 AM                event-ticket-booking-system
+
+
+PS C:\Users\gobbi\Desktop\Projects> cd event-ticket-booking-system
+PS C:\Users\gobbi\Desktop\Projects\event-ticket-booking-system> git init
+Initialized empty Git repository in C:/Users/gobbi/Desktop/Projects/event-ticket-booking-system/.git/
+PS C:\Users\gobbi\Desktop\Projects\event-ticket-booking-system> git branch -M main
+Great! You have successfully created a new project folder and initialized a fresh Git repository, as required by Incubyte.
+
+Task
+
+Status
+
+Python installation
+
+✓ Completed
+
+Node.js and npm installation
+
+✓ Completed
+
+Git installation
+
+✓ Completed
+
+New project folder
+
+✓ Completed
+
+Git initialization
+
+✓ Completed
+
+Main branch configuration
+
+✓ Completed
+
+Website development
+
+Pending
+
+Step 1: Open your new project in VS Code
+Run this command in your current PowerShell terminal:
+
+code -n .
+
+This will open a new VS Code window with your Event Ticket Booking System folder.
+
+Step 2: Configure Node.js PATH
+In the new VS Code terminal, run:
+
+$env:Path += ";C:\Program Files\nodejs"
+
+Verify:
+
+node --version
+npm --version
+
+This is necessary if you haven't permanently configured your PATH.
+
+Step 3: Open Copilot Agent
+Open the Copilot Agent chat and ensure the selected project is:
+
+event-ticket-booking-system
+
+Do not select Employee CRM Project.
+
+Step 4: Paste the master prompt
+Copy the complete master prompt from my previous message and paste it into the Copilot Agent chat box.
+
+Keep these settings:
+
+Setting
+
+Select
+
+Project
+
+event-ticket-booking-system
+
+Assistant
+
+Copilot
+
+Mode
+
+Agent
+
+Model
+
+Auto
+
+Permissions
+
+Default permissions
+
+Interaction
+
+Interactive
+
+Step 5: Start development
+Click the send arrow in Copilot Agent. It should begin Phase 1 of the development process. Review the proposed changes before approving them.
+
+For now, execute code -n . and send me a screenshot of your new VS Code window. Your project foundation is ready, but the application files have not been created yet.
+
+PS C:\Users\gobbi\Desktop\Projects\event-ticket-booking-system> $env:Path += ";C:\Program Files\nodejs"
+PS C:\Users\gobbi\Desktop\Projects\event-ticket-booking-system> node --version
+>> npm --version
+v26.15.0
+npm : File C:\Program Files\nodejs\npm.ps1 cannot be loaded because running scripts is disabled on this 
+system. For more information, see about_Execution_Policies at https:/go.microsoft.com/fwlink/?LinkID=135170.
+At line:2 char:1
++ npm --version
++ ~~~
+    + CategoryInfo          : SecurityError: (:) [], PSSecurityException
+    + FullyQualifiedErrorId : UnauthorizedAccess
+PS C:\Users\gobbi\Desktop\Projects\event-ticket-booking-system>
+Node.js is working correctly. The npm error occurs because PowerShell blocks the npm.ps1 script under its current execution policy.
+
+You do not need to reinstall Node.js or change your security settings.
+
+Step 1: Fix the npm error
+Run this command in your current VS Code PowerShell terminal:
+
+npm.cmd --version
+
+Expected output:
+
+11.21.3
+Using npm.cmd runs the Windows command launcher instead of the PowerShell script.
+
+Step 2: Verify all software
+python --version
+node --version
+npm.cmd --version
+git --version
+
+Step 3: Current project status
+Requirement
+
+Status
+
+Python
+
+✓ Ready
+
+Node.js
+
+✓ Ready
+
+npm
+
+Awaiting verification
+
+Git
+
+✓ Ready
+
+New project folder
+
+✓ Created
+
+Fresh Git repository
+
+✓ Created
+
+Main branch
+
+✓ Configured
+
+Copilot development
+
+Pending
+
+Step 4: Start Copilot Agent
+Once npm displays its version, open Copilot Agent and paste the complete master prompt I provided earlier.
+
+Add this instruction at the end of that prompt:
+
+My development environment is Windows with VS Code PowerShell. Node.js is installed at C:\Program Files\nodejs. PowerShell blocks npm.ps1, so use npm.cmd and npx.cmd instead of npm and npx when executing commands. Do not change the system execution policy.
+
+The fresh Git repository and main branch have already been initialized. Continue development in the current event-ticket-booking-system workspace. Follow all the original assessment requirements.
+
+For now, simply execute npm.cmd --version. If it displays the version number, you are ready to start building your website using Copilot Agent.
+
+PS C:\Users\gobbi\Desktop\Projects\event-ticket-booking-system> npm.cmd --version
+11.21.3
+PS C:\Users\gobbi\Desktop\Projects\event-ticket-booking-system> python --version
+>> node --version
+>> npm.cmd --version
+>> git --version
+Python 3.12.10
+v26.15.0
+11.21.3
+git version 2.41.0.windows.1
+PS C:\Users\gobbi\Desktop\Projects\event-ticket-booking-system>
+Excellent! All four required tools are working correctly. Your development environment is ready.
+
+Environment setup completed
+Python
+
+3.12.10
+
+Node.js
+
+26.15.0
+
+npm
+
+11.21.3
+
+Git
+
+2.41.0
+
+Fresh Git repository
+
+Correct project directory
+
+Environment setup: 100% completed
+Step 1: Open Copilot Agent
+In VS Code, press Ctrl + Alt + I to open Copilot Chat, or use the Copilot icon.
+
+Ensure your selected workspace is event-ticket-booking-system.
+
+Step 2: Configure the agent
+Setting
+
+Select
+
+Workspace
+
+event-ticket-booking-system
+
+Assistant
+
+Copilot
+
+Mode
+
+Agent
+
+Model
+
+Auto
+
+Permissions
+
+Default permissions
+
+Interaction
+
+Interactive
+
+Step 3: Paste the master prompt
+Copy the complete master prompt I provided earlier into the Copilot Agent chat box.
+
+Also append this updated instruction at the end:
+
+My development environment is now fully configured and verified.
+
+Python: 3.12.10
+Node.js: v26.15.0
+npm: 11.21.3
+Git: 2.41.0
+
+Current workspace:
+C:\Users\gobbi\Desktop\Projects\event-ticket-booking-system
+
+A fresh Git repository has already been initialized with the main branch.
+
+Important Windows instructions:
+
+Use npm.cmd instead of npm.
+
+Use npx.cmd instead of npx.
+
+PowerShell execution policy blocks npm.ps1.
+
+Do not modify the system execution policy.
+
+If Node.js is not detected in a new terminal, add C:\Program Files\nodejs to that terminal's PATH.
+
+Use the Python virtual environment executable directly if activation is blocked.
+
+Start Phase 1 now. Create the project foundation and follow all the requirements in my original master prompt.
+
+Follow genuine Red-Green-Refactor TDD, maintain Git commits with AI co-authorship, and preserve complete AI conversation history.
+
+Execute commands, verify actual results, and explain each completed step. Stop after Phase 1 for my review.
+
+Step 4: Development progress
+Assignment progress
+
+29%
+
+
+Software installation
+
+Fresh project folder
+
+Git initialization
+
+Environment verification
+
+Project foundation
+
+Database configuration
+
+User authentication
+
+Event management
+
+Search and filtering
+
+Ticket booking and cancellation
+
+React and Tailwind frontend
+
+Integration and testing
+
+README and AI documentation
+
+GitHub submission
+You don't need to install anything else manually right now. Copilot can handle the project dependencies during development.
+
+Paste the master prompt and start the agent. Send me its response or a screenshot after Phase 1, and I will help you verify whether it is building the project correctly according to the assessment PDF.
+
+User attachment
+Copilot is asking for the original master prompt because it cannot access our ChatGPT conversation. You have probably pasted only the environment configuration instructions.
+
+No problem. Copy the complete prompt below and paste it into the “Enter your answer” box shown in your screenshot. Then click Submit.
+
+Complete master prompt for VS Code Copilot Agent
+Act as a senior full-stack developer, UI/UX designer, testing engineer and technical mentor.
+
+Help me build a complete, professional, responsive full-stack Event Ticket Booking System named EventHub for the Incubyte Software Craftsperson Apprenticeship assessment.
+
+Follow every mandatory requirement below.
+
+1. Development Environment
+Operating system: Windows
+
+Editor: VS Code
+
+Python: 3.12.10
+
+Node.js: v26.15.0
+
+npm: 11.21.3
+
+Git: 2.41.0
+
+Current workspace: C:\Users\gobbi\Desktop\Projects\event-ticket-booking-system
+
+A fresh Git repository has already been initialized with the main branch.
+
+Use npm.cmd and npx.cmd instead of npm and npx because PowerShell blocks npm.ps1.
+
+If necessary, add C:\Program Files\nodejs to the current terminal PATH.
+
+Do not change the system execution policy.
+
+2. Technology Stack
+Backend:
+
+Python
+
+FastAPI
+
+SQLAlchemy
+
+SQLite persistent database
+
+Pydantic
+
+JWT authentication
+
+Argon2 password hashing
+
+Frontend:
+
+React.js with Vite
+
+HTML5
+
+CSS3
+
+Tailwind CSS
+
+Axios
+
+React Router
+
+Lucide React icons
+
+Testing:
+
+Pytest
+
+HTTPX
+
+FastAPI TestClient
+
+pytest-cov
+
+Version control:
+
+Git and GitHub
+
+Use compatible dependency versions.
+
+3. Project Structure
+Create a clean, modular project structure:
+
+backend/
+
+app/
+
+main.py
+
+database.py
+
+config.py
+
+models/
+
+schemas/
+
+routes/
+
+services/
+
+utils/
+
+tests/
+
+requirements.txt
+
+.env.example
+
+frontend/
+
+src/
+
+components/
+
+pages/
+
+layouts/
+
+services/
+
+context/
+
+App.jsx
+
+main.jsx
+
+public/
+
+package.json
+
+vite.config.js
+
+prompts/
+
+screenshots/
+
+README.md
+
+.gitignore
+
+test-report.txt
+
+Create files when needed during each development phase.
+
+4. Authentication
+Implement:
+
+User registration.
+
+User login.
+
+Secure password hashing.
+
+JWT token generation and validation.
+
+Protected API endpoints.
+
+USER and ADMIN roles.
+
+Duplicate email validation.
+
+Logout.
+
+Secure admin account creation.
+
+Public registration must create normal users only.
+
+Never expose passwords, password hashes or secret keys.
+
+5. Database
+Use a real persistent SQLite database, not an in-memory application database.
+
+Create three main models.
+
+Users:
+
+id
+
+full_name
+
+email
+
+password_hash
+
+role
+
+Events:
+
+id
+
+event_code
+
+name
+
+venue
+
+category
+
+event_datetime
+
+ticket_price
+
+seats_available
+
+Bookings:
+
+id
+
+user_id
+
+event_id
+
+tickets
+
+total_price
+
+booking_datetime
+
+status
+
+Booking status must support confirmed and cancelled.
+
+Use primary keys, foreign keys, unique constraints and proper relationships.
+
+6. Mandatory Backend API Endpoints
+Implement all 11 endpoints exactly as specified.
+
+Authentication:
+
+POST /api/auth/register
+
+POST /api/auth/login
+
+Protected event endpoints:
+
+POST /api/events
+
+Admin only.
+
+Create an event.
+
+GET /api/events
+
+Display all upcoming events.
+
+GET /api/events/search
+
+Search by name, venue, category, date range and price range.
+
+Support combined filters.
+
+PUT /api/events/:id
+
+Admin only.
+
+Update event details.
+
+DELETE /api/events/:id
+
+Admin only.
+
+Delete an event while maintaining database integrity and booking history.
+
+Document deletion behavior.
+
+Protected booking endpoints:
+
+POST /api/events/:id/book
+
+Book tickets.
+
+Request example: {"tickets": 2}
+
+POST /api/events/:id/add-seats
+
+Admin only.
+
+Increase available seats.
+
+Request example: {"seats": 50}
+
+GET /api/bookings/me
+
+Display the authenticated user's bookings.
+
+POST /api/bookings/:id/cancel
+
+Cancel a booking.
+
+Only the booking owner can cancel.
+
+Use FastAPI path parameter syntax internally.
+
+Return appropriate HTTP status codes and clear validation messages.
+
+Provide Swagger API documentation.
+
+7. Mandatory Business Rules
+Unique event code:
+
+No two events may have the same event code.
+
+Reject duplicate codes during creation and updating.
+
+Ticket quantity:
+
+Must be a whole number of at least 1.
+
+Must not exceed available seats.
+
+Reject zero, negative, fractional and invalid quantities.
+
+Invalid bookings must not change available seats.
+
+Event booking:
+
+Past events cannot be booked.
+
+Successful bookings decrease available seats.
+
+Store the user, event, ticket quantity, total price, booking date and time, and confirmed status.
+
+Calculate total price using the ticket price at the time of booking.
+
+Existing booking totals must not change when event prices are updated.
+
+Prevent overselling through proper database transactions.
+
+Cancellation:
+
+Only the booking owner can cancel.
+
+Cancellation is allowed only before the event starts.
+
+Change the status to cancelled.
+
+Return the tickets to available seats.
+
+Reject repeated cancellations.
+
+Ensure seats cannot be restored twice.
+
+Admin seat management:
+
+Only administrators can add seats.
+
+Validate positive whole-number quantities.
+
+8. Website Design
+Create a professional, attractive, modern event booking website named EventHub.
+
+Design requirements:
+
+Premium event booking platform appearance.
+
+Dark navy navigation bar.
+
+Indigo and violet accent colors.
+
+Clean light backgrounds.
+
+Modern typography.
+
+Attractive event cards.
+
+Rounded corners.
+
+Subtle shadows and animations.
+
+Consistent spacing.
+
+Responsive desktop, tablet and mobile layouts.
+
+Accessible forms and buttons.
+
+Loading indicators.
+
+Success and error notifications.
+
+Empty-state messages.
+
+Create original UI components. Do not copy another website's source code or branding.
+
+All features must connect to the actual backend. Do not substitute mock data or localStorage for the database.
+
+9. Mandatory Frontend Pages
+Login Page
+Email.
+
+Password.
+
+Password visibility toggle.
+
+Login button.
+
+Registration link.
+
+Validation messages.
+
+Registration Page
+Full name.
+
+Email.
+
+Password.
+
+Confirm password.
+
+Register button.
+
+Login link.
+
+Form validation.
+
+User Dashboard
+EventHub navigation bar.
+
+Upcoming events.
+
+My Bookings link.
+
+User information.
+
+Logout.
+
+Attractive hero section.
+
+Search bar.
+
+Name, venue and category filters.
+
+Date range filter.
+
+Price range filter.
+
+Responsive event card grid.
+
+Each event card must display:
+
+Event name.
+
+Event code.
+
+Category.
+
+Venue.
+
+Date and time.
+
+Ticket price.
+
+Available seats.
+
+Book button.
+
+Disable the Book button for sold-out events and events that have already started.
+
+Ticket Booking Interface
+Event information.
+
+Ticket quantity selector.
+
+Available seats.
+
+Dynamic total price.
+
+Booking confirmation button.
+
+Success and error messages.
+
+Refresh seat availability after booking.
+
+My Bookings Page
+Display:
+
+Event name.
+
+Venue.
+
+Event date.
+
+Number of tickets.
+
+Total price.
+
+Booking date.
+
+Confirmed or cancelled status.
+
+Cancel button for eligible bookings.
+
+Include a cancellation confirmation dialog.
+
+Refresh booking history and seat availability after cancellation.
+
+Admin Dashboard
+Provide:
+
+Admin-only navigation.
+
+Event management table.
+
+Add Event form.
+
+Edit Event form.
+
+Delete Event confirmation.
+
+Add Seats interface.
+
+Search events.
+
+Available seat information.
+
+Summary cards calculated from actual data.
+
+Enforce admin authorization in both frontend and backend.
+
+10. Test-Driven Development — Mandatory
+Follow genuine Red-Green-Refactor TDD.
+
+For every backend feature:
+
+Write meaningful tests before implementing functionality.
+
+Execute the tests and show actual failing results.
+
+Commit the failing tests.
+
+Implement the functionality.
+
+Execute the tests and show actual passing results.
+
+Commit the implementation.
+
+Refactor when appropriate.
+
+Execute tests again.
+
+Commit genuine refactoring changes.
+
+Do not implement the complete application first and add tests afterward.
+
+Use an isolated test database.
+
+Required tests:
+
+Successful registration.
+
+Duplicate email rejection.
+
+Invalid registration.
+
+Successful login.
+
+Incorrect password rejection.
+
+Invalid JWT rejection.
+
+Unauthorized admin access rejection.
+
+Admin event creation.
+
+Duplicate event code rejection.
+
+Duplicate event code during update.
+
+Event update and deletion.
+
+Upcoming event listing.
+
+Search by name, venue and category.
+
+Date range filtering.
+
+Price range filtering.
+
+Successful ticket booking.
+
+Correct seat deduction.
+
+Correct total price.
+
+Zero ticket rejection.
+
+Negative ticket rejection.
+
+Fractional ticket rejection.
+
+Excessive ticket quantity rejection.
+
+Invalid booking leaves seats unchanged.
+
+Past event booking rejection.
+
+Sold-out event booking rejection.
+
+Successful cancellation.
+
+Correct seat restoration.
+
+Another user's cancellation rejection.
+
+Repeated cancellation rejection.
+
+Cancellation after event start rejection.
+
+User booking history isolation.
+
+Admin seat addition.
+
+Invalid seat addition rejection.
+
+Existing booking price preservation.
+
+Concurrent booking and cancellation consistency.
+
+Aim for meaningful high test coverage.
+
+Never fabricate test results or coverage reports.
+
+11. Git and AI Co-authorship — Mandatory
+Use the current fresh repository.
+
+The first commit must be dated after receiving the assessment.
+
+Make frequent descriptive commits that reflect genuine development.
+
+For every AI-assisted commit, include the appropriate co-author trailer.
+
+For GitHub Copilot:
+
+Co-authored-by: GitHub Copilot AI@users.noreply.github.com
+
+For ChatGPT:
+
+Co-authored-by: ChatGPT AI@users.noreply.github.com
+
+Include both when both tools contributed.
+
+Leave two empty lines before the co-author trailer section as required by the assessment.
+
+Do not fabricate or backdate commits.
+
+Do not commit credentials, secret keys, virtual environments, node_modules or local databases.
+
+12. Sample Event Data
+Provide an optional repeatable database seed script with realistic future events.
+
+Categories:
+
+Concert
+
+Conference
+
+Sports
+
+Theatre
+
+Technology
+
+Workshop
+
+Use future dates relative to the current date.
+
+Include event names, unique event codes, venues, prices and seat availability.
+
+13. README Documentation
+Create a comprehensive README.md with:
+
+Project overview.
+
+Features.
+
+Technology stack.
+
+Architecture.
+
+Folder structure.
+
+Database design.
+
+Prerequisites.
+
+Backend setup instructions.
+
+Frontend setup instructions.
+
+Environment variable configuration.
+
+Admin account creation.
+
+Database initialization.
+
+Sample data instructions.
+
+Commands to run the application.
+
+API endpoint documentation.
+
+Business rules.
+
+Testing instructions.
+
+Actual test results.
+
+Actual application screenshots.
+
+Known limitations.
+
+Include a mandatory section titled "My AI Usage".
+
+Describe:
+
+AI tools used.
+
+How the tools were used.
+
+Their contribution to development.
+
+Their impact on the workflow.
+
+Personal learning and reflection.
+
+Ask me to provide my actual personal reflection. Do not fabricate my experience.
+
+14. AI Chat History — Mandatory
+Create a prompts/ folder.
+
+Preserve every assessment-related ChatGPT and GitHub Copilot conversation exactly as exported or saved.
+
+Do not summarize, edit or convert the conversations.
+
+If native export is unavailable, instruct me to save a complete copy of every conversation and identify the AI tool.
+
+Only redact credentials, personal information and local file paths as permitted by the assessment.
+
+Do not fabricate missing conversations.
+
+15. Final Deliverables
+The final project must include:
+
+Working backend.
+
+Working React frontend.
+
+Persistent database.
+
+All 11 mandatory API endpoints.
+
+All business rules.
+
+User and admin functionality.
+
+Automated tests.
+
+Genuine TDD commit history.
+
+AI co-authorship.
+
+Comprehensive README.md.
+
+Actual application screenshots.
+
+Actual test report.
+
+Complete AI chat history.
+
+Environment configuration example.
+
+Proper .gitignore.
+
+Provide instructions for public GitHub repository submission or Git bundle creation and verification.
+
+Live deployment is optional. Complete mandatory features first.
+
+16. Development Phases
+Phase 1: Project foundation, folder structure, dependencies, Git configuration and initial documentation.
+
+Phase 2: Database configuration and models.
+
+Phase 3: Authentication tests and implementation.
+
+Phase 4: Admin event management tests and implementation.
+
+Phase 5: Event search and filtering.
+
+Phase 6: Ticket booking and validation.
+
+Phase 7: Booking history and cancellation.
+
+Phase 8: React and Tailwind frontend development.
+
+Phase 9: Frontend and backend integration.
+
+Phase 10: Complete testing, bug fixing and test report.
+
+Phase 11: README, screenshots and AI chat history.
+
+Phase 12: Final requirement verification and GitHub submission preparation.
+
+17. Agent Instructions
+Work directly in the current workspace.
+
+Do not modify unrelated projects.
+
+Inspect existing files before editing.
+
+Use clean coding practices and SOLID principles.
+
+Keep the implementation understandable for a fresher-level developer.
+
+Execute necessary terminal commands.
+
+Ask permission before destructive operations.
+
+Fix actual compilation and runtime errors.
+
+Do not disable system security settings.
+
+Do not fabricate results.
+
+Explain important decisions in simple English.
+
+Report incomplete features and unresolved issues honestly.
+
+Help me understand and review the code so I can explain it during my interview.
+
+START NOW
+Start Phase 1 immediately.
+
+The workspace already contains an initialized Git repository.
+
+Create the project foundation, configure dependencies, prepare the folder structure, configure .gitignore and create initial documentation.
+
+Verify the actual results and create a genuine initial Git commit with AI co-authorship.
+
+Stop after completing Phase 1 and report:
+
+Files created.
+
+Commands executed.
+
+Actual results.
+
+Git commit information.
+
+Any errors.
+
+Next development steps.
+
+Wait for my approval before starting Phase 2.
+
+What to do after submitting
+Copilot should start creating the project foundation. It may ask permission to execute terminal commands or create files. Review those requests before approving them.
+
+After Phase 1, your project should have a structure similar to:
+
+event-ticket-booking-system/
+├── .git/
+├── backend/
+├── frontend/
+├── prompts/
+├── screenshots/
+├── .gitignore
+└── README.md
+After Phase 1 is completed
+Send this prompt to Copilot:
+
+Continue with Phase 2 according to the master prompt. Follow genuine Test-Driven Development, run the actual tests, maintain Git commits with AI co-authorship and explain the implementation in simple English. Stop after completing Phase 2 for my review.
+
+You can repeat this instruction for subsequent phases.
+
+Important: The master prompt covers the assessment PDF's mandatory requirements. The EventHub branding, color scheme, specific libraries and additional security and concurrency tests are suggested implementation choices.
+
+Your submission deadline is tonight at 10:00 PM IST, so prioritize working features and mandatory deliverables.
+
+For now, paste the complete master prompt into the answer box and click Submit.
+
+their which name i want to give
+Use the following names for your Incubyte assignment:
+
+Where
+
+Name to give
+
+Website name
+
+EventHub
+
+Project title
+
+EventHub – Event Ticket Booking System
+
+Project folder
+
+event-ticket-booking-system
+
+GitHub repository
+
+event-ticket-booking-system
+
+Copilot session name
+
+EventHub - Incubyte Assessment
+
+Author name
+
+Marella Siva
+
+Git bundle (if required)
+
+MarellaSiva.bundle
+
+I recommend EventHub as your website name. It is simple, professional and relevant to event ticket booking.
+
+The assessment PDF does not specify a mandatory website brand name, so you can use EventHub without changing the assignment requirements.
+
+User attachment
+Here, you do not need to enter a name. Copilot is asking for the complete project instructions (master prompt).
+
+What you need to do
+Go to my previous message titled “Complete master prompt for VS Code Copilot Agent.”
+
+Copy the entire prompt, from “Act as a senior full-stack developer” to “Wait for my approval before starting Phase 2.”
+
+Paste it into the Enter your answer box shown in your screenshot.
+
+Click the blue Submit button.
+
+Do not enter only EventHub or your project name. Copilot needs the complete instructions to understand your assignment.
+
+Your current project setup is correct. Copilot is simply waiting for the requirements before creating any files.
+
+Once you submit the prompt, it should start Phase 1 of your EventHub project.
+
+which prompt now i wnat to give
+Copy the entire prompt below and paste it into the “Enter your answer” box in VS Code Copilot. Then click Submit.
+
+This is a complete, self-contained prompt based on your Incubyte assessment PDF. You do not need to copy any previous prompts.
+
+Act as a senior full-stack developer and technical mentor. Help me build a complete Event Ticket Booking System for the Incubyte Software Craftsperson Apprenticeship assessment.
+
+Project name: EventHub – Event Ticket Booking System.
+
+1. Current Environment
+Windows and VS Code
+
+Python 3.12.10
+
+Node.js v26.15.0
+
+npm 11.21.3
+
+Git 2.41.0
+
+Current workspace: event-ticket-booking-system
+
+A fresh Git repository with the main branch is already initialized.
+
+Use npm.cmd and npx.cmd in PowerShell because npm.ps1 is blocked by the execution policy.
+
+If Node.js is not detected, execute:
+$env:Path += ";C:\Program Files\nodejs"
+
+Do not change the system execution policy.
+
+2. Technology Stack
+Backend: Python, FastAPI
+
+Database: SQLite with SQLAlchemy
+
+Authentication: JWT and secure password hashing
+
+Frontend: React.js, Vite, HTML5, CSS3, Tailwind CSS
+
+API integration: Axios
+
+Navigation: React Router
+
+Testing: Pytest, HTTPX, pytest-cov
+
+Version control: Git and GitHub
+
+Use a persistent database. Do not use mock data or an in-memory database as the application database.
+
+3. Mandatory Backend Requirements
+Implement user registration, login, JWT authentication and USER/ADMIN authorization.
+
+Implement all 11 REST API endpoints:
+
+POST /api/auth/register
+
+POST /api/auth/login
+
+POST /api/events — Admin only
+
+GET /api/events — Upcoming events
+
+GET /api/events/search
+
+PUT /api/events/:id — Admin only
+
+DELETE /api/events/:id — Admin only
+
+POST /api/events/:id/book
+
+POST /api/events/:id/add-seats — Admin only
+
+GET /api/bookings/me
+
+POST /api/bookings/:id/cancel
+
+All event and booking endpoints must be protected.
+
+Event search must support name, venue, category, date range and price range.
+
+4. Database Models
+Users:
+
+Unique ID
+
+Full name
+
+Email
+
+Password hash
+
+Role
+
+Events:
+
+Unique ID
+
+Unique event code
+
+Name
+
+Venue
+
+Category
+
+Date and time
+
+Ticket price
+
+Available seats
+
+Bookings:
+
+Unique ID
+
+User ID
+
+Event ID
+
+Number of tickets
+
+Total price
+
+Booking date and time
+
+Status: confirmed or cancelled
+
+Use proper database constraints and relationships.
+
+5. Mandatory Business Rules
+Reject duplicate event codes during creation and updating.
+
+Ticket quantity must be a whole number of at least 1.
+
+Reject zero, negative, fractional and excessive ticket quantities.
+
+Invalid bookings must not change available seats.
+
+Past events cannot be booked.
+
+Successful bookings must reduce available seats.
+
+Store every successful booking in the database.
+
+Calculate total price using the ticket price at the time of booking.
+
+Only the booking owner can cancel a booking.
+
+Cancellation is allowed only before the event starts.
+
+Cancellation must restore available seats.
+
+A booking cannot be cancelled twice.
+
+Only administrators can add seats.
+
+Use database transactions to prevent overselling and inconsistent seat counts.
+
+6. Frontend Requirements
+Build a modern, professional and responsive website named EventHub.
+
+Use dark navy navigation, indigo and violet accents, clean backgrounds, attractive event cards, professional typography and responsive layouts.
+
+Create the following pages:
+
+Login and Registration
+Full name, email and password where applicable.
+
+Form validation.
+
+Password visibility toggle.
+
+Login and registration navigation.
+
+Secure authentication.
+
+User Dashboard
+Upcoming events.
+
+Search bar.
+
+Name, venue, category, date and price filters.
+
+Event cards showing name, event code, venue, category, date, ticket price and available seats.
+
+Book button.
+
+Disable booking for sold-out or started events.
+
+My Bookings navigation.
+
+Logout.
+
+Ticket Booking
+Event details.
+
+Ticket quantity selector.
+
+Available seats.
+
+Dynamic total price.
+
+Confirm booking button.
+
+Success and error messages.
+
+My Bookings
+Booking history.
+
+Event details.
+
+Number of tickets.
+
+Total price.
+
+Booking date.
+
+Confirmed or cancelled status.
+
+Cancel button for eligible bookings.
+
+Cancellation confirmation dialog.
+
+Admin Dashboard
+Add events.
+
+Edit events.
+
+Delete events.
+
+Add seats.
+
+View and search events.
+
+Display available seats.
+
+Admin-only access.
+
+Connect every feature to the real backend API.
+
+Provide loading indicators, validation messages, empty states and responsive mobile layouts.
+
+7. Test-Driven Development (Mandatory)
+Follow genuine Red-Green-Refactor TDD.
+
+For every backend feature:
+
+Write failing tests before implementation.
+
+Run the tests and verify the failure.
+
+Commit the failing tests.
+
+Implement the functionality.
+
+Run the tests and verify they pass.
+
+Commit the implementation.
+
+Refactor when necessary.
+
+Run tests again.
+
+Test authentication, authorization, duplicate event codes, event CRUD, search filters, booking validation, seat deduction, total price calculation, past events, cancellation ownership, seat restoration, repeated cancellation and booking history isolation.
+
+Use an isolated test database.
+
+Aim for high, meaningful test coverage.
+
+Never fabricate test results or Git history.
+
+8. Git and AI Co-authorship (Mandatory)
+Use the existing fresh Git repository.
+
+Make frequent descriptive commits.
+
+Every AI-assisted commit must contain the appropriate AI co-author trailer.
+
+Co-authored-by: GitHub Copilot AI@users.noreply.github.com
+
+Co-authored-by: ChatGPT AI@users.noreply.github.com
+
+Include both when both tools contributed. Leave two empty lines before the co-author trailer section.
+
+Do not backdate commits or create artificial TDD history.
+
+Do not commit passwords, secrets, virtual environments, node_modules or local database files.
+
+9. Project Structure
+Create a clean modular structure containing:
+
+backend/
+
+backend/app/
+
+backend/tests/
+
+backend/requirements.txt
+
+backend/.env.example
+
+frontend/
+
+frontend/src/components/
+
+frontend/src/pages/
+
+frontend/src/services/
+
+frontend/src/context/
+
+prompts/
+
+screenshots/
+
+README.md
+
+.gitignore
+
+Create additional files as required.
+
+Follow SOLID principles and clean coding practices.
+
+10. Documentation and Submission
+Create a comprehensive README.md containing:
+
+Project overview.
+
+Features.
+
+Technology stack.
+
+Folder structure.
+
+Backend and frontend setup instructions.
+
+Database configuration.
+
+Admin account creation instructions.
+
+API documentation.
+
+Testing instructions.
+
+Actual application screenshots.
+
+Actual test results.
+
+Known limitations.
+
+Include a mandatory section titled "My AI Usage" explaining which AI tools were used, how they were used and their impact on development. Ask me to provide my genuine personal reflection.
+
+Create a real test report from executed tests.
+
+Preserve all ChatGPT and GitHub Copilot conversations in the prompts/ folder exactly as exported or saved. Do not summarize, edit or convert them. If export is unavailable, remind me to save complete copies. Only redact credentials, personal information and local file paths as permitted by the assessment.
+
+Prepare the project for public GitHub repository submission or Git bundle submission.
+
+Deployment is optional.
+
+11. Development Phases
+Phase 1: Project foundation, dependencies, folder structure, Git configuration and initial README.
+
+Phase 2: Database configuration and models.
+
+Phase 3: User registration, login and JWT authentication.
+
+Phase 4: Admin event management.
+
+Phase 5: Event search and filtering.
+
+Phase 6: Ticket booking and business rules.
+
+Phase 7: Booking history and cancellation.
+
+Phase 8: Professional React and Tailwind frontend.
+
+Phase 9: Frontend and backend integration.
+
+Phase 10: Testing, bug fixing and test report.
+
+Phase 11: README, screenshots and AI documentation.
+
+Phase 12: Final assessment verification and submission preparation.
+
+12. Start Development Now
+Start Phase 1 immediately.
+
+Inspect the current workspace. The Git repository is already initialized.
+
+Create the necessary project foundation, install compatible dependencies, configure the folder structure, create .gitignore and prepare the initial README.
+
+Execute actual terminal commands and verify the results.
+
+Explain important decisions in simple English so I can understand the implementation.
+
+Do not modify unrelated projects or disable security settings.
+
+Create a genuine initial Git commit with AI co-authorship.
+
+Stop after Phase 1 and show:
+
+Files created.
+
+Commands executed.
+
+Actual results.
+
+Git commit details.
+
+Any unresolved errors.
+
+Next steps.
+
+Wait for my approval before starting Phase 2.
+
+What to do now
+Copy the above prompt.
+
+Paste it into Enter your answer in Copilot.
+
+Click Submit.
+
+Review and approve appropriate file creation and installation commands.
+
+Send me a screenshot after Phase 1 is completed.
+
+The prompt covers the mandatory PDF requirements. EventHub branding, colors and specific supporting libraries are our selected implementation choices.
+
+You do not need to type any other prompt or terminal command right now.
+
+utstanding
+The Python environment setup helper encountered a Windows app-alias permission issue, but the Python launcher fallback successfully created the environment and installed the dependencies. The AI conversation archive and your personal reflection still need your input. No application screenshots or test report exist yet.
+
+
+Phase 1 is complete. I’ll wait for your approval before starting Phase 2.
+
+Good! Copilot reports that Phase 1 is completed successfully. The Python permission issue was resolved using the Python launcher fallback, so you can proceed.
+
+You don't need to worry about screenshots and the final test report yet. Those will be created after developing the application.
+
+Current status
+Phase
+
+Task
+
+Status
+
+1
+
+Project foundation
+
+✓ Completed (reported)
+
+2
+
+Database configuration and models
+
+Next
+
+3
+
+Registration and login
+
+Pending
+
+4
+
+Admin event management
+
+Pending
+
+5
+
+Event search and filtering
+
+Pending
+
+6
+
+Ticket booking
+
+Pending
+
+7
+
+Booking history and cancellation
+
+Pending
+
+8
+
+React frontend
+
+Pending
+
+9
+
+API integration
+
+Pending
+
+10
+
+Testing and bug fixing
+
+Pending
+
+11
+
+Documentation
+
+Pending
+
+12
+
+Final submission
+
+Pending
+
+Now give this prompt to Copilot — Phase 2
+Copy and paste the following prompt into the same Copilot chat.
+
+I approve Phase 1. Continue with Phase 2: Database Configuration and Models, following the original master prompt and all Incubyte assessment requirements.
+
+Before proceeding, verify the Phase 1 files, installed dependencies and initial Git commit.
+
+Implement the following:
+
+Configure a persistent SQLite database using SQLAlchemy.
+
+Create database connection and session management.
+
+Configure environment variables securely.
+
+Create the User model with ID, full name, unique email, password hash and USER/ADMIN role.
+
+Create the Event model with unique ID, unique event code, name, venue, category, date and time, ticket price and available seats.
+
+Create the Booking model with ID, user ID, event ID, ticket quantity, total price, booking date and time, and confirmed/cancelled status.
+
+Configure primary keys, foreign keys, unique constraints and relationships.
+
+Use precise monetary calculations and consistent timezone handling.
+
+Configure database initialization.
+
+Create an isolated test database that does not affect the application database.
+
+Follow genuine Red-Green-Refactor TDD:
+
+Write failing tests before implementation.
+
+Execute and verify the failing tests.
+
+Commit the failing tests.
+
+Implement the database functionality.
+
+Execute the tests again and verify they pass.
+
+Commit the working implementation.
+
+Refactor where necessary and rerun tests.
+
+Include appropriate AI co-authorship trailers in every AI-assisted Git commit.
+
+Use npm.cmd and npx.cmd on Windows when necessary. Use the Python launcher or virtual environment executable if activation encounters permission issues. Do not change system security settings.
+
+Do not fabricate test results or Git history.
+
+Explain the database design and relationships in simple English.
+
+Stop after Phase 2 and report:
+
+Files created or modified.
+
+Database models and relationships.
+
+Commands executed.
+
+Actual test results.
+
+Git commits.
+
+Any outstanding errors.
+
+Next steps.
+
+Wait for my approval before starting Phase 3.
+
+Expected database design
+
+Expected ER diagram — one user can have multiple bookings, and one event can have multiple bookings.
+Important
+AI conversation archive: Save both your ChatGPT and Copilot conversations as required by the assessment.
+
+Personal reflection: Complete this based on your actual experience at the end.
+
+Screenshots: Capture these once the website is running.
+
+Test report: Generate it from actual executed tests.
+
+I have not independently inspected the files or commits created by Copilot yet.
+
+Paste the Phase 2 prompt now. Once Copilot completes Phase 2, send me its response, and we will proceed to authentication.
+
+it is aking phase3
+Now proceed with Phase 3 — User Registration, Login and JWT Authentication.
+
+If Copilot has completed Phase 2 and all its tests are passing, copy and paste the following prompt into the same Copilot Agent chat.
+
+I approve Phase 2. Continue with Phase 3: User Registration, Login and JWT Authentication, following the original master prompt and all Incubyte assessment requirements.
+
+First verify that Phase 2 tests are passing and the database configuration is working correctly.
+
+1. User Registration
+Implement POST /api/auth/register.
+
+Requirements:
+
+Full name, email and password.
+
+Validate all required fields.
+
+Validate email format.
+
+Reject duplicate email addresses.
+
+Securely hash passwords using Argon2.
+
+Store users in the persistent SQLite database.
+
+Assign the USER role by default.
+
+Prevent users from registering themselves as administrators.
+
+Never expose passwords or password hashes.
+
+2. User Login
+Implement POST /api/auth/login.
+
+Requirements:
+
+Authenticate using email and password.
+
+Verify the hashed password.
+
+Reject incorrect credentials.
+
+Generate a JWT access token after successful login.
+
+Configure token expiration.
+
+Return appropriate HTTP status codes and clear error messages.
+
+3. Authentication and Authorization
+Implement JWT token validation.
+
+Create reusable authentication dependencies.
+
+Identify the currently authenticated user.
+
+Implement USER and ADMIN role-based authorization.
+
+Reject missing, invalid and expired tokens.
+
+Protect future event and booking endpoints.
+
+Restrict administrative operations to ADMIN users.
+
+Provide a secure and documented method to create the initial admin account.
+
+Store JWT secrets in environment variables.
+
+Do not hardcode credentials or secrets.
+
+4. Test-Driven Development
+Follow genuine Red-Green-Refactor TDD.
+
+Write and execute tests before implementing each feature.
+
+Include tests for:
+
+Successful registration.
+
+Duplicate email rejection.
+
+Invalid email rejection.
+
+Missing required fields.
+
+Invalid password rejection.
+
+Secure password hashing.
+
+Prevention of admin privilege escalation.
+
+Successful login.
+
+Incorrect password rejection.
+
+Unregistered user login rejection.
+
+JWT token generation.
+
+Valid token authentication.
+
+Missing token rejection.
+
+Invalid token rejection.
+
+Expired token rejection.
+
+Normal user accessing admin functionality.
+
+Admin authorization.
+
+Use an isolated test database.
+
+Verify that all previous Phase 2 tests continue to pass.
+
+5. Git and AI Co-authorship
+Commit actual failing tests before implementation.
+
+Commit working functionality after tests pass.
+
+Refactor when necessary and rerun tests.
+
+Use meaningful Git commit messages.
+
+Include appropriate AI co-authorship trailers.
+
+Do not fabricate test results or Git history.
+
+6. Verification
+Verify registration and login through FastAPI Swagger documentation.
+
+Explain in simple English:
+
+How registration works.
+
+How password hashing works.
+
+How JWT authentication works.
+
+How USER and ADMIN authorization works.
+
+Continue using npm.cmd and npx.cmd where necessary. Do not modify Windows security settings.
+
+Stop after completing Phase 3 and report:
+
+Files created or modified.
+
+API endpoints implemented.
+
+Actual test results.
+
+Test coverage, if measured.
+
+Git commits.
+
+Outstanding issues.
+
+Next steps.
+
+Wait for my approval before starting Phase 4.
+
+Expected Phase 3 functionality
+
+Project progress
+Phase
+
+Task
+
+Status
+
+1
+
+Project foundation
+
+Completed
+
+2
+
+Database and models
+
+Reported completed; verify tests
+
+3
+
+Authentication and JWT
+
+Current phase
+
+4
+
+Admin event management
+
+Pending
+
+5
+
+Search and filtering
+
+Pending
+
+6
+
+Ticket booking
+
+Pending
+
+7
+
+Booking cancellation
+
+Pending
+
+8
+
+Website frontend
+
+Pending
+
+9
+
+API integration
+
+Pending
+
+10
+
+Final testing
+
+Pending
+
+11
+
+Documentation
+
+Pending
+
+12
+
+Submission
+
+Pending
+
+Paste the Phase 3 prompt now. After Copilot completes it, we will proceed to Phase 4 — Admin Event Management.
+
+phase 4
+Now proceed with Phase 4 — Admin Event Management APIs (CRUD Operations).
+
+If Phase 3 is completed and all authentication tests are passing, copy and paste the following prompt into your VS Code Copilot Agent.
+
+Phase 4 prompt
+I approve Phase 3. Continue with Phase 4: Admin Event Management APIs, following the original master prompt and all Incubyte assessment requirements.
+
+First verify that all previous database and authentication tests are passing.
+
+1. Event Creation
+Implement POST /api/events.
+
+Requirements:
+
+Only authenticated ADMIN users can create events.
+
+Automatically generate a unique event ID.
+
+Accept the following event fields:
+
+Unique event code
+
+Event name
+
+Venue
+
+Category
+
+Date and time
+
+Ticket price
+
+Available seats
+
+Validate all required fields.
+
+Reject duplicate event codes with a clear error message.
+
+Validate ticket price and available seats.
+
+Store events in the persistent SQLite database.
+
+2. View Upcoming Events
+Implement GET /api/events.
+
+Requirements:
+
+Allow authenticated users and administrators to view events.
+
+Return all upcoming events.
+
+Exclude events that have already started or passed.
+
+Include all required event details.
+
+Include sold-out upcoming events.
+
+Sort events by upcoming date and time.
+
+Return an empty list when no upcoming events exist.
+
+3. Update Events
+Implement PUT /api/events/:id.
+
+Requirements:
+
+Only administrators can update events.
+
+Allow updating event details.
+
+Reject duplicate event codes belonging to another event.
+
+Allow an event to retain its existing event code.
+
+Return a clear error if the event does not exist.
+
+Validate updated fields.
+
+Preserve existing booking records and their original total prices.
+
+Maintain database consistency.
+
+4. Delete Events
+Implement DELETE /api/events/:id.
+
+Requirements:
+
+Only administrators can delete events.
+
+Return a clear error when the event does not exist.
+
+Preserve existing booking history and database integrity.
+
+Choose and document a suitable deletion strategy.
+
+Ensure deleted events cannot be booked or displayed as available events.
+
+5. Add Available Seats
+Implement POST /api/events/:id/add-seats.
+
+Example request body:
+
+{"seats": 50}
+
+Requirements:
+
+Only administrators can add seats.
+
+Accept only positive whole numbers.
+
+Reject zero, negative, fractional and invalid values.
+
+Increase the available seats by the requested amount.
+
+Reject requests for nonexistent events.
+
+Invalid requests must not modify available seats.
+
+Use safe database transactions.
+
+6. Authentication and Authorization
+Protect all event endpoints with JWT authentication.
+
+Allow normal users to view upcoming events.
+
+Restrict event creation, updating, deletion and seat addition to administrators.
+
+Return appropriate HTTP status codes and clear error messages.
+
+7. Test-Driven Development
+Follow genuine Red-Green-Refactor TDD.
+
+Write failing tests before implementing each feature.
+
+Include tests for:
+
+Successful admin event creation.
+
+Event creation by a normal user is rejected.
+
+Unauthenticated event creation is rejected.
+
+Duplicate event code rejection.
+
+Missing required fields.
+
+Invalid ticket price.
+
+Invalid available seat count.
+
+Successful upcoming event listing.
+
+Past events excluded from upcoming events.
+
+Sold-out upcoming events included.
+
+Empty event list.
+
+Successful admin event update.
+
+Unauthorized event update.
+
+Duplicate event code during update.
+
+Updating an event without changing its code.
+
+Updating a nonexistent event.
+
+Successful event deletion.
+
+Unauthorized event deletion.
+
+Deleting a nonexistent event.
+
+Booking history preservation during event deletion.
+
+Successful admin seat addition.
+
+Correct available seat calculation.
+
+Unauthorized seat addition.
+
+Zero seat addition rejection.
+
+Negative seat addition rejection.
+
+Fractional seat addition rejection.
+
+Invalid requests leave the database unchanged.
+
+For each feature:
+
+Write failing tests.
+
+Run and verify the actual failure.
+
+Commit the failing tests.
+
+Implement the functionality.
+
+Run and verify passing tests.
+
+Commit the working implementation.
+
+Refactor where necessary and rerun tests.
+
+Ensure all previous tests continue to pass.
+
+8. Git and AI Co-authorship
+Use descriptive Git commit messages.
+
+Include appropriate AI co-author trailers in every AI-assisted commit:
+
+Co-authored-by: GitHub Copilot AI@users.noreply.github.com
+
+Co-authored-by: ChatGPT AI@users.noreply.github.com
+
+Include both when both tools contributed. Follow the assessment's required spacing before the trailers.
+
+Do not fabricate test results, coverage or Git history.
+
+9. Verification
+Verify the implemented endpoints through FastAPI Swagger documentation.
+
+Test with both normal user and admin JWT tokens.
+
+Use the existing project architecture, persistent SQLite database and authentication implementation.
+
+Explain in simple English:
+
+How CRUD operations work.
+
+How admin authorization works.
+
+How duplicate event codes are prevented.
+
+How seat availability is updated.
+
+How database integrity is maintained.
+
+Use npm.cmd and npx.cmd when necessary. Do not modify Windows security settings.
+
+Stop after completing Phase 4 and report:
+
+Files created or modified.
+
+API endpoints implemented.
+
+Actual test results.
+
+Test coverage, if measured.
+
+Git commits.
+
+Outstanding issues.
+
+Next steps.
+
+Wait for my approval before starting Phase 5: Event Search and Filtering.
+
+Expected API endpoints after Phase 4
+Method
+
+API endpoint
+
+Access
+
+POST
+
+/api/events
+
+Admin
+
+GET
+
+/api/events
+
+User and Admin
+
+PUT
+
+/api/events/:id
+
+Admin
+
+DELETE
+
+/api/events/:id
+
+Admin
+
+POST
+
+/api/events/:id/add-seats
+
+Admin
+
+These endpoints are required by your assessment PDF. The additional validation tests and deletion strategy are implementation recommendations.
+
+Expected admin dashboard functionality
+EventHub Admin
+Total Events
+12
+Available Seats
+850
+Sold Out
+2
+Event Management
+
+Event	Price	Seats	Actions
+Music Festival	₹500	100	
+Tech Conference	₹299	75	
+Sports Event	₹750	150	
+Illustrative preview of the future admin dashboard. Phase 4 implements its backend functionality; the actual frontend comes in Phase 8.
+Project progress
+Development progress
+
+25%
+
+
+Phase 1: Project foundation
+
+Phase 2: Database and models
+
+Phase 3: Authentication and JWT
+
+Phase 4: Admin event management
+— Current
+
+
+Phase 5: Search and filtering
+
+Phase 6: Ticket booking
+
+Phase 7: Booking history and cancellation
+
+Phase 8: React and Tailwind frontend
+
+Phase 9: Frontend and backend integration
+
+Phase 10: Final testing
+
+Phase 11: Documentation and AI history
+
+Phase 12: GitHub submission
+Previous phases are assumed completed based on your progress; I have not independently verified their code or test results.
+Paste the Phase 4 prompt into Copilot now. After completion, we will proceed to Phase 5 — Event Search and Filtering.
+
+next phase
+Now proceed with Phase 5 — Event Search and Filtering.
+
+If Phase 4 is completed and all tests are passing, copy and paste the following prompt into your VS Code Copilot Agent.
+
+Phase 5 prompt
+I approve Phase 4. Continue with Phase 5: Event Search and Filtering, following the original master prompt and all Incubyte assessment requirements.
+
+First verify that all previous database, authentication and event management tests are passing.
+
+1. Mandatory API Endpoint
+Implement:
+
+GET /api/events/search
+
+This endpoint must be protected using JWT authentication and accessible to authenticated USER and ADMIN accounts.
+
+2. Search and Filtering Requirements
+Implement database-backed search using the following filters:
+
+Event name
+
+Venue
+
+Category
+
+Date range
+
+Price range
+
+Support individual filters and multiple combined filters.
+
+Suggested query parameters:
+
+name
+
+venue
+
+category
+
+start_date
+
+end_date
+
+min_price
+
+max_price
+
+Example:
+
+GET /api/events/search?category=Concert&min_price=100&max_price=1000
+
+3. Search Behaviour
+Support case-insensitive name and venue searches.
+
+Support partial matching for event names and venues.
+
+Support category filtering.
+
+Support inclusive date and price ranges.
+
+Allow users to combine multiple filters.
+
+Return only upcoming, non-deleted events.
+
+Include sold-out upcoming events.
+
+Sort results by event date and time.
+
+Return an empty list when no matching events exist.
+
+Return all upcoming events when no filters are supplied.
+
+Return complete event details, including available seats and ticket price.
+
+Perform filtering using SQLAlchemy database queries rather than hardcoded data.
+
+4. Validation
+Reject invalid date formats.
+
+Reject negative price filters.
+
+Reject minimum prices greater than maximum prices.
+
+Reject start dates later than end dates.
+
+Handle empty search parameters appropriately.
+
+Return appropriate HTTP status codes and clear error messages.
+
+Ensure safe parameterized database queries.
+
+Maintain consistent timezone handling.
+
+Ensure the search route does not conflict with dynamic event ID routes.
+
+5. Test-Driven Development
+Follow genuine Red-Green-Refactor TDD.
+
+Write failing tests before implementing search functionality.
+
+Include tests for:
+
+Successful search by event name.
+
+Partial name matching.
+
+Case-insensitive search.
+
+Search by venue.
+
+Search by category.
+
+Search by date range.
+
+Search by price range.
+
+Combined search filters.
+
+Minimum and maximum price boundaries.
+
+Start and end date boundaries.
+
+Search without filters.
+
+Search with no matching events.
+
+Past events excluded from results.
+
+Deleted events excluded from results.
+
+Sold-out upcoming events included.
+
+Invalid date format rejection.
+
+Invalid date range rejection.
+
+Invalid price range rejection.
+
+Negative price rejection.
+
+Unauthenticated search rejection.
+
+Invalid JWT rejection.
+
+Correct result ordering.
+
+For each development step:
+
+Write failing tests.
+
+Execute and verify the actual failure.
+
+Commit the failing tests.
+
+Implement the functionality.
+
+Execute and verify passing tests.
+
+Commit the working implementation.
+
+Refactor when necessary and rerun tests.
+
+Use an isolated test database.
+
+Ensure all previous tests continue to pass.
+
+6. Git and AI Co-authorship
+Use meaningful Git commit messages.
+
+Include appropriate AI co-author trailers in every AI-assisted commit:
+
+Co-authored-by: GitHub Copilot AI@users.noreply.github.com
+
+Co-authored-by: ChatGPT AI@users.noreply.github.com
+
+Include both when both tools contributed. Follow the assessment's required spacing before the trailers.
+
+Do not fabricate test results, coverage reports or Git history.
+
+7. Verification and Documentation
+Verify the search endpoint using FastAPI Swagger documentation.
+
+Document the supported query parameters and provide example API requests.
+
+Ensure the API is ready for integration with the React frontend during Phase 8.
+
+Explain in simple English:
+
+How search and filtering work.
+
+How SQLAlchemy queries work.
+
+How multiple filters are combined.
+
+How invalid inputs are handled.
+
+Use npm.cmd and npx.cmd when necessary. Do not change Windows security settings.
+
+Stop after completing Phase 5 and report:
+
+Files created or modified.
+
+API endpoint implemented.
+
+Supported search filters.
+
+Actual test results.
+
+Test coverage, if measured.
+
+Git commits.
+
+Outstanding issues.
+
+Next steps.
+
+Wait for my approval before starting Phase 6: Ticket Booking and Business Rules.
+
+Expected search functionality
+This is an interactive example of how the search feature should eventually work in your website.
+
+EventHub
+Discover upcoming events
+Search event name or venue...
+All
+Maximum ticket price
+₹1000
+
+4 events found
+🎵
+Music Festival
+
+Chennai · Concert
+100 seats available
+₹500
+
+💻
+Tech Conference
+
+Bengaluru · Conference
+75 seats available
+₹299
+
+🏏
+Cricket Championship
+
+Hyderabad · Sports
+150 seats available
+₹750
+
+🎭
+Drama Night
+
+Chennai · Theatre
+40 seats available
+₹350
+
+Interactive demonstration using sample data, not your actual backend.
+Project progress
+Phase
+
+Task
+
+Status
+
+1
+
+Project foundation
+
+✓
+
+2
+
+Database and models
+
+✓
+
+3
+
+Authentication and JWT
+
+✓
+
+4
+
+Admin event management
+
+✓
+
+5
+
+Search and filtering
+
+Current phase
+
+6
+
+Ticket booking
+
+Pending
+
+7
+
+Booking history and cancellation
+
+Pending
+
+8
+
+React and Tailwind website
+
+Pending
+
+9
+
+API integration
+
+Pending
+
+10
+
+Final testing
+
+Pending
+
+11
+
+Documentation
+
+Pending
+
+12
+
+Submission
+
+Pending
+
+Previous phases are assumed completed based on your progress; I have not independently verified the code or tests. The five search filters are mandatory in the PDF, while the specific query parameter names and matching behaviour are suggested implementation choices.
+
+Paste the Phase 5 prompt now. Next is Phase 6 — Ticket Booking, one of the most important parts of your Incubyte assessment.
+
+next phase
+Now proceed with Phase 6 — Ticket Booking and Business Rules. This is one of the most important phases of your Incubyte assessment because it implements the core functionality of the Event Ticket Booking System.
+
+If Phase 5 is completed and all tests are passing, copy and paste this prompt into Copilot Agent.
+
+Phase 6 prompt
+I approve Phase 5. Continue with Phase 6: Ticket Booking and Business Rules, following the original master prompt and all Incubyte assessment requirements.
+
+First verify that all previous tests are passing.
+
+1. Mandatory Booking API
+Implement:
+
+POST /api/events/:id/book
+
+Example request body:
+
+{"tickets": 2}
+
+The endpoint must require valid JWT authentication.
+
+2. Booking Business Rules
+Identify the authenticated user from the JWT token.
+
+Verify that the requested event exists.
+
+Reject deleted events.
+
+Reject events that have already started or passed.
+
+Accept only positive whole-number ticket quantities.
+
+Reject zero, negative, fractional, boolean and invalid ticket quantities.
+
+Reject booking requests exceeding available seats.
+
+Reject bookings for sold-out events.
+
+Allow booking exactly the number of remaining available seats.
+
+Reduce available seats after successful booking.
+
+Ensure unsuccessful bookings do not change available seats.
+
+Prevent available seats from becoming negative.
+
+3. Booking Record
+Store every successful booking in the persistent SQLite database with:
+
+Unique booking ID.
+
+Authenticated user ID.
+
+Event ID.
+
+Number of tickets.
+
+Total price.
+
+Booking date and time.
+
+Booking status: confirmed.
+
+Calculate the total price using:
+
+Total price = Ticket price × Number of tickets
+
+Use precise monetary calculations.
+
+Store the total price at the time of booking. Future changes to event ticket prices must not change existing booking totals.
+
+Return complete booking confirmation details.
+
+4. Database Transactions and Concurrency
+Perform seat deduction and booking creation within a single database transaction.
+
+Roll back all changes if any operation fails.
+
+Prevent concurrent booking requests from overselling tickets.
+
+Ensure booking records and seat availability remain consistent.
+
+Use a concurrency-safe approach compatible with SQLite.
+
+Follow clean architecture and SOLID principles.
+
+Keep business logic separate from API route handlers.
+
+5. Error Handling
+Return appropriate HTTP status codes and meaningful error messages for:
+
+Event not found.
+
+Event already started.
+
+Event sold out.
+
+Insufficient available seats.
+
+Invalid ticket quantity.
+
+Missing authentication.
+
+Invalid authentication.
+
+Database transaction failure.
+
+Do not expose sensitive internal error details.
+
+6. Test-Driven Development
+Follow genuine Red-Green-Refactor TDD.
+
+Write failing tests before implementing each feature.
+
+Include tests for:
+
+Successful single-ticket booking.
+
+Successful multiple-ticket booking.
+
+Correct seat deduction.
+
+Correct total price calculation.
+
+Successful booking record creation.
+
+Correct authenticated user association.
+
+Confirmed booking status.
+
+Booking all remaining seats.
+
+Booking a sold-out event.
+
+Booking more tickets than available.
+
+Zero ticket quantity.
+
+Negative ticket quantity.
+
+Fractional ticket quantity.
+
+Boolean ticket quantity.
+
+Missing ticket quantity.
+
+Invalid ticket quantity.
+
+Booking a nonexistent event.
+
+Booking a deleted event.
+
+Booking a past event.
+
+Booking an event that has already started.
+
+Unauthenticated booking rejection.
+
+Invalid JWT rejection.
+
+Invalid bookings leave seat counts unchanged.
+
+Invalid bookings do not create booking records.
+
+Existing booking prices remain unchanged after event price updates.
+
+Transaction rollback on failure.
+
+Concurrent booking requests cannot oversell tickets.
+
+For each feature:
+
+Write failing tests.
+
+Execute and verify the actual failure.
+
+Commit the failing tests.
+
+Implement the functionality.
+
+Execute and verify passing tests.
+
+Commit the working implementation.
+
+Refactor when necessary and rerun tests.
+
+Use an isolated test database.
+
+Ensure all previous tests continue to pass.
+
+7. Git and AI Co-authorship
+Use descriptive Git commit messages.
+
+Include appropriate AI co-author trailers in every AI-assisted commit:
+
+Co-authored-by: GitHub Copilot AI@users.noreply.github.com
+
+Co-authored-by: ChatGPT AI@users.noreply.github.com
+
+Include both when both tools contributed. Follow the assessment's required spacing before the trailers.
+
+Do not fabricate test results, coverage or Git history.
+
+8. Verification
+Verify the booking API through FastAPI Swagger documentation.
+
+Demonstrate successful and unsuccessful booking scenarios using actual API requests.
+
+Explain in simple English:
+
+How ticket booking works.
+
+How available seats are reduced.
+
+How total price is calculated.
+
+How database transactions work.
+
+How overselling is prevented.
+
+How invalid bookings are handled.
+
+Use the existing project architecture, authentication and persistent SQLite database.
+
+Use npm.cmd and npx.cmd when necessary. Do not modify Windows security settings.
+
+Stop after completing Phase 6 and report:
+
+Files created or modified.
+
+API endpoint implemented.
+
+Business rules implemented.
+
+Actual test results.
+
+Test coverage, if measured.
+
+Git commits.
+
+Outstanding issues.
+
+Next steps.
+
+Wait for my approval before starting Phase 7: Booking History and Cancellation.
+
+Expected ticket booking functionality
+You can try this interactive demonstration to understand how the booking logic should work.
+
+Music Festival 2027
+Chennai · Concert
+Price per ticket
+₹500
+Available seats
+50
+Number of tickets
+
+2
+Total price
+
+₹1,000
+Sample interactive demonstration only. No real tickets or payments are involved.
+Project progress
+Phase completion
+
+5 / 12 (42%)
+
+Phase
+
+Task
+
+Status
+
+1
+
+Project foundation
+
+✓
+
+2
+
+Database and models
+
+✓
+
+3
+
+Authentication and JWT
+
+✓
+
+4
+
+Admin event management
+
+✓
+
+5
+
+Search and filtering
+
+✓
+
+6
+
+Ticket booking
+
+Current phase
+
+7
+
+Booking history and cancellation
+
+Pending
+
+8
+
+React and Tailwind website
+
+Pending
+
+9
+
+API integration
+
+Pending
+
+10
+
+Final testing
+
+Pending
+
+11
+
+Documentation
+
+Pending
+
+12
+
+GitHub submission
+
+Pending
+
+Previous phases are assumed completed based on your progress, not independently verified. Transaction safety and concurrency testing are additional engineering recommendations.
+
+Paste the Phase 6 prompt now. Next is Phase 7 — Booking History and Cancellation.
+
+next phase
+Now proceed with Phase 7 — Booking History and Cancellation. This is the final major backend development phase before building your React website.
+
+If Phase 6 is completed and all tests are passing, copy and paste the following prompt into Copilot Agent.
+
+Phase 7 prompt
+I approve Phase 6. Continue with Phase 7: Booking History and Cancellation, following the original master prompt and all Incubyte assessment requirements.
+
+First verify that all previous tests are passing.
+
+1. Booking History API
+Implement:
+
+GET /api/bookings/me
+
+Requirements:
+
+Require valid JWT authentication.
+
+Identify the currently authenticated user.
+
+Return only bookings belonging to that user.
+
+Prevent users from viewing another user's booking history.
+
+Include both confirmed and cancelled bookings.
+
+Sort bookings by booking date, newest first.
+
+Return an empty list when the user has no bookings.
+
+Include the following details:
+
+Booking ID.
+
+Event ID.
+
+Event name.
+
+Event code.
+
+Venue.
+
+Category.
+
+Event date and time.
+
+Number of tickets.
+
+Original total booking price.
+
+Booking date and time.
+
+Booking status.
+
+Cancellation eligibility.
+
+Preserve booking history even when an event is updated or deleted, following the existing deletion strategy.
+
+2. Booking Cancellation API
+Implement:
+
+POST /api/bookings/:id/cancel
+
+Requirements:
+
+Require valid JWT authentication.
+
+Verify that the booking exists.
+
+Only the booking owner can cancel their booking.
+
+Reject cancellation requests from other users.
+
+Allow cancellation only before the event starts.
+
+Reject cancellation after the event has started.
+
+Reject already cancelled bookings.
+
+Change the booking status from confirmed to cancelled.
+
+Restore the exact number of booked tickets to the event's available seats.
+
+Preserve the original booking record and total price.
+
+Return a clear cancellation confirmation.
+
+3. Database Transactions
+Perform booking status updates and seat restoration within a single database transaction.
+
+Roll back all changes if any operation fails.
+
+Prevent duplicate seat restoration.
+
+Prevent concurrent cancellation requests from restoring seats more than once.
+
+Ensure unsuccessful cancellation requests do not modify booking status or available seats.
+
+Maintain database consistency.
+
+Use the existing persistent SQLite database.
+
+4. Error Handling
+Return appropriate HTTP status codes and clear error messages for:
+
+Booking not found.
+
+Unauthorized cancellation.
+
+Booking already cancelled.
+
+Event already started.
+
+Missing or invalid JWT token.
+
+Database transaction failure.
+
+Do not expose sensitive internal error details.
+
+5. Test-Driven Development
+Follow genuine Red-Green-Refactor TDD.
+
+Include tests for:
+
+Booking history:
+
+Successful booking history retrieval.
+
+User can view their own bookings.
+
+User cannot view another user's bookings.
+
+Confirmed bookings are included.
+
+Cancelled bookings are included.
+
+Empty booking history.
+
+Correct booking details.
+
+Correct original booking price.
+
+Correct booking ordering.
+
+Booking history preserved after event updates or deletion.
+
+Unauthenticated access rejected.
+
+Booking cancellation:
+
+Successful cancellation.
+
+Booking status changes to cancelled.
+
+Correct number of seats restored.
+
+Booking record remains in the database.
+
+Original total price remains unchanged.
+
+Another user cannot cancel the booking.
+
+Administrator cannot cancel another user's booking.
+
+Nonexistent booking rejection.
+
+Already cancelled booking rejection.
+
+Cancellation after event start rejected.
+
+Cancellation exactly at event start rejected.
+
+Unauthenticated cancellation rejected.
+
+Invalid JWT rejection.
+
+Failed cancellation leaves available seats unchanged.
+
+Failed cancellation leaves booking status unchanged.
+
+Transaction rollback on failure.
+
+Concurrent cancellation cannot restore seats twice.
+
+For each feature:
+
+Write failing tests before implementation.
+
+Execute and verify the actual failure.
+
+Commit the failing tests.
+
+Implement the functionality.
+
+Execute and verify passing tests.
+
+Commit the working implementation.
+
+Refactor when necessary and rerun tests.
+
+Use an isolated test database.
+
+Ensure all previous tests continue to pass.
+
+6. Git and AI Co-authorship
+Use meaningful and descriptive Git commit messages.
+
+Include appropriate AI co-author trailers in every AI-assisted commit:
+
+Co-authored-by: GitHub Copilot AI@users.noreply.github.com
+
+Co-authored-by: ChatGPT AI@users.noreply.github.com
+
+Include both when both tools contributed. Follow the assessment's required spacing before the trailers.
+
+Do not fabricate test results, coverage or Git history.
+
+7. Complete Backend Verification
+After implementing Phase 7, verify all 11 required REST API endpoints:
+
+POST /api/auth/register
+
+POST /api/auth/login
+
+POST /api/events
+
+GET /api/events
+
+GET /api/events/search
+
+PUT /api/events/:id
+
+DELETE /api/events/:id
+
+POST /api/events/:id/book
+
+POST /api/events/:id/add-seats
+
+GET /api/bookings/me
+
+POST /api/bookings/:id/cancel
+
+Verify the endpoints through actual API requests and FastAPI Swagger documentation.
+
+Run the complete backend test suite and measure test coverage.
+
+Check that the backend is ready for React frontend integration.
+
+8. Final Phase Report
+Explain in simple English:
+
+How booking history works.
+
+How booking ownership is verified.
+
+How cancellation works.
+
+How available seats are restored.
+
+How duplicate cancellation is prevented.
+
+Use npm.cmd and npx.cmd when necessary. Do not modify Windows security settings.
+
+Stop after completing Phase 7 and report:
+
+Files created or modified.
+
+API endpoints implemented.
+
+Complete backend API status.
+
+Actual number of tests passed and failed.
+
+Actual test coverage.
+
+Git commits.
+
+Outstanding issues.
+
+Backend startup commands.
+
+Next steps.
+
+Wait for my approval before starting Phase 8: Professional React and Tailwind Frontend Development.
+
+Expected booking cancellation functionality
+Try this interactive demonstration to understand how cancellation should work.
+
+My Bookings
+Music Festival 2027
+
+Cancelled
+Booking ID: BK-1001 · Chennai
+Tickets booked
+2
+Total booking price
+₹1,000
+Event available seats
+50
+Seats restored
+2
+ Booking cancelled successfully. Two seats restored.
+
+Illustrative demonstration using sample data, not your actual application.
+Project progress
+Development progress
+
+6 / 12 (50%)
+
+Phase
+
+Task
+
+Status
+
+1
+
+Project foundation
+
+✓ Completed
+
+2
+
+Database and models
+
+✓ Completed
+
+3
+
+Authentication and JWT
+
+✓ Completed
+
+4
+
+Admin event management
+
+✓ Completed
+
+5
+
+Search and filtering
+
+✓ Completed
+
+6
+
+Ticket booking
+
+✓ Completed
+
+7
+
+Booking history and cancellation
+
+Current phase
+
+8
+
+Professional React frontend
+
+Pending
+
+9
+
+API integration
+
+Pending
+
+10
+
+Final testing
+
+Pending
+
+11
+
+Documentation and AI history
+
+Pending
+
+12
+
+GitHub submission
+
+Pending
+
+Previous phase completion is assumed based on your progress. I have not independently verified the code or test results. Concurrency testing, response fields and result ordering are additional implementation recommendations.
+
+After Phase 7, all 11 mandatory backend APIs should be implemented.
+
+Next is Phase 8 — Building the complete professional EventHub website using React and Tailwind CSS.
+
+next phase
+Now proceed with Phase 8 — Professional React and Tailwind CSS Frontend Development.
+
+This phase will transform your backend into a complete, professional EventHub website with user and admin dashboards.
+
+If Phase 7 is completed and all backend tests are passing, copy and paste the following prompt into Copilot Agent.
+
+Phase 8 prompt
+I approve Phase 7. Continue with Phase 8: Professional React and Tailwind CSS Frontend Development, following the original master prompt and all Incubyte assessment requirements.
+
+First verify that all 11 backend API endpoints are implemented and all previous tests are passing.
+
+1. Frontend Technology Stack
+Use:
+
+React.js
+
+Vite
+
+HTML5
+
+CSS3
+
+Tailwind CSS
+
+React Router DOM
+
+Axios
+
+Lucide React icons
+
+Use compatible package versions.
+
+Use npm.cmd and npx.cmd in PowerShell. Do not modify Windows security settings.
+
+2. Website Branding and Design
+Website name: EventHub
+
+Tagline: Discover. Book. Experience.
+
+Create a modern, premium, professional event booking website suitable for a software developer placement assessment.
+
+Design requirements:
+
+Dark navy navigation.
+
+Indigo and violet primary colors.
+
+Clean white and light-gray backgrounds.
+
+Professional typography.
+
+Attractive event cards.
+
+Consistent buttons and icons.
+
+Subtle shadows and rounded corners.
+
+Smooth transitions.
+
+Responsive desktop, tablet and mobile layouts.
+
+Accessible forms and keyboard navigation.
+
+Consistent spacing and alignment.
+
+Professional loading indicators.
+
+Toast notifications.
+
+Empty states and error states.
+
+Avoid excessive animations, unnecessary gradients and cluttered layouts.
+
+Do not copy an existing commercial website.
+
+3. Login Page
+Create a professional login page containing:
+
+EventHub logo and branding.
+
+Email address.
+
+Password.
+
+Show and hide password option.
+
+Login button.
+
+Registration link.
+
+Form validation.
+
+Loading state.
+
+Authentication error messages.
+
+Responsive design.
+
+4. Registration Page
+Create a registration page containing:
+
+Full name.
+
+Email address.
+
+Password.
+
+Confirm password.
+
+Password visibility toggle.
+
+Password requirements.
+
+Registration button.
+
+Login link.
+
+Form validation.
+
+Success and error notifications.
+
+Do not allow users to select the ADMIN role during registration.
+
+5. User Dashboard
+Create an attractive user dashboard containing:
+
+EventHub navigation bar.
+
+Welcome message with authenticated user name.
+
+Upcoming events section.
+
+Search and filtering section.
+
+Event cards.
+
+My Bookings navigation.
+
+User profile menu.
+
+Logout option.
+
+Each event card must display:
+
+Event name.
+
+Event code.
+
+Venue.
+
+Category.
+
+Event date and time.
+
+Ticket price in INR.
+
+Available seats.
+
+Availability status.
+
+Book Now button.
+
+Disable booking for sold-out or started events.
+
+Use appropriate category icons or locally available decorative assets. Avoid broken image URLs and unnecessary external dependencies.
+
+6. Search and Filtering
+Create a responsive search interface with:
+
+Event name search.
+
+Venue search.
+
+Category dropdown.
+
+Start date.
+
+End date.
+
+Minimum ticket price.
+
+Maximum ticket price.
+
+Apply Filters button.
+
+Clear Filters button.
+
+Search result count.
+
+No matching events message.
+
+Prepare the interface to use GET /api/events/search with the actual backend query parameters.
+
+7. Ticket Booking Interface
+Create a booking modal or dedicated booking page containing:
+
+Complete event details.
+
+Ticket price.
+
+Available seats.
+
+Ticket quantity selector.
+
+Increase and decrease buttons.
+
+Dynamic total price calculation.
+
+Confirm Booking button.
+
+Cancel button.
+
+Loading state.
+
+Booking success and error messages.
+
+Validate ticket quantities.
+
+Prevent invalid quantities and disable booking when no seats are available.
+
+The backend must remain the final authority for seat availability and booking prices.
+
+Do not implement real payment processing because it is not required by the assessment.
+
+8. My Bookings Page
+Create a professional booking history page containing:
+
+Booking ID.
+
+Event name.
+
+Event code.
+
+Venue.
+
+Event date and time.
+
+Number of tickets.
+
+Original total booking price.
+
+Booking date.
+
+Confirmed or cancelled status.
+
+Cancel Booking button for eligible bookings.
+
+Cancellation confirmation dialog.
+
+Success and error notifications.
+
+Empty booking history state.
+
+Disable cancellation for cancelled bookings and events that have already started.
+
+Prepare the interface to refresh booking history and seat availability after successful cancellation.
+
+9. Admin Dashboard
+Create a separate protected admin dashboard.
+
+Include:
+
+Responsive sidebar navigation.
+
+Dashboard overview.
+
+Total events.
+
+Upcoming events.
+
+Total available seats.
+
+Sold-out events.
+
+Event management section.
+
+Search and filter controls.
+
+Add Event button.
+
+Logout option.
+
+Create an event management table displaying:
+
+Event code.
+
+Event name.
+
+Venue.
+
+Category.
+
+Date and time.
+
+Ticket price.
+
+Available seats.
+
+Event status.
+
+Action buttons.
+
+Required admin actions:
+
+Add event.
+
+Edit event.
+
+Delete event.
+
+Add seats.
+
+Create appropriate forms or modals for each action.
+
+Add Event and Edit Event forms must contain:
+
+Event code.
+
+Event name.
+
+Venue.
+
+Category.
+
+Date and time.
+
+Ticket price.
+
+Available seats.
+
+The Add Seats modal must accept only positive whole numbers.
+
+Include deletion confirmation dialogs and validation messages.
+
+Use actual backend-derived statistics when integrated. Do not hardcode dashboard statistics.
+
+10. Routing and Authentication
+Create routes such as:
+
+/login
+
+/register
+
+/dashboard
+
+/my-bookings
+
+/admin
+
+/admin/events
+
+Implement:
+
+React Router navigation.
+
+Authentication context.
+
+Protected routes.
+
+Admin-only routes.
+
+Role-based navigation.
+
+Unauthorized access handling.
+
+Page not found screen.
+
+Logout functionality.
+
+Prepare Axios configuration and API service modules using environment variables.
+
+Use the existing backend request and response schemas.
+
+Do not rely on frontend authorization alone. Backend authorization must remain enforced.
+
+11. Reusable Components
+Create reusable components such as:
+
+Navbar
+
+Sidebar
+
+EventCard
+
+SearchFilters
+
+BookingModal
+
+EventForm
+
+AddSeatsModal
+
+ConfirmationDialog
+
+ProtectedRoute
+
+AdminRoute
+
+LoadingSpinner
+
+EmptyState
+
+ErrorMessage
+
+StatusBadge
+
+ToastNotification
+
+Organize the frontend into clean folders:
+
+frontend/src/components/
+frontend/src/pages/
+frontend/src/services/
+frontend/src/context/
+frontend/src/hooks/
+frontend/src/utils/
+frontend/src/layouts/
+frontend/src/assets/
+
+Follow clean coding practices and avoid unnecessary duplication.
+
+12. Frontend Testing
+Configure appropriate frontend testing tools, such as Vitest and React Testing Library, if compatible with the existing project.
+
+Follow genuine Red-Green-Refactor TDD for important frontend behaviours.
+
+Test:
+
+Login form validation.
+
+Registration form validation.
+
+Password confirmation.
+
+Protected route behaviour.
+
+Admin route protection.
+
+Event card rendering.
+
+Search filter controls.
+
+Ticket quantity validation.
+
+Dynamic total price.
+
+Sold-out booking button.
+
+Booking cancellation eligibility.
+
+Admin event form validation.
+
+Use test fixtures only inside tests or clearly identified development previews.
+
+Do not present mock data as real application data.
+
+Ensure all existing backend tests continue to pass.
+
+13. Git and AI Co-authorship
+Make frequent descriptive Git commits.
+
+Include appropriate AI co-author trailers:
+
+Co-authored-by: GitHub Copilot AI@users.noreply.github.com
+
+Co-authored-by: ChatGPT AI@users.noreply.github.com
+
+Include both when both tools contributed. Follow the assessment's required spacing before the trailers.
+
+Do not fabricate test results or Git history.
+
+14. Frontend Verification
+Run the frontend development server.
+
+Verify:
+
+Frontend starts successfully.
+
+All pages render correctly.
+
+Navigation works.
+
+Forms work.
+
+Responsive layouts work.
+
+No browser console errors.
+
+Production build succeeds.
+
+Frontend tests pass.
+
+Keep the API service structure ready for complete backend integration in Phase 9.
+
+Do not claim that backend integration is complete unless it has actually been implemented and verified.
+
+15. Final Phase Report
+Stop after completing Phase 8 and report:
+
+Files created or modified.
+
+Installed dependencies.
+
+Pages implemented.
+
+Reusable components.
+
+Frontend routes.
+
+Actual frontend test results.
+
+Actual backend test results.
+
+Production build result.
+
+Git commits.
+
+Frontend startup command.
+
+Local website URL.
+
+Outstanding issues.
+
+Next steps.
+
+Explain the frontend architecture in simple English so I can understand and explain it during my interview.
+
+Wait for my approval before starting Phase 9: Complete Frontend and Backend API Integration.
+
+Expected website design
+Below is an illustrative design preview of how EventHub could look.
+
+EventHub
+Explore
+
+My Bookings
+
+YOUR NEXT EXPERIENCE STARTS HERE
+Discover. Book. Experience.
+Find exciting events and reserve your tickets in seconds.
+
+Search events, venues and more...
+
+Upcoming Events
+Filters
+
+Holo Holo Music Festival San Diego 2025 | Complete Guide - Go Visit San Diego
+CONCERT
+Music Festival 2027
+
+ Chennai
+ 20 Jan 2027
+₹500
+
+100 seats
+
+Book Now
+
+KubeCon + CloudNativeCon Europe 2026: Final Day Keynotes and Takeaways | AI2Work
+CONFERENCE
+Tech Summit 2027
+
+ Bengaluru
+ 25 Jan 2027
+₹299
+
+75 seats
+
+Book Now
+
+Illustrative design with sample events. This is not a screenshot of your actual application.
+Project progress
+Development progress
+
+7 / 12 (58%)
+
+Phase
+
+Task
+
+Status
+
+1
+
+Project foundation
+
+✓ Completed
+
+2
+
+Database and models
+
+✓ Completed
+
+3
+
+Authentication and JWT
+
+✓ Completed
+
+4
+
+Admin event management
+
+✓ Completed
+
+5
+
+Search and filtering
+
+✓ Completed
+
+6
+
+Ticket booking
+
+✓ Completed
+
+7
+
+Booking history and cancellation
+
+✓ Completed
+
+8
+
+React and Tailwind website
+
+Current phase
+
+9
+
+Complete API integration
+
+Pending
+
+10
+
+Final testing and bug fixing
+
+Pending
+
+11
+
+README, screenshots and AI history
+
+Pending
+
+12
+
+GitHub submission
+
+Pending
+
+Previous phases are assumed completed based on your progress; I have not independently verified their code or tests. The branding, colors, dashboard layout and frontend testing libraries are suggested design and implementation choices.
+
+Important: Your submission deadline is today at 10 PM IST. Prioritize working mandatory features over unnecessary visual enhancements.
+
+After Phase 8, open the local website URL provided by Copilot and check the design. Next, we will proceed with Phase 9 — Complete Frontend and Backend Integration.
+
+next phase
+Now proceed with Phase 9 — Complete Frontend and Backend API Integration.
+
+In this phase, connect your React website to the FastAPI backend and SQLite database. Every button, form, search filter and booking operation should work with real data.
+
+If Phase 8 is completed successfully, copy and paste the following prompt into Copilot Agent.
+
+Phase 9 prompt
+I approve Phase 8. Continue with Phase 9: Complete Frontend and Backend API Integration, following the original master prompt and all Incubyte assessment requirements.
+
+First inspect the existing frontend and backend code. Verify that previous tests are passing and the frontend production build succeeds.
+
+Do not rebuild working components unnecessarily.
+
+1. Backend and Frontend Connection
+Configure the Axios API client.
+
+Configure the backend API base URL using environment variables.
+
+Configure FastAPI CORS for the frontend origin.
+
+Configure JWT authorization headers.
+
+Handle expired and invalid tokens.
+
+Handle network errors and backend validation errors.
+
+Ensure frontend request and response fields match the actual backend schemas.
+
+Do not hardcode passwords, JWT secrets or administrator credentials.
+
+2. Integrate All 11 Required APIs
+Connect the frontend to:
+
+POST /api/auth/register
+
+POST /api/auth/login
+
+POST /api/events
+
+GET /api/events
+
+GET /api/events/search
+
+PUT /api/events/:id
+
+DELETE /api/events/:id
+
+POST /api/events/:id/book
+
+POST /api/events/:id/add-seats
+
+GET /api/bookings/me
+
+POST /api/bookings/:id/cancel
+
+Remove placeholder API responses and hardcoded application data.
+
+All application features must use the real backend and persistent SQLite database.
+
+3. Authentication Integration
+Connect registration and login forms to the backend.
+
+Handle successful registration and login.
+
+Manage JWT authentication securely.
+
+Redirect users to the appropriate dashboard based on their role.
+
+Maintain authentication across page refreshes.
+
+Implement logout.
+
+Handle expired sessions.
+
+Prevent unauthorized access to protected pages.
+
+Prevent normal users from accessing admin functionality.
+
+Display meaningful authentication error messages.
+
+4. User Dashboard Integration
+Fetch upcoming events from the backend.
+
+Display actual event details.
+
+Display actual ticket prices and available seats.
+
+Display loading, error and empty states.
+
+Refresh event data after booking or cancellation.
+
+Disable booking for sold-out or started events.
+
+5. Search and Filtering Integration
+Connect all search filters to the actual search API.
+
+Support:
+
+Event name.
+
+Venue.
+
+Category.
+
+Start date.
+
+End date.
+
+Minimum price.
+
+Maximum price.
+
+Combined filters.
+
+Clear filters.
+
+Search result count.
+
+Empty search results.
+
+Invalid filter validation.
+
+Use the existing backend query parameter names.
+
+6. Ticket Booking Integration
+Connect the booking interface to the booking API.
+
+Submit the selected ticket quantity.
+
+Display dynamic estimated total price.
+
+Use the backend-confirmed total price after successful booking.
+
+Display booking confirmation.
+
+Refresh available seats immediately.
+
+Prevent duplicate submissions while a request is processing.
+
+Handle insufficient seats.
+
+Handle sold-out events.
+
+Handle past events.
+
+Handle invalid ticket quantities.
+
+Display clear success and error messages.
+
+Do not implement real payment processing.
+
+7. Booking History and Cancellation Integration
+Fetch the authenticated user's actual booking history.
+
+Display confirmed and cancelled bookings.
+
+Display original booking prices.
+
+Connect cancellation buttons to the cancellation API.
+
+Show a confirmation dialog before cancellation.
+
+Refresh booking history after cancellation.
+
+Refresh event seat availability.
+
+Disable cancellation for ineligible bookings.
+
+Handle cancellation errors.
+
+Prevent repeated cancellation requests.
+
+8. Admin Dashboard Integration
+Connect all administrative actions to the real backend.
+
+Implement and verify:
+
+Add event.
+
+Edit event.
+
+Delete event.
+
+Add seats.
+
+View upcoming events.
+
+Search and filter events.
+
+Display real available seat counts.
+
+Calculate dashboard statistics from actual available API data.
+
+Handle duplicate event codes.
+
+Handle invalid form inputs.
+
+Handle unauthorized requests.
+
+Refresh the event list after successful changes.
+
+Do not display invented statistics or add unnecessary API endpoints.
+
+9. Demo Data
+Create an optional, repeatable development seed script.
+
+Include sample upcoming events across categories such as:
+
+Music and concerts.
+
+Technology conferences.
+
+Sports.
+
+Theatre.
+
+Workshops.
+
+Cultural events.
+
+Use future event dates relative to the current date.
+
+Provide a secure method for creating a development administrator account.
+
+Do not hardcode real credentials or commit secrets.
+
+Store sample events in the actual SQLite database, not in frontend arrays.
+
+10. End-to-End Workflow Verification
+Start the frontend and backend servers.
+
+Verify the following complete workflows using actual API requests and browser interaction where available.
+
+User workflow:
+
+Register a new user.
+
+Log in.
+
+View upcoming events.
+
+Search and filter events.
+
+Select an event.
+
+Book two tickets.
+
+Verify that available seats decrease by two.
+
+Open My Bookings.
+
+Verify the booking details.
+
+Cancel the booking.
+
+Verify that two seats are restored.
+
+Verify that the booking status changes to cancelled.
+
+Log out.
+
+Admin workflow:
+
+Log in as administrator.
+
+Open the admin dashboard.
+
+Create an event.
+
+Edit the event.
+
+Add available seats.
+
+Verify the updated seat count.
+
+Search for the event.
+
+Delete the event.
+
+Verify that the deleted event is no longer available.
+
+Log out.
+
+Security workflow:
+
+Verify normal users cannot access admin operations.
+
+Verify users cannot view other users' bookings.
+
+Verify users cannot cancel other users' bookings.
+
+Verify invalid and expired tokens are rejected.
+
+Verify failed booking requests do not change available seats.
+
+11. Testing and Bug Fixing
+Follow genuine Red-Green-Refactor TDD for new integration behaviour and bug fixes.
+
+Write failing regression tests before fixing discovered bugs.
+
+Execute and verify actual test failures.
+
+Commit failing tests.
+
+Implement fixes.
+
+Execute and verify passing tests.
+
+Commit working fixes.
+
+Run:
+
+Complete backend test suite.
+
+Complete frontend test suite.
+
+Integration tests.
+
+Production frontend build.
+
+Check for browser console errors, failed network requests, broken routes and responsive layout problems.
+
+Do not fabricate browser verification, test results or coverage. If browser automation is unavailable, report which manual checks I need to perform.
+
+12. Git and AI Co-authorship
+Use frequent descriptive Git commits.
+
+Include appropriate AI co-author trailers:
+
+Co-authored-by: GitHub Copilot AI@users.noreply.github.com
+
+Co-authored-by: ChatGPT AI@users.noreply.github.com
+
+Include both when both tools contributed. Follow the assessment's required spacing before the trailers.
+
+Do not fabricate Git history.
+
+13. Final Phase Report
+Stop after completing Phase 9 and report:
+
+Files created or modified.
+
+All 11 API integration statuses.
+
+User workflow verification results.
+
+Admin workflow verification results.
+
+Security verification results.
+
+Actual backend test results.
+
+Actual frontend test results.
+
+Production build results.
+
+Bugs discovered and fixed.
+
+Git commits.
+
+Backend startup command.
+
+Frontend startup command.
+
+Local website URL.
+
+Secure demo account setup instructions.
+
+Outstanding issues.
+
+Manual verification steps.
+
+Use npm.cmd and npx.cmd when necessary. Do not modify Windows security settings.
+
+Explain the frontend and backend integration in simple English so I can explain it during my interview.
+
+Wait for my approval before starting Phase 10: Complete Testing, Bug Fixing and Test Report.
+
+How your complete application will work
+
+Expected full-stack EventHub architecture.
+Manual verification checklist
+After Copilot completes Phase 9, open your website and personally check these features.
+
+Website functionality
+
+0/16
+
+
+User registration
+
+User login
+
+Upcoming events displayed
+
+Search and filtering
+
+Ticket booking
+
+Automatic seat deduction
+
+My Bookings page
+
+Booking cancellation
+
+Automatic seat restoration
+
+Admin login
+
+Add event
+
+Edit event
+
+Add seats
+
+Delete event
+
+Logout
+
+Mobile responsive design
+Project progress
+Development progress
+
+8 / 12 (67%)
+
+Phase
+
+Task
+
+Status
+
+1
+
+Project foundation
+
+✓
+
+2
+
+Database and models
+
+✓
+
+3
+
+Authentication and JWT
+
+✓
+
+4
+
+Admin event management
+
+✓
+
+5
+
+Search and filtering
+
+✓
+
+6
+
+Ticket booking
+
+✓
+
+7
+
+Booking history and cancellation
+
+✓
+
+8
+
+React and Tailwind website
+
+✓
+
+9
+
+Complete API integration
+
+Current phase
+
+10
+
+Testing and test report
+
+Pending
+
+11
+
+README, screenshots and AI history
+
+Pending
+
+12
+
+GitHub submission
+
+Pending
+
+Previous phase completion is assumed based on your progress. I have not independently verified your application. The seed script and additional integration tests are recommended implementation choices.
+
+Your deadline is today at 10 PM IST. You have approximately 10 hours and 24 minutes remaining as of 11:36 AM.
+
+Prioritize completing the working application, genuine TDD history, README, screenshots, test report and AI conversation archive.
+
+Next phase: Phase 10 — Complete Testing, Bug Fixing and Test Report.
+
+nest phase
+Now proceed with Phase 10 — Complete Testing, Bug Fixing and Test Report.
+
+Your application should now have a working frontend, backend and database. This phase ensures that all mandatory features work correctly before submission.
+
+If Phase 9 is completed, copy and paste the following prompt into Copilot Agent.
+
+Phase 10 prompt
+I approve Phase 9. Continue with Phase 10: Complete Testing, Bug Fixing and Test Report, following the original master prompt and all Incubyte assessment requirements.
+
+Inspect the complete existing project before making changes. Do not rebuild working functionality unnecessarily.
+
+1. Complete Backend Testing
+Run the complete Pytest test suite with coverage.
+
+Verify all 11 mandatory REST API endpoints:
+
+POST /api/auth/register
+
+POST /api/auth/login
+
+POST /api/events
+
+GET /api/events
+
+GET /api/events/search
+
+PUT /api/events/:id
+
+DELETE /api/events/:id
+
+POST /api/events/:id/book
+
+POST /api/events/:id/add-seats
+
+GET /api/bookings/me
+
+POST /api/bookings/:id/cancel
+
+Verify:
+
+Registration and login.
+
+Secure password hashing.
+
+JWT authentication.
+
+USER and ADMIN authorization.
+
+Event creation, updating and deletion.
+
+Unique event code validation.
+
+Upcoming event listing.
+
+All five search filters.
+
+Combined search filters.
+
+Ticket quantity validation.
+
+Seat availability validation.
+
+Successful ticket booking.
+
+Correct total price calculation.
+
+Past event booking rejection.
+
+Booking history isolation.
+
+Booking cancellation.
+
+Seat restoration.
+
+Duplicate cancellation prevention.
+
+Database transaction rollback.
+
+Concurrent booking safety.
+
+Persistent database functionality.
+
+Use an isolated test database.
+
+2. Complete Frontend Testing
+Run the existing frontend test suite.
+
+Verify:
+
+Login and registration forms.
+
+Form validation.
+
+Protected routes.
+
+Admin-only routes.
+
+Event card rendering.
+
+Search and filtering.
+
+Ticket quantity controls.
+
+Dynamic total price.
+
+Booking confirmation.
+
+Sold-out event handling.
+
+Booking history.
+
+Cancellation eligibility.
+
+Admin event management forms.
+
+Loading indicators.
+
+Error messages.
+
+Empty states.
+
+Logout functionality.
+
+Check for broken components, missing imports, browser console errors and failed API requests.
+
+3. End-to-End Testing
+Start the backend and frontend servers.
+
+Verify the complete user workflow:
+
+Register → Login → Search Events → Book Tickets → My Bookings → Cancel Booking → Logout.
+
+Verify the complete administrator workflow:
+
+Admin Login → Create Event → Edit Event → Add Seats → Search Event → Delete Event → Logout.
+
+Verify that booking reduces available seats and cancellation restores the correct number of seats.
+
+Verify that data remains available after restarting the backend server.
+
+Use browser automation if available. Otherwise, provide clear manual testing instructions and identify which browser checks still require my input.
+
+4. Responsive Design Testing
+Verify the website at representative screen sizes:
+
+Mobile: 375px and 390px.
+
+Tablet: 768px.
+
+Laptop: 1024px.
+
+Desktop: 1440px.
+
+Check:
+
+Navigation.
+
+Event cards.
+
+Search filters.
+
+Booking modals.
+
+Login and registration forms.
+
+Admin dashboard.
+
+Event management tables.
+
+Buttons and text readability.
+
+Horizontal overflow.
+
+Accessibility and keyboard navigation.
+
+Fix actual layout problems without unnecessarily redesigning the website.
+
+5. Security and Code Quality Review
+Verify:
+
+No hardcoded passwords or JWT secrets.
+
+No sensitive information exposed in API responses.
+
+Secure password hashing.
+
+Correct authentication and authorization.
+
+Safe database queries.
+
+Input validation.
+
+Appropriate CORS configuration.
+
+Correct environment variable handling.
+
+No unauthorized admin operations.
+
+No access to other users' booking records.
+
+No negative available seat counts.
+
+No duplicate seat restoration.
+
+Review the code for:
+
+SOLID principles.
+
+Meaningful variable and function names.
+
+Reusable components.
+
+Separation of concerns.
+
+Unnecessary code duplication.
+
+Unused imports.
+
+Dead code.
+
+Consistent error handling.
+
+Do not introduce unnecessary architectural complexity.
+
+6. Bug Fixing Using TDD
+For every discovered functional bug:
+
+Write a failing regression test.
+
+Run the test and verify the failure.
+
+Commit the failing test.
+
+Fix the bug.
+
+Run the test again.
+
+Verify that it passes.
+
+Commit the working fix.
+
+Run the complete test suite.
+
+Preserve genuine Red-Green-Refactor Git history.
+
+Do not rewrite, backdate or fabricate previous commits.
+
+7. Production Build Verification
+Run the frontend production build using npm.cmd.
+
+Verify:
+
+Production build succeeds.
+
+No compilation errors.
+
+No unresolved imports.
+
+No missing environment configuration.
+
+Backend starts successfully.
+
+Frontend starts successfully.
+
+Database initializes correctly.
+
+Check dependency compatibility and report any important security warnings.
+
+Do not perform unnecessary major dependency upgrades.
+
+8. Generate Actual Test Reports
+Create a reports/ directory.
+
+Generate actual test reports from executed tests, using compatible tools already available in the project.
+
+Suggested files:
+
+reports/backend-test-report.xml
+
+reports/backend-coverage.xml
+
+reports/backend-coverage-html/
+
+reports/frontend-test-report.json
+
+reports/TEST_REPORT.md
+
+Use supported equivalent formats if necessary.
+
+The TEST_REPORT.md must include:
+
+Project name: EventHub.
+
+Actual test execution date.
+
+Testing environment.
+
+Testing tools.
+
+Commands executed.
+
+Total backend tests.
+
+Passed backend tests.
+
+Failed backend tests.
+
+Skipped backend tests.
+
+Actual backend coverage percentage.
+
+Total frontend tests.
+
+Passed frontend tests.
+
+Failed frontend tests.
+
+Integration testing results.
+
+Manual testing results, if performed.
+
+Production build result.
+
+Bugs discovered.
+
+Bugs fixed.
+
+Remaining issues.
+
+Known limitations.
+
+Include actual measured results only.
+
+Do not invent test counts, coverage percentages, browser checks or successful results.
+
+If a test cannot be executed, mark it as not executed and explain why.
+
+9. Assessment Requirements Audit
+Create a checklist comparing the current implementation against every mandatory requirement in the original master prompt.
+
+Verify:
+
+All 11 backend APIs.
+
+Persistent database.
+
+JWT authentication.
+
+Role-based authorization.
+
+Unique event codes.
+
+All search filters.
+
+Ticket booking business rules.
+
+Booking history.
+
+Booking cancellation.
+
+Seat restoration.
+
+React frontend.
+
+HTML5, CSS3 and Tailwind CSS.
+
+Responsive website.
+
+Genuine TDD history.
+
+Descriptive Git commits.
+
+AI co-authorship trailers.
+
+Test report.
+
+Identify any missing mandatory requirements and prioritize fixing them.
+
+Leave final README completion, actual application screenshots and complete AI conversation archiving for Phase 11.
+
+10. Git and AI Co-authorship
+Use descriptive Git commit messages.
+
+Include appropriate AI co-author trailers in every AI-assisted commit:
+
+Co-authored-by: GitHub Copilot AI@users.noreply.github.com
+
+Co-authored-by: ChatGPT AI@users.noreply.github.com
+
+Include both when both tools contributed. Follow the assessment's required spacing before the trailers.
+
+Verify the Git history contains genuine TDD commits.
+
+Do not fabricate or rewrite Git history.
+
+11. Final Phase Report
+Stop after completing Phase 10 and report:
+
+Total backend tests.
+
+Backend tests passed, failed and skipped.
+
+Actual backend coverage percentage.
+
+Total frontend tests.
+
+Frontend tests passed, failed and skipped.
+
+Integration test results.
+
+Production build status.
+
+Bugs discovered and fixed.
+
+Security review results.
+
+Responsive design verification results.
+
+Test report file locations.
+
+Assessment requirements checklist.
+
+Git commits.
+
+Outstanding issues.
+
+Manual verification steps.
+
+Next steps.
+
+Use npm.cmd and npx.cmd when necessary. Do not modify Windows security settings.
+
+Explain the testing process in simple English so I can explain TDD and testing during my interview.
+
+Prioritize mandatory assessment requirements over optional enhancements because the submission deadline is today at 10 PM IST.
+
+Wait for my approval before starting Phase 11: Final README, Application Screenshots and AI Conversation Documentation.
+
+Expected test report
+Copilot should provide a report similar to this structure, populated with actual results.
+
+Testing category
+
+Expected result
+
+Backend tests
+
+All passing
+
+Frontend tests
+
+All passing
+
+Mandatory APIs
+
+11/11 working
+
+Authentication
+
+Verified
+
+Admin authorization
+
+Verified
+
+Booking and cancellation
+
+Verified
+
+Database persistence
+
+Verified
+
+Responsive design
+
+Verified
+
+Production build
+
+Successful
+
+Test coverage
+
+Actual measured percentage
+
+Test report
+
+Generated
+
+These are target results, not verified results from your application.
+
+Project progress
+Development progress
+
+9 / 12 (75%)
+
+Phase 1: Project foundation
+
+Phase 2: Database and models
+
+Phase 3: Authentication and JWT
+
+Phase 4: Admin event management
+
+Phase 5: Search and filtering
+
+Phase 6: Ticket booking
+
+Phase 7: Booking history and cancellation
+
+Phase 8: React and Tailwind website
+
+Phase 9: Complete API integration
+
+Phase 10: Testing and test report
+
+Current
+
+Phase 11: README, screenshots and AI history
+
+Phase 12: GitHub submission
+
+Previous phase completion is assumed based on your progress; I have not independently verified your application. The report filenames, responsive screen sizes and additional security checks are suggested implementation choices.
+
+Submission deadline
+13 December 2026 · 10:00 PM IST
+8 hours 46 minutes remaining
+Calculated as of 1:14 PM IST.
+You have three phases remaining, including the current one.
+
+Next phase: Phase 11 — Final README, Application Screenshots and AI Conversation Documentation. This is particularly important because the AI usage documentation and conversation archive are mandatory for your assessment.
+
+next
+Now proceed with Phase 11 — Final README, Application Screenshots and AI Conversation Documentation.
+
+This phase is very important for your Incubyte assessment. A working application alone is not enough; you also need proper documentation, genuine TDD history, test reports and complete AI conversations.
+
+If Phase 10 is completed, copy and paste the following prompt into Copilot Agent.
+
+Phase 11 prompt
+I approve Phase 10. Continue with Phase 11: Final README, Application Screenshots and AI Conversation Documentation, following the original master prompt and all Incubyte assessment requirements.
+
+Inspect the existing project, Git history, application functionality and actual test reports before making changes.
+
+Do not unnecessarily modify working application functionality.
+
+1. Complete README.md
+Create a professional and comprehensive README.md for EventHub – Event Ticket Booking System.
+
+Include the following sections:
+
+Project title and introduction.
+
+Project overview.
+
+Problem statement.
+
+Key features.
+
+User functionality.
+
+Administrator functionality.
+
+Technology stack.
+
+System architecture.
+
+Database design and relationships.
+
+Project folder structure.
+
+Prerequisites.
+
+Installation instructions.
+
+Backend setup.
+
+Frontend setup.
+
+Environment variable configuration.
+
+Database initialization.
+
+Administrator account creation.
+
+Optional sample event creation.
+
+Application startup commands.
+
+Local application URLs.
+
+API documentation.
+
+Business rules.
+
+Test-Driven Development approach.
+
+Testing instructions.
+
+Actual test results and coverage.
+
+Application screenshots.
+
+My AI Usage.
+
+Known limitations.
+
+Author: Marella Siva.
+
+Make the README easy for an evaluator to follow when cloning the repository onto a new computer.
+
+Use actual project commands and file paths. Do not invent setup instructions.
+
+2. Architecture Documentation
+Include a Mermaid architecture diagram showing:
+
+React Frontend → Axios API Client → FastAPI Backend → SQLAlchemy → SQLite Database.
+
+Include JWT authentication and role-based authorization.
+
+Create an ER diagram showing the actual User, Event and Booking database models and their relationships.
+
+Ensure the diagrams match the implemented code.
+
+3. API Documentation
+Document all 11 mandatory API endpoints:
+
+POST /api/auth/register
+
+POST /api/auth/login
+
+POST /api/events
+
+GET /api/events
+
+GET /api/events/search
+
+PUT /api/events/:id
+
+DELETE /api/events/:id
+
+POST /api/events/:id/book
+
+POST /api/events/:id/add-seats
+
+GET /api/bookings/me
+
+POST /api/bookings/:id/cancel
+
+Include HTTP methods, endpoint paths, authorization requirements, descriptions and example request bodies where appropriate.
+
+Document all supported search filters.
+
+Include the actual FastAPI Swagger documentation URL.
+
+4. Application Screenshots
+Create or use the screenshots/ directory.
+
+Capture genuine screenshots of the running application showing:
+
+Login page.
+
+Registration page.
+
+User dashboard.
+
+Upcoming events.
+
+Search and filtering.
+
+Ticket booking modal.
+
+Successful booking confirmation.
+
+My Bookings page.
+
+Cancelled booking.
+
+Admin dashboard.
+
+Add Event form.
+
+Edit Event form.
+
+Add Seats form.
+
+Mobile responsive layout.
+
+FastAPI Swagger documentation.
+
+Use descriptive filenames, such as:
+
+screenshots/01-login.png
+
+screenshots/02-register.png
+
+screenshots/03-user-dashboard.png
+
+screenshots/04-search-filters.png
+
+screenshots/05-ticket-booking.png
+
+screenshots/06-booking-confirmation.png
+
+screenshots/07-my-bookings.png
+
+screenshots/08-cancelled-booking.png
+
+screenshots/09-admin-dashboard.png
+
+screenshots/10-add-event.png
+
+screenshots/11-edit-event.png
+
+screenshots/12-add-seats.png
+
+screenshots/13-mobile-view.png
+
+screenshots/14-swagger-api.png
+
+Embed actual screenshots in README.md using relative paths.
+
+Do not generate fake screenshots or use mockups as evidence.
+
+If screenshot capture is unavailable, provide exact instructions for me to capture and save the screenshots manually.
+
+Do not claim screenshots exist until the files are verified.
+
+5. Mandatory My AI Usage Section
+Create a README section with the exact heading:
+
+My AI Usage
+Document the actual AI tools used:
+
+ChatGPT.
+
+GitHub Copilot Agent.
+
+Explain their actual contributions, including:
+
+Understanding assessment requirements.
+
+Planning the development phases.
+
+Technology stack selection.
+
+Project architecture.
+
+Test case planning.
+
+Backend development assistance.
+
+Frontend development assistance.
+
+API integration.
+
+Debugging.
+
+Test-driven development.
+
+Documentation.
+
+Accurately distinguish AI-generated work from work I personally performed.
+
+Ask me to provide my genuine personal reflection covering:
+
+What I learned.
+
+How AI helped me.
+
+What difficulties I encountered.
+
+How I reviewed AI-generated code.
+
+How I verified application functionality.
+
+What I would improve in the future.
+
+Do not invent my personal experiences or claim I performed work that I did not perform.
+
+6. Mandatory AI Conversation Archive
+Create or verify the prompts/ directory.
+
+Preserve every AI conversation used during this assessment.
+
+Include:
+
+Complete ChatGPT conversations.
+
+Complete GitHub Copilot Agent conversations.
+
+Original master prompt.
+
+Phase 1 through Phase 11 conversations.
+
+Additional debugging and troubleshooting conversations.
+
+Phase 12 conversation after it is completed.
+
+Follow the assessment's conversation archive requirements strictly.
+
+Use original exported conversations or supported public conversation share links.
+
+Do not summarize, rewrite, shorten or convert exported conversations.
+
+If native export is unavailable, save complete conversation copies using filenames that identify the AI tool.
+
+Only redact credentials, personal information and local file paths where permitted by the assessment.
+
+Do not fabricate conversation history.
+
+If you cannot access or export ChatGPT or Copilot conversations, provide clear manual instructions for me to complete the archive.
+
+Do not mark this requirement as complete until the actual conversation files or valid share links are present.
+
+7. Test Report Documentation
+Verify that the actual test reports generated during Phase 10 are available.
+
+Include links to:
+
+Backend test report.
+
+Backend coverage report.
+
+Frontend test report.
+
+Integration test results.
+
+TEST_REPORT.md.
+
+Use actual test counts, coverage percentages and execution results.
+
+Do not invent or exaggerate results.
+
+Ensure README.md reflects the latest verified test execution.
+
+8. Git History and AI Co-authorship Audit
+Inspect the complete Git history.
+
+Verify:
+
+Fresh repository history.
+
+Genuine Red-Green-Refactor commits.
+
+Descriptive commit messages.
+
+Frequent incremental commits.
+
+Appropriate AI co-author trailers.
+
+Use the required AI co-authorship format:
+
+Co-authored-by: GitHub Copilot AI@users.noreply.github.com
+
+Co-authored-by: ChatGPT AI@users.noreply.github.com
+
+Include both when both tools contributed.
+
+Follow the assessment's required spacing before the trailers.
+
+Do not rewrite or fabricate previous Git history.
+
+Report any missing co-authorship or TDD evidence honestly.
+
+9. Repository Cleanliness
+Verify that .gitignore excludes:
+
+Virtual environments.
+
+node_modules.
+
+Python cache files.
+
+Environment files containing secrets.
+
+Local database files.
+
+Temporary files.
+
+Unnecessary build artifacts.
+
+Ensure required screenshots, test reports and AI conversation archives are not accidentally ignored.
+
+Verify that no passwords, JWT secrets, API keys or private credentials are committed.
+
+Ensure the repository contains everything required to install, run and test the application.
+
+10. Documentation Verification
+Verify:
+
+README instructions match actual project files.
+
+Relative links work.
+
+Screenshots exist and display correctly.
+
+Architecture diagrams match the implementation.
+
+Test reports exist.
+
+API documentation is accurate.
+
+Setup instructions are complete.
+
+AI conversation archive is complete or clearly marked outstanding.
+
+My AI Usage section is accurate.
+
+Personal reflection is provided by me.
+
+Run the complete test suite and production build again if application code was modified.
+
+11. Final Phase Report
+Commit the completed documentation using appropriate AI co-authorship trailers.
+
+Stop after Phase 11 and report:
+
+README completion status.
+
+Architecture diagram status.
+
+Database ER diagram status.
+
+API documentation status.
+
+Actual screenshots captured.
+
+Missing screenshots.
+
+Test report locations.
+
+My AI Usage section status.
+
+Personal reflection status.
+
+ChatGPT conversation archive status.
+
+Copilot conversation archive status.
+
+Git history audit results.
+
+Files created or modified.
+
+Git commits.
+
+Outstanding mandatory requirements.
+
+Exact manual tasks I need to complete.
+
+Prioritize mandatory assessment requirements over optional enhancements.
+
+Do not mark incomplete tasks as completed.
+
+Do not publish the repository or create the final submission bundle yet.
+
+Wait for my approval before starting Phase 12: Final Assessment Verification and GitHub Submission.
+
+Expected final project structure
+event-ticket-booking-system/
+│
+├── backend/
+│   ├── app/
+│   ├── tests/
+│   ├── requirements.txt
+│   └── .env.example
+│
+├── frontend/
+│   ├── src/
+│   └── package.json
+│
+├── prompts/
+│   ├── ChatGPT conversation archive
+│   └── Copilot conversation archive
+│
+├── screenshots/
+│   ├── 01-login.png
+│   ├── 02-register.png
+│   ├── 03-user-dashboard.png
+│   └── ...
+│
+├── reports/
+│   ├── TEST_REPORT.md
+│   ├── backend-test-report.xml
+│   └── frontend-test-report.json
+│
+├── .gitignore
+└── README.md
+Important tasks you must personally verify
+Documentation checklist
+
+0/9
+
+
+Review the final README
+
+Open and test the website
+
+Capture actual application screenshots
+
+Save complete ChatGPT conversations
+
+Save complete Copilot conversations
+
+Write your genuine personal AI usage reflection
+
+Verify actual test reports
+
+Check Git commit history
+
+Check that no secrets are included
+Project progress
+Development progress
+
+10 / 12 (83%)
+
+Phase 1: Project foundation
+
+Phase 2: Database and models
+
+Phase 3: Authentication and JWT
+
+Phase 4: Admin event management
+
+Phase 5: Search and filtering
+
+Phase 6: Ticket booking
+
+Phase 7: Booking history and cancellation
+
+Phase 8: React and Tailwind website
+
+Phase 9: Complete API integration
+
+Phase 10: Testing and test report
+
+Phase 11: README, screenshots and AI history
+
+Current
+
+Phase 12: Final GitHub submission
+
+Previous phases are assumed completed based on your progress. I have not independently verified your files, screenshots, Git history or test results. The suggested screenshot filenames and architecture diagrams are additional documentation choices.
+
+Do not forget the complete AI conversation archive. Copilot may not be able to export this ChatGPT conversation automatically, so you may need to save it manually.
+
+After Phase 11, only Phase 12 — Final Assessment Verification, GitHub Repository and Submission remains.
