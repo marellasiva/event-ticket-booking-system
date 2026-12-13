@@ -191,6 +191,88 @@ def test_search_filters_by_inclusive_price_range(
     assert codes(response) == ["PRICE-MIN", "PRICE-MID", "PRICE-MAX"]
 
 
+@pytest.mark.parametrize(
+    ("filters", "expected"),
+    [
+        ({"start_date": "2035-06-16"}, ["DATE-16", "DATE-17"]),
+        ({"end_date": "2035-06-16"}, ["DATE-15", "DATE-16"]),
+    ],
+)
+def test_search_supports_each_date_boundary_individually(
+    search_client: TestClient,
+    db_session: Session,
+    user_token: str,
+    filters: dict[str, str],
+    expected: list[str],
+) -> None:
+    for day in (15, 16, 17):
+        add_event(
+            db_session,
+            code=f"DATE-{day}",
+            starts_at=datetime(2035, 6, day, 12, 0, tzinfo=timezone.utc),
+        )
+
+    response = search_client.get(
+        "/api/events/search", params=filters, headers=auth(user_token)
+    )
+
+    assert response.status_code == 200
+    assert codes(response) == expected
+
+
+@pytest.mark.parametrize(
+    ("filters", "expected"),
+    [
+        ({"min_price": "200"}, ["BOUNDARY-200", "BOUNDARY-250"]),
+        ({"max_price": "200"}, ["BOUNDARY-100", "BOUNDARY-200"]),
+    ],
+)
+def test_search_supports_each_price_boundary_individually(
+    search_client: TestClient,
+    db_session: Session,
+    user_token: str,
+    filters: dict[str, str],
+    expected: list[str],
+) -> None:
+    for code, price in (
+        ("BOUNDARY-100", "100.00"),
+        ("BOUNDARY-200", "200.00"),
+        ("BOUNDARY-250", "250.00"),
+    ):
+        add_event(db_session, code=code, price=Decimal(price))
+
+    response = search_client.get(
+        "/api/events/search", params=filters, headers=auth(user_token)
+    )
+
+    assert response.status_code == 200
+    assert codes(response) == expected
+
+
+def test_empty_search_parameters_are_treated_as_unset(
+    search_client: TestClient, db_session: Session, user_token: str
+) -> None:
+    add_event(db_session, code="EMPTY-FIRST", name="First Show")
+    add_event(db_session, code="EMPTY-SECOND", name="Second Show")
+
+    response = search_client.get(
+        "/api/events/search",
+        params={
+            "name": " ",
+            "venue": "",
+            "category": " ",
+            "start_date": "",
+            "end_date": "",
+            "min_price": "",
+            "max_price": "",
+        },
+        headers=auth(user_token),
+    )
+
+    assert response.status_code == 200
+    assert codes(response) == ["EMPTY-FIRST", "EMPTY-SECOND"]
+
+
 def test_search_combines_all_supplied_filters(
     search_client: TestClient, db_session: Session, user_token: str
 ) -> None:
