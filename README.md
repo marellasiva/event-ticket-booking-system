@@ -2,7 +2,7 @@
 
 EventHub is a full-stack event discovery and ticket booking application being built for the Incubyte Software Craftsperson Apprenticeship assessment. It will provide a FastAPI API and a React single-page application backed by persistent SQLite storage.
 
-> **Development status:** Phase 4 complete (authentication, admin event management, upcoming event listing, and seat inventory administration). Event search, booking operations, and the complete frontend are planned for later phases.
+> **Development status:** Phase 5 complete (authentication, admin event management, upcoming event listing, seat inventory administration, and event search). Booking operations and the complete frontend are planned for later phases.
 
 ## Planned features
 
@@ -13,6 +13,7 @@ EventHub is a full-stack event discovery and ticket booking application being bu
 - Persistent SQLite configuration and relational User, Event, and Booking models.
 - Argon2id password hashing, bearer JWT authentication, and USER/ADMIN authorization dependencies.
 - Admin event CRUD, authenticated upcoming-event listing, and transactional seat inventory adjustments.
+- Authenticated database-backed event search with optional composable filters.
 - Isolated backend test database and genuine Red-Green-Refactor development.
 
 ## Technology stack
@@ -77,7 +78,7 @@ The planned API contract includes:
 | POST | `/api/auth/login` | Public; returns bearer token |
 | POST | `/api/events` | Implemented; Admin |
 | GET | `/api/events` | Implemented; Authenticated |
-| GET | `/api/events/search` | Authenticated |
+| GET | `/api/events/search` | Implemented; Authenticated |
 | PUT | `/api/events/{id}` | Implemented; Admin |
 | DELETE | `/api/events/{id}` | Implemented; Admin |
 | POST | `/api/events/{id}/book` | Authenticated |
@@ -85,13 +86,37 @@ The planned API contract includes:
 | GET | `/api/bookings/me` | Authenticated |
 | POST | `/api/bookings/{id}/cancel` | Authenticated, owner only |
 
-Authentication and event management endpoints are implemented. In Swagger, register and log in, then click **Authorize** and enter `Bearer <access_token>`. Normal users and admins can call `GET /api/events`; creation, updates, deletion, and seat changes require an admin token. Admin-only operations use a shared dependency that validates the JWT and checks the user's persisted role. Event codes are normalized and checked before writes, with the database unique constraint as the final protection against concurrent duplicates. Event deletion is **soft deletion**: it marks the event unavailable, hides it from upcoming results, and retains the event row so existing booking foreign keys and purchase history remain intact. Seat additions use one atomic SQL update, so concurrent increments do not overwrite each other; request validation happens before the transaction and invalid quantities leave inventory unchanged. Event search and booking endpoints remain planned for later phases.
+Authentication, event management, and search endpoints are implemented. In Swagger, register and log in, then click **Authorize** and enter `Bearer <access_token>`. Normal users and admins can call `GET /api/events` and `GET /api/events/search`; creation, updates, deletion, and seat changes require an admin token. Admin-only operations use a shared dependency that validates the JWT and checks the user's persisted role. Event codes are normalized and checked before writes, with the database unique constraint as the final protection against concurrent duplicates. Event deletion is **soft deletion**: it marks the event unavailable, hides it from upcoming results, and retains the event row so existing booking foreign keys and purchase history remain intact. Seat additions use one atomic SQL update, so concurrent increments do not overwrite each other; request validation happens before the transaction and invalid quantities leave inventory unchanged.
+
+### Event search
+
+`GET /api/events/search` accepts any combination of these optional query parameters:
+
+| Parameter | Meaning |
+| --- | --- |
+| `name` | Case-insensitive partial event-name match |
+| `venue` | Case-insensitive partial venue match |
+| `category` | Case-insensitive exact category match |
+| `start_date` | Inclusive start calendar date in `YYYY-MM-DD` (UTC) |
+| `end_date` | Inclusive end calendar date in `YYYY-MM-DD` (UTC) |
+| `min_price` | Inclusive minimum price; nonnegative, at most 2 decimal places |
+| `max_price` | Inclusive maximum price; nonnegative, at most 2 decimal places |
+
+Filters combine with AND. Blank parameter values are ignored; with no effective filters, the endpoint returns all upcoming, non-deleted events. Sold-out events remain searchable. Results include full event details and are sorted by start time. A non-date, reversed date range, negative price, or minimum above maximum returns HTTP 422; a valid search with no matches returns an empty list.
+
+Example request:
+
+```text
+GET /api/events/search?category=Concert&min_price=100&max_price=1000
+```
+
+Search uses parameterized SQLAlchemy predicates, not in-memory or hardcoded event data. Text input is treated as literal search text (including SQL `LIKE` wildcard characters), while date bounds are converted to UTC day boundaries.
 
 ## Testing and TDD
 
 Backend tests use a unique SQLite file under pytest's temporary directory, not the application database. For each feature, tests are written and run first to demonstrate failing behavior (red), committed, then implementation is added and verified (green), followed by refactoring and a rerun. Run the suite from `backend/` with `.venv\Scripts\python.exe -m pytest --cov=app --cov-report=term-missing`.
 
-**Phase 4 test result:** 85 tests passed across the Phase 2 database/models, Phase 3 authentication, and Phase 4 event administration suites. The executed coverage report measured 90% statement coverage for `app/`. Event search, booking API, and frontend behavior are not covered yet.
+**Phase 5 test result:** 113 tests passed across the database/models, authentication, event administration, and search suites. The executed coverage report measured 91% statement coverage for `app/`. Booking API and frontend behavior are not covered yet.
 
 ## Screenshots
 
@@ -105,9 +130,9 @@ AI tools were used to help plan the project foundation, prepare initial scaffold
 
 The `prompts/README.md` explains how to preserve complete ChatGPT and GitHub Copilot exports without editing them. Conversation exports are not generated automatically by this repository setup. Save complete copies from the chat tools into `prompts/` and redact only what the assessment permits before making the repository public.
 
-## Known limitations (Phase 4)
+## Known limitations (Phase 5)
 
-- Event search and booking API routes are not implemented.
+- Booking API routes and frontend workflows are not implemented.
 - Frontend is an initial shell; no booking or admin workflow is available.
 - The schema initializer uses `create_all`; a migration workflow has not been added. There is no password reset or account lockout flow yet.
 - Screenshots and final assessment reflection remain future work.

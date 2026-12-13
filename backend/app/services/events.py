@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import date, datetime, time, timedelta, timezone
+from decimal import Decimal
 from typing import Any
 
-from sqlalchemy import select, update
+from sqlalchemy import func, select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -45,6 +46,50 @@ def get_upcoming_events(db: Session) -> list[Event]:
         .where(Event.is_deleted.is_(False), Event.starts_at > now)
         .order_by(Event.starts_at.asc(), Event.id.asc())
     )
+    return list(db.scalars(statement).all())
+
+
+def _literal_contains(value: str) -> str:
+    """Escape SQL LIKE metacharacters so search input is treated as text."""
+    escaped = value.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+    return f"%{escaped}%"
+
+
+def search_upcoming_events(
+    db: Session,
+    *,
+    name: str | None = None,
+    venue: str | None = None,
+    category: str | None = None,
+    start_date: date | None = None,
+    end_date: date | None = None,
+    min_price: Decimal | None = None,
+    max_price: Decimal | None = None,
+) -> list[Event]:
+    """Apply optional AND-combined SQL filters to the upcoming active events."""
+    now = datetime.now(timezone.utc)
+    conditions = [Event.is_deleted.is_(False), Event.starts_at > now]
+
+    if name:
+        conditions.append(Event.name.ilike(_literal_contains(name), escape="\\"))
+    if venue:
+        conditions.append(Event.venue.ilike(_literal_contains(venue), escape="\\"))
+    if category:
+        conditions.append(func.lower(Event.category) == category.lower())
+    if start_date is not None:
+        start_boundary = datetime.combine(start_date, time.min, tzinfo=timezone.utc)
+        conditions.append(Event.starts_at >= start_boundary)
+    if end_date is not None:
+        end_exclusive = datetime.combine(
+            end_date + timedelta(days=1), time.min, tzinfo=timezone.utc
+        )
+        conditions.append(Event.starts_at < end_exclusive)
+    if min_price is not None:
+        conditions.append(Event.ticket_price >= min_price)
+    if max_price is not None:
+        conditions.append(Event.ticket_price <= max_price)
+
+    statement = select(Event).where(*conditions).order_by(Event.starts_at.asc(), Event.id.asc())
     return list(db.scalars(statement).all())
 
 

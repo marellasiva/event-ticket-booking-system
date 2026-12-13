@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-from fastapi import APIRouter, Depends, HTTPException, Response, status
+from typing import Annotated
+
+from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
 from sqlalchemy.orm import Session
 
 from app.core.dependencies import get_current_admin_user, get_current_user
@@ -10,12 +12,14 @@ from app.database import get_db
 from app.models import Event, User
 from app.schemas.events import EventCreateRequest, EventResponse, EventUpdateRequest
 from app.schemas.inventory import AddSeatsRequest
+from app.schemas.search import EventSearchParams
 from app.services.events import (
     DuplicateEventCodeError,
     EventNotFoundError,
     add_available_seats,
     create_event,
     get_upcoming_events,
+    search_upcoming_events,
     soft_delete_event,
     update_event,
 )
@@ -54,6 +58,53 @@ def list_events(
     db: Session = Depends(get_db),
 ) -> list[Event]:
     return get_upcoming_events(db)
+
+
+@router.get(
+    "/search",
+    response_model=list[EventResponse],
+    summary="Search and filter upcoming events",
+    description=(
+        "Optional filters are combined together. Name and venue use case-insensitive partial "
+        "matching; category is case-insensitive exact matching. Date limits include the full "
+        "UTC calendar day. Blank values are ignored."
+    ),
+)
+def search_events(
+    filters: Annotated[EventSearchParams, Query()],
+    _current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> list[Event]:
+    """Search the database; the JWT dependency permits users and administrators."""
+    if (
+        filters.start_date is not None
+        and filters.end_date is not None
+        and filters.start_date > filters.end_date
+    ):
+        raise HTTPException(
+            status_code=422,
+            detail="start_date must be on or before end_date",
+        )
+    if (
+        filters.min_price is not None
+        and filters.max_price is not None
+        and filters.min_price > filters.max_price
+    ):
+        raise HTTPException(
+            status_code=422,
+            detail="min_price must be less than or equal to max_price",
+        )
+
+    return search_upcoming_events(
+        db,
+        name=filters.name,
+        venue=filters.venue,
+        category=filters.category,
+        start_date=filters.start_date,
+        end_date=filters.end_date,
+        min_price=filters.min_price,
+        max_price=filters.max_price,
+    )
 
 
 @router.put(
