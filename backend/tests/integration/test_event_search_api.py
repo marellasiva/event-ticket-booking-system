@@ -103,6 +103,20 @@ def test_search_supports_partial_name_matching(
     assert codes(response) == ["SEARCH-PARTIAL"]
 
 
+def test_search_treats_like_wildcards_as_literal_search_text(
+    search_client: TestClient, db_session: Session, user_token: str
+) -> None:
+    add_event(db_session, code="SEARCH-PERCENT", name="100% Live Music")
+    add_event(db_session, code="SEARCH-OTHER", name="100 Live Music")
+
+    response = search_client.get(
+        "/api/events/search", params={"name": "%"}, headers=auth(user_token)
+    )
+
+    assert response.status_code == 200
+    assert codes(response) == ["SEARCH-PERCENT"]
+
+
 def test_name_search_is_case_insensitive(
     search_client: TestClient, db_session: Session, user_token: str
 ) -> None:
@@ -430,6 +444,26 @@ def test_search_rejects_invalid_jwt(search_client: TestClient) -> None:
     )
 
     assert response.status_code == 401
+
+
+def test_administrator_can_search_events(
+    search_client: TestClient, db_session: Session
+) -> None:
+    administrator = User(
+        full_name="Search Administrator",
+        email="search-admin@example.com",
+        password_hash="test-only-not-used-for-login",
+        role=UserRole.ADMIN,
+    )
+    db_session.add(administrator)
+    db_session.commit()
+    admin_token = create_access_token(administrator.id)
+    add_event(db_session, code="ADMIN-SEARCH")
+
+    response = search_client.get("/api/events/search", headers=auth(admin_token))
+
+    assert response.status_code == 200
+    assert codes(response) == ["ADMIN-SEARCH"]
 
 
 def test_search_results_are_sorted_by_start_time(
