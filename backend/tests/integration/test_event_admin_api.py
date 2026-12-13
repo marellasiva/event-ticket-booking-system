@@ -252,6 +252,39 @@ def test_event_update_rejects_another_events_code_but_keeps_own_code(
     assert duplicate_code.status_code == 409
 
 
+def test_event_price_update_does_not_change_existing_booking_total(
+    event_client: TestClient, db_session: Session
+) -> None:
+    admin_token = create_user_token(db_session, UserRole.ADMIN)
+    created = create_event(event_client, admin_token).json()
+    customer = User(
+        full_name="Ticket Buyer",
+        email="ticket-buyer@example.com",
+        password_hash="test-only-not-used-for-login",
+    )
+    db_session.add(customer)
+    db_session.commit()
+    booking = Booking(
+        user_id=customer.id,
+        event_id=created["id"],
+        ticket_quantity=2,
+        total_price=Decimal("49.00"),
+    )
+    db_session.add(booking)
+    db_session.commit()
+
+    response = event_client.put(
+        f"/api/events/{created['id']}",
+        json={"ticket_price": "55.00"},
+        headers=auth(admin_token),
+    )
+    db_session.expire_all()
+
+    assert response.status_code == 200
+    assert response.json()["ticket_price"] == "55.00"
+    assert db_session.get(Booking, booking.id).total_price == Decimal("49.00")
+
+
 def test_update_nonexistent_event_returns_404(event_client: TestClient, db_session: Session) -> None:
     token = create_user_token(db_session, UserRole.ADMIN)
 
