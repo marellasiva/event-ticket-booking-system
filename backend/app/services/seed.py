@@ -39,19 +39,21 @@ def seed_development_data(
     admin_email: str | None = None,
     admin_password: str | None = None,
 ) -> dict[str, int]:
-    """Create a development admin only when both credentials are provided, then upsert sample events."""
+    """Create a validated development admin and upsert sample events."""
+
     if admin_email and admin_password:
-        registration = RegistrationRequest(
+        admin_data = RegistrationRequest(
             full_name="EventHub Development Administrator",
             email=admin_email,
             password=admin_password,
         )
+
         try:
             create_initial_admin(
                 db,
-                full_name=registration.full_name,
-                email=str(registration.email),
-                password=registration.password,
+                full_name=admin_data.full_name,
+                email=admin_data.email,
+                password=admin_data.password,
             )
         except (AdminAlreadyExistsError, DuplicateEmailError):
             pass
@@ -59,29 +61,41 @@ def seed_development_data(
     created = 0
     updated = 0
     now = datetime.now(timezone.utc)
+
     for index, (code, name, venue, category, seats, price) in enumerate(SAMPLE_EVENTS):
-        event = db.scalar(select(Event).where(Event.event_code == code))
+
+        event = db.scalar(
+            select(Event).where(Event.event_code == code)
+        )
+
         starts_at = now + timedelta(days=14 + index * 7)
+
         if event is None:
-            db.add(Event(
-                event_code=code,
-                name=name,
-                venue=venue,
-                category=category,
-                starts_at=starts_at,
-                ticket_price=price,
-                available_seats=seats,
-            ))
+            db.add(
+                Event(
+                    event_code=code,
+                    name=name,
+                    venue=venue,
+                    category=category,
+                    starts_at=starts_at,
+                    ticket_price=price,
+                    available_seats=seats,
+                )
+            )
             created += 1
+
         else:
             event.name = name
             event.venue = venue
             event.category = category
-            event.starts_at = starts_at
             event.ticket_price = price
-            event.available_seats = seats
-            event.is_deleted = False
+
+            # Preserve existing seat inventory and deletion status.
             updated += 1
 
     db.commit()
-    return {"events_created": created, "events_updated": updated}
+
+    return {
+        "events_created": created,
+        "events_updated": updated,
+    }
