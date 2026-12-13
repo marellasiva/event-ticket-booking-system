@@ -38,7 +38,7 @@ export default function DashboardPage() {
     setBooking(true);
     try {
       const confirmation = await bookEvent(selectedEvent.id, tickets);
-      notify(`Booking confirmed Â· ${tickets} ${tickets === 1 ? 'ticket' : 'tickets'} reserved.`, 'success');
+      notify(`Booking confirmed · ${tickets} ${tickets === 1 ? 'ticket' : 'tickets'} reserved.`, 'success');
       setSelectedEvent(null);
       window.dispatchEvent(new CustomEvent('eventhub:inventory-changed'));
       await loadEvents(filters);
@@ -52,7 +52,7 @@ export default function DashboardPage() {
     <section className="welcome-banner"><div className="welcome-banner__copy"><p className="eyebrow eyebrow--light"><Sparkles className="size-3.5" /> THE CITY IS YOURS</p><h1>Good to see you, {greetingName}.</h1><p>Find the experiences that turn an ordinary day into a story worth telling.</p><div className="welcome-banner__actions"><a className="button-light" href="#discover">Explore events <ArrowRight className="size-4" /></a><span><CalendarHeart className="size-4" />Thoughtfully curated moments</span></div></div><div className="welcome-banner__art" aria-hidden="true"><div className="welcome-banner__sun" /><div className="welcome-banner__arch"><span>MAKE IT A NIGHT</span></div></div></section>
     <section id="discover" className="mt-9 scroll-mt-24"><div className="section-heading"><div><p className="eyebrow"><Compass className="size-3.5" /> GO OUT AND FEEL SOMETHING</p><h2>Find your next moment</h2><p>Browse upcoming events across your city.</p></div></div>
       <div className="mt-5"><SearchFilters onApply={(next) => { setFilters(next); loadEvents(next); }} onClear={() => { setFilters({}); loadEvents(); }} resultCount={events.length} /></div>
-      {loading ? <LoadingSpinner label="Finding eventsâ€¦" /> : error ? <ErrorMessage message={error} onRetry={() => loadEvents(filters)} /> : events.length ? <div className="mt-6 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">{events.map((event) => <EventCard key={event.id} event={event} onBook={setSelectedEvent} />)}</div> : <EmptyState title={Object.keys(filters).length ? 'No matching events' : 'The calendar is quiet for now'} description={Object.keys(filters).length ? 'Try adjusting your filters to discover more.' : 'Check back soon for upcoming experiences.'} />}
+      {loading ? <LoadingSpinner label="Finding events…" /> : error ? <ErrorMessage message={error} onRetry={() => loadEvents(filters)} /> : events.length ? <div className="mt-6 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">{events.map((event) => <EventCard key={event.id} event={event} onBook={setSelectedEvent} />)}</div> : <EmptyState title={Object.keys(filters).length ? 'No matching events' : 'The calendar is quiet for now'} description={Object.keys(filters).length ? 'Try adjusting your filters to discover more.' : 'Check back soon for upcoming experiences.'} />}
     </section>
   </div>{selectedEvent && <BookingModal event={selectedEvent} loading={booking} onClose={() => setSelectedEvent(null)} onConfirm={confirmBooking} />}</AppLayout>;
 }
