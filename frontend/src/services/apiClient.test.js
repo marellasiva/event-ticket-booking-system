@@ -1,25 +1,15 @@
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { clearStoredSession, getErrorMessage, buildBearerHeader } from './apiClient.js';
 
-import { clearStoredSession, getErrorMessage } from './apiClient.js';
+describe('API client integration helpers', () => {
+  beforeEach(() => sessionStorage.clear());
 
-describe('api client error handling', () => {
-  it('turns backend validation details into readable messages', () => {
-    const error = {
-      response: {
-        data: {
-          detail: [
-            { msg: 'Email is required' },
-            { msg: 'Password is too short' },
-          ],
-        },
-      },
-    };
-
-    expect(getErrorMessage(error)).toBe('Email is required. Password is too short');
+  it('builds a valid bearer authorization header', () => {
+    expect(buildBearerHeader('header.payload.signature')).toBe('Bearer header.payload.signature');
   });
 
-  it('clears a stale session and notifies AuthContext when unauthorized', () => {
-    sessionStorage.setItem('eventhub_access_token', 'stale-token');
+  it('clears stored credentials and announces session expiry', () => {
+    sessionStorage.setItem('eventhub_access_token', 'expired-token');
     sessionStorage.setItem('eventhub_user', '{"id":1}');
     const listener = vi.fn();
     window.addEventListener('eventhub:session-expired', listener, { once: true });
@@ -29,5 +19,10 @@ describe('api client error handling', () => {
     expect(sessionStorage.getItem('eventhub_access_token')).toBeNull();
     expect(sessionStorage.getItem('eventhub_user')).toBeNull();
     expect(listener).toHaveBeenCalledOnce();
+  });
+
+  it('preserves FastAPI detail strings and network messages', () => {
+    expect(getErrorMessage({ response: { data: { detail: 'Insufficient seats available' } } })).toBe('Insufficient seats available');
+    expect(getErrorMessage({ message: 'Network Error' })).toMatch(/could not reach/i);
   });
 });
