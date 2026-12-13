@@ -9,6 +9,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.models import Event
+from app.schemas.auth import RegistrationRequest
 from app.services.users import (
     AdminAlreadyExistsError,
     DuplicateEmailError,
@@ -40,14 +41,17 @@ def seed_development_data(
 ) -> dict[str, int]:
     """Create a development admin only when both credentials are provided, then upsert sample events."""
     if admin_email and admin_password:
-        if len(admin_password) < 8:
-            raise ValueError("Development administrator password must contain at least 8 characters")
+        registration = RegistrationRequest(
+            full_name="EventHub Development Administrator",
+            email=admin_email,
+            password=admin_password,
+        )
         try:
             create_initial_admin(
                 db,
-                full_name="EventHub Development Administrator",
-                email=admin_email,
-                password=admin_password,
+                full_name=registration.full_name,
+                email=str(registration.email),
+                password=registration.password,
             )
         except (AdminAlreadyExistsError, DuplicateEmailError):
             pass
@@ -73,6 +77,7 @@ def seed_development_data(
             event.name = name
             event.venue = venue
             event.category = category
+            event.starts_at = starts_at
             event.ticket_price = price
             event.available_seats = seats
             event.is_deleted = False
