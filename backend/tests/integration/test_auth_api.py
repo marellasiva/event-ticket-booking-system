@@ -256,3 +256,21 @@ def test_create_access_token_uses_configured_lifetime() -> None:
 
     assert claims["sub"] == "42"
     assert claims["exp"] - claims["iat"] == 30 * 60
+
+
+def test_authenticated_profile_returns_current_user_without_sensitive_fields(
+    client: TestClient,
+) -> None:
+    assert register(client).status_code == 201
+    token = client.post(
+        "/api/auth/login",
+        json={"email": "sam@example.com", "password": "CorrectHorseBattery9"},
+    ).json()["access_token"]
+
+    response = client.get("/api/auth/me", headers={"Authorization": f"Bearer {token}"})
+
+    assert response.status_code == 200
+    assert response.json()["email"] == "sam@example.com"
+    assert response.json()["role"] == "USER"
+    assert "password" not in response.json()
+    assert "password_hash" not in response.json()
