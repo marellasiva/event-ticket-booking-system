@@ -4,7 +4,7 @@ from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 
 import pytest
-from sqlalchemy.exc import IntegrityError
+from sqlalchemy.exc import IntegrityError, StatementError
 from sqlalchemy.orm import Session
 
 from app.models import Booking, BookingStatus, Event, User, UserRole
@@ -157,5 +157,6 @@ def test_naive_event_datetime_is_rejected(db_session: Session) -> None:
     event.starts_at = datetime(2030, 7, 18, 19, 30)
     db_session.add(event)
 
-    with pytest.raises((ValueError, TypeError)):
+    with pytest.raises(StatementError) as error:
         db_session.commit()
+    assert isinstance(error.value.orig, ValueError)
