@@ -13,6 +13,7 @@ from sqlalchemy.orm import Session
 os.environ["APP_ENV"] = "test"
 os.environ["DATABASE_URL"] = "sqlite:///./eventhub.db"
 os.environ["JWT_SECRET_KEY"] = "test-only-secret-key-with-at-least-32-characters"
+os.environ["ACCESS_TOKEN_EXPIRE_MINUTES"] = "30"
 
 from app.database import Base, build_engine, build_session_factory, initialize_database  # noqa: E402
 from app import models  # noqa: E402,F401
