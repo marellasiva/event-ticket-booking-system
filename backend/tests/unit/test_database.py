@@ -6,7 +6,7 @@ from sqlalchemy import inspect, text
 from sqlalchemy.orm import Session
 
 from app.core.config import Settings, settings
-from app.database import Base, build_session_factory
+from app.database import Base, build_session_factory, initialize_database
 
 
 def test_application_database_defaults_to_persistent_sqlite() -> None:
@@ -29,6 +29,8 @@ def test_session_factory_binds_sessions_to_requested_engine(test_engine) -> None
 
 
 def test_schema_initialization_creates_expected_tables(test_engine) -> None:
+    initialize_database(test_engine)
+    initialize_database(test_engine)
     table_names = set(inspect(test_engine).get_table_names())
 
     assert {"users", "events", "bookings"}.issubset(table_names)

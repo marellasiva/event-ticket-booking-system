@@ -105,8 +105,10 @@ def test_booking_money_quantity_and_timestamps_are_persisted(db_session: Session
     assert persisted_booking.created_at.utcoffset() == timedelta(0)
 
 
-@pytest.mark.parametrize("quantity", [0, -1])
-def test_booking_quantity_must_be_positive(db_session: Session, quantity: int) -> None:
+@pytest.mark.parametrize("quantity", [0, -1, 1.5])
+def test_booking_quantity_must_be_a_positive_whole_number(
+    db_session: Session, quantity: int | float
+) -> None:
     user = make_user()
     event = make_event()
     db_session.add_all([user, event])
@@ -147,4 +149,13 @@ def test_event_seat_count_cannot_be_negative(db_session: Session) -> None:
     db_session.add(event)
 
     with pytest.raises(IntegrityError):
+        db_session.commit()
+
+
+def test_naive_event_datetime_is_rejected(db_session: Session) -> None:
+    event = make_event()
+    event.starts_at = datetime(2030, 7, 18, 19, 30)
+    db_session.add(event)
+
+    with pytest.raises((ValueError, TypeError)):
         db_session.commit()
