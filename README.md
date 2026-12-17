@@ -700,3 +700,6 @@ The latest automated verification completed successfully with:
 The project demonstrates the use of full-stack development, automated testing, database management, API integration, responsive user interfaces and AI-assisted software development.
 
 Final manual functionality checks, repository verification and submission privacy checks remain necessary before submission.
+## Developer Profile
+
+GitHub: https://github.com/marellasiva
